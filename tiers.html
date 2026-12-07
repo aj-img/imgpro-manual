@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <script>try{const t=localStorage.getItem("img-manual-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;}catch(_){}</script>
+  <title>8. Tier Comparison Matrix — IMG v3.1 User Manual</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/manual.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="btn-ghost mobile-menu-btn" data-open-nav aria-label="Open chapters">☰</button>
+      <a class="img-logo" href="index.html">
+        <svg viewBox="0 -43 1686 430" aria-hidden="true">
+          <g transform="translate(0 -43) scale(6.71875)">
+            <path d="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z" fill="#FFB000"/>
+            <path d="M18 12H29V33H35.14L38 29H54V43H38L35.14 39H29V52H18V39H10V33H18Z" fill="#1A1300"/>
+          </g>
+          <path class="img-logo-word" transform="translate(568 0)" d="M0 0H96V344H0Z M200 344V0H346L419 228L494 0H634V344H541V92L457 344H374L289 92V344Z M1118 123C1118 42 1036 -6 921 -6C806 -6 725 62 725 172C725 287 806 350 916 350C981 350 1031 332 1054 305L1062 344H1118V153H919V218H1025C1025 257 986 277 926 277C861 277 823 237 823 172C823 102 861 67 926 67C986 67 1021 87 1025 123Z"/>
+        </svg>
+        <span class="img-logo-sub">User Manual · v3.1</span>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn-ghost" data-open-search>Search <kbd>⌘K</kbd></button>
+      <button type="button" class="btn-ghost" data-theme-toggle>Light mode</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="rail" aria-label="Manual navigation">
+      <div style="display:grid;gap:7px">
+        <span class="eyebrow">Your Tier</span>
+        <div class="tier-switcher" role="group" aria-label="Select IMG tier">
+          <button type="button" data-tier="basic">Basic</button>
+          <button type="button" data-tier="lite">Lite</button>
+          <button type="button" data-tier="core">Core</button>
+          <button type="button" data-tier="pro">Pro</button>
+        </div>
+      </div>
+      <nav class="nav-section">
+        <span class="nav-label">Learn</span>
+        <a class="nav-link" href="index.html">Manual Home</a>
+        <a class="nav-link" href="start.html">1. Start Here</a>
+        <a class="nav-link" href="concepts.html">2. Core Concepts</a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Reference</span>
+        <a class="nav-link" href="settings.html">3. Settings Mirror <span class="pill">1:1 TV</span></a>
+        <a class="nav-link" href="backtester.html">4. Backtester &amp; Execution <span class="pill">Pro</span></a>
+        <a class="nav-link" href="webhooks.html">5. Alerts &amp; Webhooks</a>
+        <a class="nav-link" href="optimizer.html">6. IMG Optimizer v2 <span class="pill">Pro</span></a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Pro Companions</span>
+        <a class="nav-link" href="aavwap.html">7A. Auto Anchored VWAP <span class="pill">v2.8</span></a>
+        <a class="nav-link" href="trend-filter.html">7B. Trend Filter <span class="pill">v2.1</span></a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Suite</span>
+        <a class="nav-link" href="tiers.html" aria-current="page">8. Tier Matrix</a>
+        <a class="nav-link" href="changelog.html">9. v3.1 Release Notes</a>
+      </nav>
+    </aside>
+
+    <main class="workspace" data-tier-matrix>
+      <header class="page-head">
+        <span class="eyebrow eyebrow--signal">Section 8 · Exact Pine Tier Gates</span>
+        <h1>Tier Comparison Matrix</h1>
+        <p class="lead">Every difference across <strong>IMG Basic v3.0</strong>, <strong>IMG Lite v3.1</strong>, <strong>IMG Core v3.1</strong>, and <strong>IMG Pro v3.1</strong>—verified directly against the Pine source tier gates.</p>
+      </header>
+
+      <div class="mirror-toolbar">
+        <div class="mirror-groups" role="group" aria-label="Filter by feature category">
+          <button type="button" class="seg-btn" data-cat="all" aria-pressed="true">All</button>
+          <button type="button" class="seg-btn" data-cat="structure" aria-pressed="false">Structure &amp; POIs</button>
+          <button type="button" class="seg-btn" data-cat="setups" aria-pressed="false">Setups &amp; Entries</button>
+          <button type="button" class="seg-btn" data-cat="exits" aria-pressed="false">Exits &amp; Risk</button>
+          <button type="button" class="seg-btn" data-cat="pro-tools" aria-pressed="false">Backtester &amp; Companions</button>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--img-font-mono);font-size:11.5px">
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">
+            <input type="checkbox" data-only-diff>
+            <span>Only differences between</span>
+          </label>
+          <select data-diff-a aria-label="First comparison tier" style="padding:4px 8px;border-radius:4px;border:1px solid var(--img-color-line-strong);background:var(--img-color-surface);color:var(--img-color-text);font-family:var(--img-font-mono);font-size:11.5px">
+            <option value="basic">Basic v3.0</option>
+            <option value="lite" selected>Lite v3.1</option>
+            <option value="core">Core v3.1</option>
+            <option value="pro">Pro v3.1</option>
+          </select>
+          <span>and</span>
+          <select data-diff-b aria-label="Second comparison tier" style="padding:4px 8px;border-radius:4px;border:1px solid var(--img-color-line-strong);background:var(--img-color-surface);color:var(--img-color-text);font-family:var(--img-font-mono);font-size:11.5px">
+            <option value="basic">Basic v3.0</option>
+            <option value="lite">Lite v3.1</option>
+            <option value="core">Core v3.1</option>
+            <option value="pro" selected>Pro v3.1</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th><span class="tier-badge" data-level="1"><i><b></b><b></b><b></b><b></b></i>Basic v3.0</span></th>
+              <th><span class="tier-badge" data-level="2"><i><b></b><b></b><b></b><b></b></i>Lite v3.1</span></th>
+              <th><span class="tier-badge" data-level="3"><i><b></b><b></b><b></b><b></b></i>Core v3.1</span></th>
+              <th><span class="tier-badge" data-level="4"><i><b></b><b></b><b></b><b></b></i>Pro v3.1</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-cat="structure">
+              <td>HTF Market Structure</td>
+              <td data-col="basic">MSB</td>
+              <td data-col="lite">MSB</td>
+              <td data-col="core">MSB</td>
+              <td data-col="pro">MSB + 3 MSS pivot modes</td>
+            </tr>
+            <tr data-cat="structure">
+              <td>Visual Themes &amp; Chart HUD</td>
+              <td data-col="basic">4 legacy themes</td>
+              <td data-col="lite">10 themes (6 modern + 4 legacy) + Chart Surface</td>
+              <td data-col="core">10 themes (6 modern + 4 legacy) + Chart Surface</td>
+              <td data-col="pro">10 themes + Trade Command HUD + Stepped R:R Boxes</td>
+            </tr>
+            <tr data-cat="structure">
+              <td>Equal Highs/Lows as Pivots</td>
+              <td data-col="basic">—</td>
+              <td data-col="lite">—</td>
+              <td data-col="core">Yes</td>
+              <td data-col="pro">Yes</td>
+            </tr>
+            <tr data-cat="structure">
+              <td>HTF Order Blocks &amp; Breakers</td>
+              <td data-col="basic">OB + Breakers</td>
+              <td data-col="lite">OB + Breakers</td>
+              <td data-col="core">OB + Breakers + Extend</td>
+              <td data-col="pro">OB + Breakers + OB+FVG / BR+FVG + Extend + Close-Through</td>
+            </tr>
+            <tr data-cat="structure">
+              <td>HTF Fair Value Gaps (POI 3)</td>
+              <td data-col="basic">—</td>
+              <td data-col="lite">Yes</td>
+              <td data-col="core">Yes + Extend</td>
+              <td data-col="pro">Yes + Extend</td>
+            </tr>
+            <tr data-cat="structure">
+              <td>Internal HTF Liquidity Pivots</td>
+              <td data-col="basic">—</td>
+              <td data-col="lite">—</td>
+              <td data-col="core">Yes</td>
+              <td data-col="pro">Yes</td>
+            </tr>
+            <tr data-cat="setups">
+              <td>Range Extreme HTF-LTF Setups &amp; SFPs</td>
+              <td data-col="basic">—</td>
+              <td data-col="lite">Yes</td>
+              <td data-col="core">Yes</td>
+              <td data-col="pro">Yes + Old Untested H/L</td>
+            </tr>
+            <tr data-cat="setups">
+              <td>HTF-LTF Setups at Liquidity</td>
+              <td data-col="basic">—</td>
+              <td data-col="lite">—</td>
+              <td data-col="core">At POIs</td>
+              <td data-col="pro">At POIs · All · All - With Structure</td>
+            </tr>
+            <tr data-cat="setups">
+              <td>HTF-LTF Early Warning System &amp; Do Not Require SFP</td>
+              <td data-col="basic">—</td>
+              <td data-col="lite">—</td>
+              <td data-col="core">—</td>
+              <td data-col="pro">Yes (None / LTF Break / LTF FVG)</td>
+            </tr>
+            <tr data-cat="setups">
+              <td>LTF Setups at HTF POIs</td>
+              <td data-col="basic">—</td>
+              <td data-col="lite">At HTF POIs</td>
+              <td data-col="core">At HTF POIs</td>
+              <td data-col="pro">At HTF POIs · Inside Confirmed Signal</td>
+            </tr>
+            <tr data-cat="setups">
+              <td>LTF Break Type</td>
+              <td data-col="basic">—</td>
+              <td data-col="lite">MSB</td>
+              <td data-col="core">MSB</td>
+              <td data-col="pro">6 modes (MSB, MSS, CP, Breaker H/L, Breaker Close, First)</td>
+            </tr>
+            <tr data-cat="setups">
+              <td>LTF Entry Mode</td>
+              <td data-col="basic">—</td>
+              <td data-col="lite">MSB Level · Market</td>
+              <td data-col="core">MSB · Market · Breaker</td>
+              <td data-col="pro">MSB · Market · Breaker · OB (+ Require FVG)</td>
+            </tr>
+            <tr data-cat="setups">
+              <td>Max Trade Risk % · Prem/Disc % · Max Open (Supersede)</td>
+              <td data-col="basic">—</td>
+              <td data-col="lite">—</td>
+              <td data-col="core">Max Trade Risk %</td>
+              <td data-col="pro">All 3 controls + pending-limit auto-replace</td>
+            </tr>
+            <tr data-cat="exits">
+              <td>Fixed R:R Exits</td>
+              <td data-col="basic">—</td>
+              <td data-col="lite">1 target (100% at R:R; 0 = signal-only)</td>
+              <td data-col="core">1 target (100% at R:R; 0 = signal-only)</td>
+              <td data-col="pro">Up to 3 partials (% + R:R) + #312 warning</td>
+            </tr>
+            <tr data-cat="exits">
+              <td>Opposite Signal, Untested POI &amp; Range Extreme Exits</td>
+              <td data-col="basic">—</td>
+              <td data-col="lite">—</td>
+              <td data-col="core">Any opposite signal</td>
+              <td data-col="pro">Valid / Any opposite + split % Untested POI &amp; Range Extreme</td>
+            </tr>
+            <tr data-cat="exits">
+              <td>Unentered Invalidations &amp; Sessions / Day Filter</td>
+              <td data-col="basic">—</td>
+              <td data-col="lite">—</td>
+              <td data-col="core">—</td>
+              <td data-col="pro">4 invalidations + 2 sessions + day filter + auto-close</td>
+            </tr>
+            <tr data-cat="exits">
+              <td>Risk Sizing &amp; Live Trading Mode (v3.1)</td>
+              <td data-col="basic">—</td>
+              <td data-col="lite">% Capital + Live Mode (fixed capital)</td>
+              <td data-col="core">% Capital + Live Mode (fixed capital)</td>
+              <td data-col="pro">% / Fixed $ + Portfolio Equity + SL-to-Entry + Live Mode compounding</td>
+            </tr>
+            <tr data-cat="pro-tools">
+              <td>TradingView Alerts (<code>Valid Signals</code> / <code>All</code>)</td>
+              <td data-col="basic">—</td>
+              <td data-col="lite">Yes</td>
+              <td data-col="core">Yes</td>
+              <td data-col="pro">Yes</td>
+            </tr>
+            <tr data-cat="pro-tools">
+              <td>Built-in Backtester &amp; Dual Max DD (Equity + Closed)</td>
+              <td data-col="basic">—</td>
+              <td data-col="lite">—</td>
+              <td data-col="core">—</td>
+              <td data-col="pro">Yes</td>
+            </tr>
+            <tr data-cat="pro-tools">
+              <td>IMG Optimizer v2 (<code>optimizer.imgpro.ai</code>)</td>
+              <td data-col="basic">—</td>
+              <td data-col="lite">—</td>
+              <td data-col="core">—</td>
+              <td data-col="pro">Included (5 priorities, 8 locks, confidence, CSV export)</td>
+            </tr>
+            <tr data-cat="pro-tools">
+              <td>Pro Companions (AAVWAP v2.8 &amp; Trend Filter v2.1)</td>
+              <td data-col="basic">—</td>
+              <td data-col="lite">—</td>
+              <td data-col="core">—</td>
+              <td data-col="pro">Included</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <nav class="pager" aria-label="Page navigation">
+        <a href="trend-filter.html"><small>Previous</small><strong>← 7B. Trend Filter v2.1</strong></a>
+        <a href="changelog.html"><small>Next</small><strong>9. v3.1 Release Notes →</strong></a>
+      </nav>
+    </main>
+  </div>
+
+  <dialog id="img-nav-drawer" class="nav-drawer" closedby="any" aria-labelledby="nav-drawer-h">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h1 id="nav-drawer-h" class="eyebrow eyebrow--signal" style="margin:0">IMG Manual</h1>
+      <form method="dialog"><button class="btn-ghost" value="close">Close</button></form>
+    </div>
+    <div class="tier-switcher" role="group" aria-label="Select IMG tier" style="margin-bottom:16px">
+      <button type="button" data-tier="basic">Basic</button>
+      <button type="button" data-tier="lite">Lite</button>
+      <button type="button" data-tier="core">Core</button>
+      <button type="button" data-tier="pro">Pro</button>
+    </div>
+    <nav class="nav-section">
+      <a class="nav-link" href="index.html">Manual Home</a>
+      <a class="nav-link" href="start.html">1. Start Here</a>
+      <a class="nav-link" href="concepts.html">2. Core Concepts</a>
+      <a class="nav-link" href="settings.html">3. Settings Mirror</a>
+      <a class="nav-link" href="backtester.html">4. Backtester &amp; Execution</a>
+      <a class="nav-link" href="webhooks.html">5. Alerts &amp; Webhooks</a>
+      <a class="nav-link" href="optimizer.html">6. IMG Optimizer v2</a>
+      <a class="nav-link" href="aavwap.html">7A. Auto Anchored VWAP v2.8</a>
+      <a class="nav-link" href="trend-filter.html">7B. Trend Filter v2.1</a>
+      <a class="nav-link" href="tiers.html" aria-current="page">8. Tier Matrix</a>
+      <a class="nav-link" href="changelog.html">9. v3.1 Release Notes</a>
+    </nav>
+  </dialog>
+
+  <dialog id="img-search-dialog" class="search-dialog" closedby="any" aria-labelledby="search-title">
+    <h1 id="search-title" class="sr-only">Search IMG Manual</h1>
+    <div class="search-head">
+      <span class="eyebrow">Search</span>
+      <input type="search" placeholder="Search any setting, v3.1 change, Optimizer v2, AAVWAP…" autofocus>
+      <form method="dialog"><button class="btn-ghost" value="close">Esc</button></form>
+    </div>
+    <div class="search-results"></div>
+  </dialog>
+
+  <script src="assets/settings-data.js"></script>
+  <script src="assets/manual.js"></script>
+</body>
+</html>

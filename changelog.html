@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <script>try{const t=localStorage.getItem("img-manual-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;}catch(_){}</script>
+  <title>9. v3.1 Release Notes — IMG User Manual</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/manual.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="btn-ghost mobile-menu-btn" data-open-nav aria-label="Open chapters">☰</button>
+      <a class="img-logo" href="index.html">
+        <svg viewBox="0 -43 1686 430" aria-hidden="true">
+          <g transform="translate(0 -43) scale(6.71875)">
+            <path d="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z" fill="#FFB000"/>
+            <path d="M18 12H29V33H35.14L38 29H54V43H38L35.14 39H29V52H18V39H10V33H18Z" fill="#1A1300"/>
+          </g>
+          <path class="img-logo-word" transform="translate(568 0)" d="M0 0H96V344H0Z M200 344V0H346L419 228L494 0H634V344H541V92L457 344H374L289 92V344Z M1118 123C1118 42 1036 -6 921 -6C806 -6 725 62 725 172C725 287 806 350 916 350C981 350 1031 332 1054 305L1062 344H1118V153H919V218H1025C1025 257 986 277 926 277C861 277 823 237 823 172C823 102 861 67 926 67C986 67 1021 87 1025 123Z"/>
+        </svg>
+        <span class="img-logo-sub">User Manual · v3.1</span>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn-ghost" data-open-search>Search <kbd>⌘K</kbd></button>
+      <button type="button" class="btn-ghost" data-theme-toggle>Light mode</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="rail" aria-label="Manual navigation">
+      <div style="display:grid;gap:7px">
+        <span class="eyebrow">Your Tier</span>
+        <div class="tier-switcher" role="group" aria-label="Select IMG tier">
+          <button type="button" data-tier="basic">Basic</button>
+          <button type="button" data-tier="lite">Lite</button>
+          <button type="button" data-tier="core">Core</button>
+          <button type="button" data-tier="pro">Pro</button>
+        </div>
+      </div>
+      <nav class="nav-section">
+        <span class="nav-label">Learn</span>
+        <a class="nav-link" href="index.html">Manual Home</a>
+        <a class="nav-link" href="start.html">1. Start Here</a>
+        <a class="nav-link" href="concepts.html">2. Core Concepts</a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Reference</span>
+        <a class="nav-link" href="settings.html">3. Settings Mirror <span class="pill">1:1 TV</span></a>
+        <a class="nav-link" href="backtester.html">4. Backtester &amp; Execution <span class="pill">Pro</span></a>
+        <a class="nav-link" href="webhooks.html">5. Alerts &amp; Webhooks</a>
+        <a class="nav-link" href="optimizer.html">6. IMG Optimizer v2 <span class="pill">Pro</span></a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Pro Companions</span>
+        <a class="nav-link" href="aavwap.html">7A. Auto Anchored VWAP <span class="pill">v2.8</span></a>
+        <a class="nav-link" href="trend-filter.html">7B. Trend Filter <span class="pill">v2.1</span></a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Suite</span>
+        <a class="nav-link" href="tiers.html">8. Tier Matrix</a>
+        <a class="nav-link" href="changelog.html" aria-current="page">9. v3.1 Release Notes</a>
+      </nav>
+    </aside>
+
+    <main class="workspace">
+      <header class="page-head">
+        <span class="eyebrow eyebrow--signal">Section 9 · Upgrading from v3.0.3</span>
+        <h1>v3.1 &amp; Optimizer v2 Release Notes</h1>
+        <p class="lead">Everything that changed in IMG Pro, Core, and Lite v3.1 alongside the new IMG Optimizer v2 launch—and what existing TradingView template users need to know.</p>
+      </header>
+
+      <div class="callout">
+        <p class="callout-title">Saved TradingView Templates Stay Intact</p>
+        <p>All <strong>107 legacy input IDs</strong> from v3.0.3 stay in their original slots (including the greyed-out <code>Display ZS EMAs (retired)</code> slot). The <strong>6 new v3.1 inputs</strong> (113 total across 10 sections) are appended at the end so saved chart templates load without shifting values. After updating, recreate any live TradingView alerts so TradingView uses the v3.1 script.</p>
+      </div>
+
+      <section class="section-block" id="new-features">
+        <h2 class="section-rule">New in Indicator v3.1 <small>Pro · Core · Lite</small></h2>
+        <div class="prose">
+          <ul>
+            <li><strong>10 Visual Themes &amp; Chart Surface (Pro, Core, Lite):</strong> Added 6 modern palettes led by the new default <strong>IMG Instrument Pro</strong> (plus <code>IMG Instrument</code>, <code>Price-First Minimal</code>, <code>Signature Institutional</code>, <code>Quant Desk</code>, and <code>Architectural Layers</code>) alongside a <strong>Chart Surface</strong> (<code>Dark</code> / <code>Light</code>) switch, while preserving the 4 legacy themes (<code>Terminal Focus</code>, <code>Terminal Dark</code>, <code>Paper Light</code>, <code>Classic</code>).</li>
+            <li><strong>Trade Command HUD, Stepped R:R Boxes &amp; Context Pill (Pro):</strong> Multi-position <strong>Trade Command HUD</strong> lists all open positions with live Open P&amp;L/R, pending limits, HTF range, and a <code>LIVE FROM</code> / <code>SIMULATED</code> footer across all 4 HUD layouts. <strong>Last N RR Boxes</strong> (<code>1–10</code>, default <code>3</code>) renders borderless stepped multi-target boxes prioritising open trades first and merging equal-price TP lines. Non-overlapping right-edge <code>HTF HIGH / EQ 50% / HTF LOW</code> and <code>BSL / SSL</code> pills plus a top-centre Context Pill replace crowded chart labels.</li>
+            <li><strong>Split Structural Exits (Pro):</strong> Replaced the old combined fluid-exit menu with two independent percentage dropdowns—<strong>Exit at Untested HTF POI</strong> and <strong>Exit at Range Extreme</strong> (<code>Off / 25% / 33% / 50% / 75% / 100%</code>). The <code>33%</code> choice divides by an exact <code>1/3</code> with dust promotion so 3 × 33% closes 100% with no leftover dust. Opposite Signal Exit always trumps remaining partials.</li>
+            <li><strong>Pending-Limit Supersede (Pro):</strong> When <code>Max Longs</code> or <code>Max Shorts</code> is full and a newer same-direction setup prints, the oldest unfilled pending limit is cancelled (<code>Replaced by Newer Long/Short Setup</code>) before the replacement alert fires. Filled positions and limits filling on the same bar are never superseded.</li>
+            <li><strong>Live Trading Mode (Pro, Core, Lite):</strong> Toggle and date/time picker in <em>8. Risk Management &amp; Position Sizing</em>. Signals, webhook alerts, and Pro compounding begin on your chosen date while HTF structure, POIs, and liquidity still compute from full chart history.</li>
+            <li><strong>Dual Max Drawdown (Pro):</strong> The backtest table highlights running mark-to-market <strong>Max DD (Equity)</strong> on top and shows realised-only <strong>Max DD (Closed)</strong> directly beneath it, both with peak/trough tooltips.</li>
+            <li><strong>10-Section Settings Modal &amp; Fresh Defaults:</strong> Reorganised inputs into 10 logical groups (unified <em>4. Trade Setups (HTF &amp; LTF)</em> and <em>10. Drawings &amp; Classic Colors</em>) with updated out-of-the-box defaults: <code>HTF Break = First Opposite Pivot (MSS)</code>, <code>Hide Historical = OFF</code>, <code>Range 50% Line = ON</code>, <code>Allow Equal Highs/Lows = ON</code>, <code>Disable Backtester = OFF</code>, <code>Dashboard Detail = Detailed</code>, <code>POI 1 = Order Blocks</code>, <code>Internal HTF Pivots = OFF</code>, <code>Old Untested Highs/Lows = ON</code>, <code>HTF Liquidity Setups = At POIs</code>, <code>Early Warning = None</code>, <code>LTF Setups at POIs = None</code>, <code>Opposite Signal Exit = Valid opposite signals only</code> (Pro), <code>Max Leverage = 100</code>, <code>Move SL to BE at R:R = 2</code>, <code>Trade Days = 1234567</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section-block" id="optimizer-v2">
+        <h2 class="section-rule">New in IMG Optimizer v2 <small>Pro · optimizer.imgpro.ai</small></h2>
+        <div class="prose">
+          <ul>
+            <li><strong>Exact v3.1 parity &amp; Engine v2 Pareto search:</strong> Rust simulation engine aligned bar-for-bar with IMG Pro v3.1, searching settings across 5 trading priorities (<code>Balanced</code>, <code>Safer</code>, <code>Prop Firms</code>, <code>Max Return</code>, <code>Win Rate</code>) using <strong>Running Equity Max DD</strong> by default (with <strong>Closed Max DD</strong> available in Advanced).</li>
+            <li><strong>Three focused tabs:</strong> <strong>Setups</strong> (curated setups ready to inspect), <strong>Search</strong> (Guided or Custom timeframe runs with <code>64–512</code> evaluations, 8 lockable parameters, live cancel, and retry/delete), and <strong>My Charts</strong> (tracks active setups on your charts with automatic stale checks at 30d Intraday / 60d Swing / 120d Position).</li>
+            <li><strong>Confidence checks, CSV export &amp; fast TradingView apply:</strong> Every setup shows a 4-part confidence breakdown (Trades, Stability, Sensitivity, History), downloads a closed-trade CSV ledger, and offers both a Manual Checklist and a <strong>Copy AI Prompt</strong> flow.</li>
+            <li><strong>Upgrading saved v3.0.3 charts:</strong> Legacy <code>v3.0.3</code> setups in <em>My Charts</em> display an <code>Upgrade to v3.1 →</code> banner so you can re-run them on the v3.1 engine in one click. Full walkthrough in <a href="optimizer.html">Section 6 · IMG Optimizer v2</a>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section-block" id="signal-poi-fixes">
+        <h2 class="section-rule">Structure, POI &amp; Signal Fixes <small>Full v3.1 Audit</small></h2>
+        <div class="prose">
+          <ul>
+            <li><strong>Eliminated duplicate H4–M15 alerts:</strong> When <em>Do Not Require SFP</em> is enabled and <em>Early Warning = None</em>, HTF-LTF setups now wait for the HTF candle to close and retire the broken pivot afterward so one level never triggers twice.</li>
+            <li><strong>MSS fresh OB &amp; Breaker recalculation:</strong> Tightening an HTF MSS pivot (<code>First Opposite Pivot</code>, <code>Closest Opposite Pivot</code>, <code>Closest Pivot</code>) now recalculates fresh Order Blocks—and downstream Breakers when structure flips—around the tightened pivot.</li>
+            <li><strong>Independent <code>OB+FVG</code> &amp; <code>BR+FVG</code> tracking:</strong> Overlap zones track against all active HTF FVGs even when <em>POI 3: Fair Value Gaps</em> is unchecked.</li>
+            <li><strong>Tested POIs excluded from untested exits:</strong> Once price taps a POI, it is excluded from <em>Closest Untested HTF POI</em> exit targets.</li>
+            <li><strong>First-bar EWS SFP confirmation, preferredSignal gating, FVG/OB entry scans &amp; high-ratio pivot lookup:</strong> Fixed edge cases across rapid sweeps and wide HTF/LTF ratios.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section-block" id="execution-fixes">
+        <h2 class="section-rule">Execution &amp; Accounting Fixes <small>Backtester &amp; Live Alerts</small></h2>
+        <div class="prose">
+          <ul>
+            <li><strong>Realistic limit gap fills:</strong> A limit order fills at the bar open if price gaps past it, or cancels as <code>Stop Loss Hit Before Entry</code> if price gaps straight through the stop loss.</li>
+            <li><strong>Outside-reversal stop priority:</strong> Ambiguous bars touching both stop and take profit fill the stop first; gap-through stops fill at the worse opening price.</li>
+            <li><strong>Account-equity per-trade %:</strong> Per-trade return percentages now divide by live account capital instead of post-margin available capital.</li>
+            <li><strong>Fee consistency &amp; zero-exit guards:</strong> Maker and taker fees match across sizing, limit TPs, and stops; zero-unit exits are skipped rather than logged.</li>
+            <li><strong>Multi-day Sharpe &amp; Sortino annualisation:</strong> Scales properly on multi-day bars (2D, 3D, W) using 365 days/year for crypto and 252 trading days/year for traditional markets.</li>
+            <li><strong>Sessions &amp; daily charts:</strong> Unfilled limit orders cancel at session end even when <em>Auto Close Positions at Session End</em> is off, and <code>Trade on Specified Days</code> works accurately on daily charts.</li>
+            <li><strong>Liquidation cleanup:</strong> Account liquidation closes surviving positions and cancels all resting pending limit orders.</li>
+            <li><strong>Skipped-partial banner (<code>#312</code>), Core compile fix &amp; Lite/Core signal-only mode:</strong> Pro skips any partial with <code>% &gt; 0</code> and <code>R:R = 0</code> with a top-centre orange warning instead of throwing a bar-0 error; Core (<code>tier = 3</code>) compiles with all structural exit guards intact; Lite and Core run in signal-only mode with zero errors when <code>at R:R = 0</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section-block" id="suite-versions">
+        <h2 class="section-rule">Current Suite Versions <small>Canonical Sources</small></h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Indicator</th><th>Version</th><th>Tier</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>IMG Pro</td><td><code>v3.1</code></td><td>Pro</td><td>Full suite + Backtester + Optimizer v2 + Companions</td></tr>
+              <tr><td>IMG Optimizer</td><td><code>v2</code></td><td>Pro</td><td>Web app (<code>optimizer.imgpro.ai</code>) — 5-priority Pareto search with exact v3.1 parity</td></tr>
+              <tr><td>IMG Core</td><td><code>v3.1</code></td><td>Core</td><td>HTF-LTF at POIs, Breaker entries, Opposite Signal exits, 10 themes, Live Mode</td></tr>
+              <tr><td>IMG Lite</td><td><code>v3.1</code></td><td>Lite</td><td>Range Extremes, LTF at POIs, FVGs, MSB/Market entries, 10 themes, Live Mode</td></tr>
+              <tr><td>IMG Basic</td><td><code>v3.0</code></td><td>Free</td><td>HTF MSB structure, Order Blocks, Breakers, 50% line, 4 legacy Visual Themes</td></tr>
+              <tr><td>Auto Anchored VWAP</td><td><code>v2.8</code></td><td>Pro Companion</td><td>Bias shifts, Handoff anchors, Session anchors, 6 alerts</td></tr>
+              <tr><td>Trend Filter</td><td><code>v2.1</code></td><td>Pro Companion</td><td>Short (D) + Long (W) dual-anchor confluence, BB boxes, breach alerts</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="Page navigation">
+        <a href="tiers.html"><small>Previous</small><strong>← 8. Tier Matrix</strong></a>
+        <a href="index.html"><small>Back to start</small><strong>Manual Home →</strong></a>
+      </nav>
+    </main>
+  </div>
+
+  <dialog id="img-nav-drawer" class="nav-drawer" closedby="any" aria-labelledby="nav-drawer-h">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h1 id="nav-drawer-h" class="eyebrow eyebrow--signal" style="margin:0">IMG Manual</h1>
+      <form method="dialog"><button class="btn-ghost" value="close">Close</button></form>
+    </div>
+    <div class="tier-switcher" role="group" aria-label="Select IMG tier" style="margin-bottom:16px">
+      <button type="button" data-tier="basic">Basic</button>
+      <button type="button" data-tier="lite">Lite</button>
+      <button type="button" data-tier="core">Core</button>
+      <button type="button" data-tier="pro">Pro</button>
+    </div>
+    <nav class="nav-section">
+      <a class="nav-link" href="index.html">Manual Home</a>
+      <a class="nav-link" href="start.html">1. Start Here</a>
+      <a class="nav-link" href="concepts.html">2. Core Concepts</a>
+      <a class="nav-link" href="settings.html">3. Settings Mirror</a>
+      <a class="nav-link" href="backtester.html">4. Backtester &amp; Execution</a>
+      <a class="nav-link" href="webhooks.html">5. Alerts &amp; Webhooks</a>
+      <a class="nav-link" href="optimizer.html">6. IMG Optimizer v2</a>
+      <a class="nav-link" href="aavwap.html">7A. Auto Anchored VWAP v2.8</a>
+      <a class="nav-link" href="trend-filter.html">7B. Trend Filter v2.1</a>
+      <a class="nav-link" href="tiers.html">8. Tier Matrix</a>
+      <a class="nav-link" href="changelog.html" aria-current="page">9. v3.1 Release Notes</a>
+    </nav>
+  </dialog>
+
+  <dialog id="img-search-dialog" class="search-dialog" closedby="any" aria-labelledby="search-title">
+    <h1 id="search-title" class="sr-only">Search IMG Manual</h1>
+    <div class="search-head">
+      <span class="eyebrow">Search</span>
+      <input type="search" placeholder="Search any setting, v3.1 change, Optimizer v2, AAVWAP…" autofocus>
+      <form method="dialog"><button class="btn-ghost" value="close">Esc</button></form>
+    </div>
+    <div class="search-results"></div>
+  </dialog>
+
+  <script src="assets/settings-data.js"></script>
+  <script src="assets/manual.js"></script>
+</body>
+</html>

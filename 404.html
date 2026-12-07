@@ -1,32 +1,53 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex">
-    <title>Page not found - IMG PRO DOCUMENTATION</title>
-    <link rel="icon" type="image/png" href="/images/hero-logo.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-               background: #121212; color: #e0e0e0; font-family: Inter, system-ui, sans-serif; text-align: center; padding: 24px; }
-        img { width: 56px; height: auto; margin-bottom: 20px; }
-        h1 { font-size: 28px; margin: 0 0 10px; }
-        p { color: #b0b0b0; margin: 0 0 24px; }
-        a { display: inline-block; padding: 10px 18px; border-radius: 8px; background: #58a6ff; color: #0b0b0b; font-weight: 600; text-decoration: none; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex">
+  <title>Page not found — IMG User Manual</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #121210;
+      color: #EBE9E2;
+      font-family: Archivo, system-ui, sans-serif;
+      text-align: center;
+      padding: 24px;
+    }
+    main { max-width: 440px; }
+    .mark { width: 52px; height: 52px; margin: 0 auto 20px; display: block; }
+    h1 { font-size: 28px; margin: 0 0 10px; letter-spacing: -0.01em; }
+    p { color: #9E9C94; margin: 0 0 24px; line-height: 1.5; }
+    a {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 8px;
+      background: #FFB000;
+      color: #1A1300;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    a:hover { background: #FFC94D; }
+  </style>
 </head>
-
 <body>
-    <main>
-        <img src="/images/hero-logo.png" alt="IMG">
-        <h1>Page not found.</h1>
-        <p>This page doesn't exist in the IMG manual.</p>
-        <a href="/">Go to the IMG manual</a>
-    </main>
+  <main>
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z" fill="#FFB000"/>
+      <path d="M18 12H29V33H35.14L38 29H54V43H38L35.14 39H29V52H18V39H10V33H18Z" fill="#1A1300"/>
+    </svg>
+    <h1>Page not found.</h1>
+    <p>This page doesn't exist in the IMG User Manual.</p>
+    <a href="/">Go to the IMG manual</a>
+  </main>
 </body>
-
 </html>

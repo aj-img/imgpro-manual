@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <script>try{const t=localStorage.getItem("img-manual-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;}catch(_){}</script>
+  <title>4. Backtester &amp; Execution — IMG v3.1 User Manual</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/manual.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="btn-ghost mobile-menu-btn" data-open-nav aria-label="Open chapters">☰</button>
+      <a class="img-logo" href="index.html">
+        <svg viewBox="0 -43 1686 430" aria-hidden="true">
+          <g transform="translate(0 -43) scale(6.71875)">
+            <path d="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z" fill="#FFB000"/>
+            <path d="M18 12H29V33H35.14L38 29H54V43H38L35.14 39H29V52H18V39H10V33H18Z" fill="#1A1300"/>
+          </g>
+          <path class="img-logo-word" transform="translate(568 0)" d="M0 0H96V344H0Z M200 344V0H346L419 228L494 0H634V344H541V92L457 344H374L289 92V344Z M1118 123C1118 42 1036 -6 921 -6C806 -6 725 62 725 172C725 287 806 350 916 350C981 350 1031 332 1054 305L1062 344H1118V153H919V218H1025C1025 257 986 277 926 277C861 277 823 237 823 172C823 102 861 67 926 67C986 67 1021 87 1025 123Z"/>
+        </svg>
+        <span class="img-logo-sub">User Manual · v3.1</span>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn-ghost" data-open-search>Search <kbd>⌘K</kbd></button>
+      <button type="button" class="btn-ghost" data-theme-toggle>Light mode</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="rail" aria-label="Manual navigation">
+      <div style="display:grid;gap:7px">
+        <span class="eyebrow">Your Tier</span>
+        <div class="tier-switcher" role="group" aria-label="Select IMG tier">
+          <button type="button" data-tier="basic">Basic</button>
+          <button type="button" data-tier="lite">Lite</button>
+          <button type="button" data-tier="core">Core</button>
+          <button type="button" data-tier="pro">Pro</button>
+        </div>
+      </div>
+      <nav class="nav-section">
+        <span class="nav-label">Learn</span>
+        <a class="nav-link" href="index.html">Manual Home</a>
+        <a class="nav-link" href="start.html">1. Start Here</a>
+        <a class="nav-link" href="concepts.html">2. Core Concepts</a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Reference</span>
+        <a class="nav-link" href="settings.html">3. Settings Mirror <span class="pill">1:1 TV</span></a>
+        <a class="nav-link" href="backtester.html" aria-current="page">4. Backtester &amp; Execution <span class="pill">Pro</span></a>
+        <a class="nav-link" href="webhooks.html">5. Alerts &amp; Webhooks</a>
+        <a class="nav-link" href="optimizer.html">6. IMG Optimizer v2 <span class="pill">Pro</span></a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Pro Companions</span>
+        <a class="nav-link" href="aavwap.html">7A. Auto Anchored VWAP <span class="pill">v2.8</span></a>
+        <a class="nav-link" href="trend-filter.html">7B. Trend Filter <span class="pill">v2.1</span></a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Suite</span>
+        <a class="nav-link" href="tiers.html">8. Tier Matrix</a>
+        <a class="nav-link" href="changelog.html">9. v3.1 Release Notes</a>
+      </nav>
+    </aside>
+
+    <main class="workspace">
+      <header class="page-head">
+        <span class="eyebrow eyebrow--signal">Section 4 · IMG Pro Backtest Engine</span>
+        <h1>Backtester &amp; Execution Rules</h1>
+        <p class="lead">How IMG Pro v3.1 simulates fills, calculates dual Max Drawdown, charges maker/taker fees, handles gaps and sessions, and reports live trade state.</p>
+      </header>
+
+      <!-- Dual Max Drawdown -->
+      <section class="section-block" id="drawdown">
+        <h2 class="section-rule">1. Dual Max Drawdown <small>Equity vs. Closed</small></h2>
+        <div class="split-2">
+          <div class="prose">
+            <p>Closed-only drawdown hides open drawdowns you actually lived through before a trade recovered. IMG Pro v3.1 reports both metrics together in the backtest table (in both <strong>Compact</strong> and <strong>Detailed</strong> views, plus <strong>Classic</strong>):</p>
+            <ul>
+              <li><strong>Max DD (Equity) — highlighted headline row:</strong> Live running mark-to-market drawdown sampled across confirmed bars after all fills, exits, and liquidations settle. Hover the cell in TradingView for exact peak and trough timestamps.</li>
+              <li><strong>Max DD (Closed) — unhighlighted secondary row directly beneath it:</strong> Realised closed-trade drawdown only (excludes open unrealised swings). Also carries a peak/trough tooltip.</li>
+            </ul>
+            <div class="callout">
+              <p class="callout-title">IMG Optimizer v2 alignment</p>
+              <p><a href="optimizer.html#priorities">IMG Optimizer v2</a> runs exact bar-for-bar parity with IMG Pro v3.1 and defaults to running <strong>Equity Max DD</strong> when ranking candidates, with an <em>Advanced</em> switch for <strong>Closed Max DD</strong> when needed.</p>
+            </div>
+          </div>
+
+          <figure class="plate" data-plate="dd-live" id="plate-bt-dd">
+            <div class="plate-head">
+              <span class="plate-fig"><strong>FIG 4.1</strong> · Dual Max Drawdown &amp; Trade Command HUD</span>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="seg-btn" data-live="true">Live Mode ON</button>
+                <button type="button" class="seg-btn" data-live="false">Simulated</button>
+              </div>
+            </div>
+            <div class="plate-canvas"></div>
+            <div style="padding:14px 16px;border-top:1px solid var(--img-color-line)">
+              <div class="tv-panels">
+                <div class="tv-table">
+                  <div class="tv-table-hdr"><span>IMG PRO</span><span>PERFORMANCE</span></div>
+                  <div class="tv-row"><span class="k">Net P&amp;L $</span><span class="v" style="color:#4dc7b0">+4,260 (+42.6%)</span></div>
+                  <div class="tv-row"><span class="k">Equity $</span><span class="v">14,260.00</span></div>
+                  <div class="tv-row is-headline"><span class="k">Max DD (Equity)</span><span class="v">18.40%</span></div>
+                  <div class="tv-row is-secondary"><span class="k">Max DD (Closed)</span><span class="v">8.90%</span></div>
+                  <div class="tv-row"><span class="k">Profit factor</span><span class="v">2.14</span></div>
+                </div>
+                <div class="tv-table">
+                  <div class="tv-table-hdr"><span>TRADE COMMAND</span><span style="color:#4dc7b0">1 ACTIVE</span></div>
+                  <div class="tv-row"><span class="k">LONG · HTF-L14</span><span class="v" style="color:#4dc7b0">+1.4R (+$280)</span></div>
+                  <div class="tv-row"><span class="k">Entry / Stop</span><span class="v">67,800 / 67,120</span></div>
+                  <div class="tv-row"><span class="k">Pending</span><span class="v">0 resting</span></div>
+                  <div class="tv-row"><span class="k">HTF Range</span><span class="v">66,900 – 70,200</span></div>
+                  <div class="tv-row is-live" data-live-status-row><span class="k">LIVE FROM</span><span class="v">26-12-06 00:00</span></div>
+                </div>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Gap Fills & Intrabar Order -->
+      <section class="section-block" id="gap-fills">
+        <h2 class="section-rule">2. Realistic Limit Gap Fills &amp; Stop Ordering <small>v3.1 Execution</small></h2>
+        <div class="split-2">
+          <div class="prose">
+            <p>Exchange gaps and volatile candles are where naive backtesters overstate returns. v3.1 enforces four execution rules on every confirmed bar:</p>
+            <ul>
+              <li><strong>Gap past limit:</strong> If a bar opens already past your limit price (below a buy limit or above a sell limit) without crossing your stop, the limit fills at the <strong>bar open</strong>.</li>
+              <li><strong>Gap through stop:</strong> If a bar opens at or beyond your stop loss before a pending limit fills, the order cancels immediately with reason <code>Stop Loss Hit Before Entry</code>.</li>
+              <li><strong>Stop before TP on ambiguous bars:</strong> If a single bar touches both your stop and a take-profit target, the stop loss wins. A gap through an open position's stop fills at the worse opening price.</li>
+              <li><strong>Same-bar limit TP deferral:</strong> Intrabar limit entries do not claim same-bar take profits when bar path order is uncertain; closing-price market entries never use earlier highs/lows from the entry bar.</li>
+            </ul>
+          </div>
+
+          <figure class="plate" data-plate="gap-fill" id="plate-bt-gap">
+            <div class="plate-head">
+              <span class="plate-fig"><strong>FIG 4.2</strong> · Limit Order Gap-Fill Scenarios</span>
+              <span class="pill pill--good">v3.1 Realism</span>
+            </div>
+            <div class="plate-controls">
+              <button type="button" class="seg-btn" data-gap="normal">Normal Limit Fill</button>
+              <button type="button" class="seg-btn" data-gap="gapLimit">Gap Past Limit</button>
+              <button type="button" class="seg-btn" data-gap="gapStop">Gap Through Stop</button>
+            </div>
+            <div class="plate-canvas"></div>
+            <figcaption class="plate-readout"><div class="note"></div></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Accounting, Fees, Ratios, Partials & Sessions -->
+      <section class="section-block" id="partials">
+        <h2 class="section-rule">3. Accounting, Fees, Ratios &amp; Edge Cases <small>Exact v3.1 rules</small></h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Area</th><th>How v3.1 calculates it</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pending-limit supersede</td>
+                <td>When <code>Max Longs</code> or <code>Max Shorts</code> is full and a newer same-direction setup prints, the oldest <strong>unfilled</strong> pending limit is cancelled (<code>Replaced by Newer Long/Short Setup</code>) so the fresher limit takes its slot. Cancel fires before the new entry alert. Filled positions and limits filling on the same bar are never replaced. See <a href="concepts.html#invalidations">visual guide</a>.</td>
+              </tr>
+              <tr>
+                <td>Split POI &amp; Range Extreme exits</td>
+                <td><code>Exit at Untested HTF POI</code> and <code>Exit at Range Extreme</code> are independent <code>%</code> dropdowns (<code>Off / 25% / 33% / 50% / 75% / 100%</code>). The <code>33%</code> choice divides by an exact <code>1/3</code> with dust auto-promotion so 3 × 33% closes 100% with no tiny leftover fraction. Targets sort closest-to-furthest, merge equal-price TP lines, and Opposite Signal Exit always closes whatever remains.</td>
+              </tr>
+              <tr>
+                <td>Per-trade % return</td>
+                <td>Divided by live account capital at entry (not post-margin available capital), so open margin on concurrent trades never inflates single-trade return percentages.</td>
+              </tr>
+              <tr>
+                <td>Maker &amp; Taker fees</td>
+                <td>Limit entries and limit TPs use <code>Maker Fee (%)</code>; market entries, stop losses, fluid exits, and session closes use <code>Taker Fee (%)</code>. Tick <code>Use Taker Fee for Pos Size &amp; TPs</code> to apply taker fees to TPs as well. Position sizing always reserves both the entry fee and the stop-exit taker fee.</td>
+              </tr>
+              <tr>
+                <td>Sharpe &amp; Sortino ratios</td>
+                <td>Computed from daily mark-to-market excess returns above <code>Annual Risk Free Rate %</code>, using 365 days/year for crypto and 252 trading days/year for non-crypto, and scaled for multi-day chart bars (2D, 3D, W).</td>
+              </tr>
+              <tr>
+                <td>Skipped partial warning (<code>#312</code>)</td>
+                <td>If an older saved Pro template leaves a partial with <code>% &gt; 0</code> and <code>R:R = 0</code>, v3.1 skips that partial and draws an orange banner at top-centre instead of crashing at bar 0. On Lite/Core, leaving <code>at R:R = 0</code> runs signal-only mode with zero errors.</td>
+              </tr>
+              <tr>
+                <td>Sessions &amp; daily charts</td>
+                <td>Unfilled limit orders cancel at session end even if <code>Auto Close Positions at Session End</code> is off. On daily charts with intraday sessions off, <code>Trade Days</code> (<code>1234567</code> by default) still gates active trading days accurately.</td>
+              </tr>
+              <tr>
+                <td>Account liquidation</td>
+                <td>If portfolio equity hits <code>&lt;= 0</code> after settled exits, all remaining open trades close as <code>Account Liquidated</code> and every resting pending limit order is cancelled and cleared.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Trade Command HUD & Context Pill -->
+      <section class="section-block" id="trade-panel">
+        <h2 class="section-rule">4. Trade Command HUD, R:R Boxes &amp; Context Pill <small>Pro · On-Chart State</small></h2>
+        <div class="prose">
+          <p>When <strong>Trade Command HUD</strong> is enabled in <em>1. Core &amp; Appearance</em>, IMG Pro docks a multi-position status table opposite the backtest table across all four HUD layouts. It reads live confirmed-bar simulator state directly (no broker connection):</p>
+          <ul>
+            <li><strong>All open positions &amp; pending orders:</strong> Lists every active position with live open P&amp;L and R-multiple, entry/stop levels, protection state (<code>STOP SET</code> vs. <code>ENTRY OR BETTER</code>), and resting pending limits, plus the current HTF range.</li>
+            <li><strong>Live Mode proof across all layouts:</strong> The bottom footer displays <code>LIVE FROM yy-MM-dd HH:mm</code> whenever <strong>Live Trading Mode</strong> is enabled, or <code>SIMULATED</code> when off.</li>
+            <li><strong>Stepped R:R boxes (<code>Last N RR Boxes</code>):</strong> Draws borderless multi-target R:R boxes (<code>1–10</code>, default <code>3</code>), prioritising open trades first so closed history never crowds out active positions. Equal-price targets merge into a single clean label.</li>
+            <li><strong>Top Context Pill:</strong> Centered at the top of the chart (customisable in <em>10. Drawings &amp; Classic Colors</em>) to show active symbol, HTF/LTF pair, and theme/mode context without overlapping price candles.</li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="Page navigation">
+        <a href="settings.html"><small>Previous</small><strong>← 3. Settings Mirror</strong></a>
+        <a href="webhooks.html"><small>Next</small><strong>5. Alerts &amp; Webhooks →</strong></a>
+      </nav>
+    </main>
+  </div>
+
+  <dialog id="img-nav-drawer" class="nav-drawer" closedby="any" aria-labelledby="nav-drawer-h">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h1 id="nav-drawer-h" class="eyebrow eyebrow--signal" style="margin:0">IMG Manual</h1>
+      <form method="dialog"><button class="btn-ghost" value="close">Close</button></form>
+    </div>
+    <div class="tier-switcher" role="group" aria-label="Select IMG tier" style="margin-bottom:16px">
+      <button type="button" data-tier="basic">Basic</button>
+      <button type="button" data-tier="lite">Lite</button>
+      <button type="button" data-tier="core">Core</button>
+      <button type="button" data-tier="pro">Pro</button>
+    </div>
+    <nav class="nav-section">
+      <a class="nav-link" href="index.html">Manual Home</a>
+      <a class="nav-link" href="start.html">1. Start Here</a>
+      <a class="nav-link" href="concepts.html">2. Core Concepts</a>
+      <a class="nav-link" href="settings.html">3. Settings Mirror</a>
+      <a class="nav-link" href="backtester.html" aria-current="page">4. Backtester &amp; Execution</a>
+      <a class="nav-link" href="webhooks.html">5. Alerts &amp; Webhooks</a>
+      <a class="nav-link" href="optimizer.html">6. IMG Optimizer v2</a>
+      <a class="nav-link" href="aavwap.html">7A. Auto Anchored VWAP v2.8</a>
+      <a class="nav-link" href="trend-filter.html">7B. Trend Filter v2.1</a>
+      <a class="nav-link" href="tiers.html">8. Tier Matrix</a>
+      <a class="nav-link" href="changelog.html">9. v3.1 Release Notes</a>
+    </nav>
+  </dialog>
+
+  <dialog id="img-search-dialog" class="search-dialog" closedby="any" aria-labelledby="search-title">
+    <h1 id="search-title" class="sr-only">Search IMG Manual</h1>
+    <div class="search-head">
+      <span class="eyebrow">Search</span>
+      <input type="search" placeholder="Search any setting, v3.1 change, Optimizer v2, AAVWAP…" autofocus>
+      <form method="dialog"><button class="btn-ghost" value="close">Esc</button></form>
+    </div>
+    <div class="search-results"></div>
+  </dialog>
+
+  <script src="assets/settings-data.js"></script>
+  <script src="assets/diagrams.js"></script>
+  <script src="assets/manual.js"></script>
+</body>
+</html>

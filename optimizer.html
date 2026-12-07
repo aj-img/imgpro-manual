@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <script>try{const t=localStorage.getItem("img-manual-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;}catch(_){}</script>
+  <title>6. IMG Optimizer v2 — IMG v3.1 User Manual</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/manual.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="btn-ghost mobile-menu-btn" data-open-nav aria-label="Open chapters">☰</button>
+      <a class="img-logo" href="index.html">
+        <svg viewBox="0 -43 1686 430" aria-hidden="true">
+          <g transform="translate(0 -43) scale(6.71875)">
+            <path d="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z" fill="#FFB000"/>
+            <path d="M18 12H29V33H35.14L38 29H54V43H38L35.14 39H29V52H18V39H10V33H18Z" fill="#1A1300"/>
+          </g>
+          <path class="img-logo-word" transform="translate(568 0)" d="M0 0H96V344H0Z M200 344V0H346L419 228L494 0H634V344H541V92L457 344H374L289 92V344Z M1118 123C1118 42 1036 -6 921 -6C806 -6 725 62 725 172C725 287 806 350 916 350C981 350 1031 332 1054 305L1062 344H1118V153H919V218H1025C1025 257 986 277 926 277C861 277 823 237 823 172C823 102 861 67 926 67C986 67 1021 87 1025 123Z"/>
+        </svg>
+        <span class="img-logo-sub">User Manual · v3.1</span>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn-ghost" data-open-search>Search <kbd>⌘K</kbd></button>
+      <button type="button" class="btn-ghost" data-theme-toggle>Light mode</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="rail" aria-label="Manual navigation">
+      <div style="display:grid;gap:7px">
+        <span class="eyebrow">Your Tier</span>
+        <div class="tier-switcher" role="group" aria-label="Select IMG tier">
+          <button type="button" data-tier="basic">Basic</button>
+          <button type="button" data-tier="lite">Lite</button>
+          <button type="button" data-tier="core">Core</button>
+          <button type="button" data-tier="pro">Pro</button>
+        </div>
+      </div>
+      <nav class="nav-section">
+        <span class="nav-label">Learn</span>
+        <a class="nav-link" href="index.html">Manual Home</a>
+        <a class="nav-link" href="start.html">1. Start Here</a>
+        <a class="nav-link" href="concepts.html">2. Core Concepts</a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Reference</span>
+        <a class="nav-link" href="settings.html">3. Settings Mirror <span class="pill">1:1 TV</span></a>
+        <a class="nav-link" href="backtester.html">4. Backtester &amp; Execution <span class="pill">Pro</span></a>
+        <a class="nav-link" href="webhooks.html">5. Alerts &amp; Webhooks</a>
+        <a class="nav-link" href="optimizer.html" aria-current="page">6. IMG Optimizer v2 <span class="pill">Pro</span></a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Pro Companions</span>
+        <a class="nav-link" href="aavwap.html">7A. Auto Anchored VWAP <span class="pill">v2.8</span></a>
+        <a class="nav-link" href="trend-filter.html">7B. Trend Filter <span class="pill">v2.1</span></a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Suite</span>
+        <a class="nav-link" href="tiers.html">8. Tier Matrix</a>
+        <a class="nav-link" href="changelog.html">9. v3.1 Release Notes</a>
+      </nav>
+    </aside>
+
+    <main class="workspace">
+      <header class="page-head">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="eyebrow eyebrow--signal">Section 6 · Included with IMG Pro</span>
+          <span class="tier-badge" data-level="4"><i><b></b><b></b><b></b><b></b></i>Pro Tool</span>
+        </div>
+        <h1>IMG Optimizer v2</h1>
+        <p class="lead"><strong>optimizer.imgpro.ai</strong> tests hundreds of IMG Pro v3.1 setting combinations on full Binance Perpetual history, screens out curve-fit outliers, and gives you ready-to-copy settings for TradingView—exact to the v3.1 engine.</p>
+      </header>
+
+      <div class="callout">
+        <p class="callout-title">Exact v3.1 Parity &amp; What It Can't Do</p>
+        <p>Optimizer v2 runs a Rust port verified directly against <strong>IMG PRO v3.1</strong>—same gap fills, same split POI/Range Extreme exits, same pending-limit supersede, and same <strong>Running Equity Max DD</strong>. It shows how settings performed on past prices; it cannot guarantee future returns.</p>
+      </div>
+
+      <!-- 1. How It Works -->
+      <section class="section-block" id="how-it-works">
+        <h2 class="section-rule">1. How Optimizer v2 Works <small>4-step search pipeline</small></h2>
+        <div class="card-grid">
+          <div class="card">
+            <span class="eyebrow eyebrow--signal">Step 1 · Collect</span>
+            <h3>Shared Binance History</h3>
+            <p>Downloads the coin's full Binance Perpetual candle history once and caches it on the server. Later searches only pull new candles, so popular markets start faster.</p>
+          </div>
+          <div class="card">
+            <span class="eyebrow eyebrow--signal">Step 2 · All-time Search</span>
+            <h3>Pareto TPE Search</h3>
+            <p>Tries 64 to 512 combinations per chart/HTF pair across all available history (bull runs, crashes, and chop). Only combinations passing trade-count, walk-forward stability, and nearby-parameter checks qualify as the <strong>All-time</strong> version.</p>
+          </div>
+          <div class="card">
+            <span class="eyebrow eyebrow--signal">Step 3 · Recent Market</span>
+            <h3>Nearby Tuning</h3>
+            <p>Starting from the All-time winner, searches only nearby settings over recent months so you get a <strong>Recent market</strong> version without chasing short-term noise.</p>
+          </div>
+          <div class="card">
+            <span class="eyebrow eyebrow--signal">Step 4 · Confidence &amp; Apply</span>
+            <h3>Copy or AI Handoff</h3>
+            <p>Results stream in timeframe by timeframe. Open any setup to inspect its Confidence breakdown, export its closed-trade CSV, and apply it to TradingView via Manual Checklist or AI Prompt.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 5 Priorities & Running Equity DD vs Closed DD -->
+      <section class="section-block" id="priorities">
+        <h2 class="section-rule">2. The 5 Priorities &amp; Drawdown Guardrail <small>FIG 6.1</small></h2>
+        <div class="split-2">
+          <div class="prose">
+            <p>Every search ranks qualified setups around five member priorities:</p>
+            <ul>
+              <li><strong>Balanced:</strong> Best return with drawdown under <code>30%</code>.</li>
+              <li><strong>Safer:</strong> Best return with drawdown under <code>20%</code>.</li>
+              <li><strong>Prop Firms:</strong> Strict drawdown guardrail: <code>≤ 8–10%</code> Equity DD and <code>≤ 4–5%</code> Daily DD.</li>
+              <li><strong>Max Return:</strong> Highest qualified return across passing setups (<code>≤ 50%</code> DD cap).</li>
+              <li><strong>Win Rate:</strong> Highest win rate among profitable, drawdown-capped setups.</li>
+            </ul>
+            <p><strong>Drawdown Guardrail Metric:</strong> Defaults to <strong>Running Equity Max DD</strong> (worst peak-to-valley drop including floating open losses on every candle—matching real accounts and prop-firm limits). Under <em>Search → Advanced</em>, you can switch to <strong>Closed Max DD</strong> if you want to rank on realised closed trades only.</p>
+            <p>If nothing fits a priority's drawdown limit, Optimizer v2 leaves that goal empty rather than recommending a riskier setup. Losing setups are never recommended.</p>
+          </div>
+
+          <figure class="plate" data-plate="optimizer-frontier" id="plate-opt-frontier">
+            <div class="plate-head">
+              <span class="plate-fig"><strong>FIG 6.1</strong> · 5-Priority Pareto Frontier &amp; DD Metric</span>
+              <span class="pill pill--good">Engine v2</span>
+            </div>
+            <div class="plate-controls">
+              <button type="button" class="seg-btn" data-prio="balanced">Balanced</button>
+              <button type="button" class="seg-btn" data-prio="safer">Safer</button>
+              <button type="button" class="seg-btn" data-prio="prop">Prop Firms</button>
+              <button type="button" class="seg-btn" data-prio="maxret">Max Return</button>
+              <button type="button" class="seg-btn" data-prio="winrate">Win Rate</button>
+              <button type="button" class="seg-btn" data-optdd="equity">Running Equity DD</button>
+              <button type="button" class="seg-btn" data-optdd="closed">Closed DD</button>
+            </div>
+            <div class="plate-canvas"></div>
+            <figcaption class="plate-readout"><div class="note"></div><div class="plate-tags"></div></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 3. The 3 Main Tabs in Optimizer v2 -->
+      <section class="section-block" id="tabs">
+        <h2 class="section-rule">3. Using the 3 Screens <small>Setups · Search · My Charts</small></h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Screen</th><th>What you do there</th><th>Key controls</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Setups</strong> (<code>/</code>)</td>
+                <td>Browse ready-made setups found across the community without waiting for a new search.</td>
+                <td>Filter by Coin, Style (<code>Intraday</code> 1m–15m, <code>Swing</code> 15m–4H, <code>Position</code> 4H–1W), Priority; sort by Best match, Lowest drop, Most trades, Highest return, Highest win rate, Best Sortino, or Best Sharpe; pin setups to open the side-by-side <strong>Compare</strong> modal.</td>
+              </tr>
+              <tr>
+                <td><strong>Search</strong> (<code>/search</code>)</td>
+                <td>Launch new background searches or monitor running, completed, cancelled, and failed runs.</td>
+                <td><strong>Guided (recommended)</strong> scans every chart/HTF pair for your style; <strong>Custom timeframe</strong> scans one exact pair. Switch to <strong>Active &amp; recent</strong> to track live progress, cancel an active run, retry, or delete failed runs.</td>
+              </tr>
+              <tr>
+                <td><strong>My Charts</strong> (<code>/my-charts</code>)</td>
+                <td>Track setups you marked as live on your TradingView charts, saved favourites, and your own searches.</td>
+                <td>Flags stale setups automatically (<strong>Intraday &gt; 30d</strong>, <strong>Swing &gt; 60d</strong>, <strong>Position &gt; 120d</strong>) and highlights <code>IMG Pro v3.0.3</code> legacy setups with one-click <strong>Upgrade to v3.1 →</strong> when a replacement exists.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. Advanced Search Options & Locked Parameters -->
+      <section class="section-block" id="advanced">
+        <h2 class="section-rule">4. Search Depth, Advanced Settings &amp; Locked Parameters <small>Customising runs</small></h2>
+        <div class="split-2">
+          <div class="prose">
+            <p><strong>Search Depth (<code>64</code> · <code>128</code> · <code>256</code> · <code>512</code>):</strong> The number of full-history backtest combinations tried per chart/HTF pair. Start at <code>64</code> to test whether a coin suits IMG Pro, then run <code>256</code> or <code>512</code> on markets you plan to trade. Searches run in the background—you can close the tab and come back later.</p>
+            <p><strong>Advanced account &amp; fee assumptions:</strong> Override starting account (USDT), risk per trade (%), leverage cap (×), minimum trades, maker/taker fees (%), and the <strong>Drawdown guardrail metric</strong> (Running Equity DD vs. Closed DD). Real exchange fees matter most on 1m–5m charts.</p>
+            <p><strong>Optional Locked Parameters (8 controls):</strong> Pin up to 8 strategy choices so the optimizer searches only combinations matching your trading rules:</p>
+          </div>
+          <div class="card">
+            <span class="eyebrow eyebrow--signal">Lockable Parameters in Optimizer v2</span>
+            <div class="prose">
+              <ul>
+                <li><strong>HTF Break:</strong> MSB · First Opp Pivot · Closest Opp Pivot · Closest Pivot</li>
+                <li><strong>LTF Signals:</strong> None · At HTF POIs · Inside Confirmed Signal</li>
+                <li><strong>Entry Mode:</strong> OB · Breaker · MSB Level · Market Entry On Signal</li>
+                <li><strong>Early Warning:</strong> None · LTF Structure Break · LTF FVG</li>
+                <li><strong>HTF Liquidity Signals:</strong> None · At POIs · All · All - With Structure</li>
+                <li><strong>Opposite Signal Exit:</strong> None · Any opposite signal · Valid opposite signals only</li>
+                <li><strong>Trading Days:</strong> All 7 days (<code>1234567</code>) · Weekdays (<code>23456</code>) · <code>123457</code> · Weekends (<code>17</code>)</li>
+                <li><strong>Session Filter:</strong> 24/7 (unfiltered) or session-filtered</li>
+              </ul>
+              <p style="font-size:13px"><em>Guardrail:</em> You cannot lock all three signal sources to <code>None</code>—keep at least one signal source active.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Inspecting Confidence, Exporting CSV & Applying to TradingView -->
+      <section class="section-block" id="apply-to-tv">
+        <h2 class="section-rule">5. Reading Confidence, Exporting CSV &amp; Applying to TradingView <small>From setup to live chart</small></h2>
+        <div class="prose">
+          <ol>
+            <li><strong>Compare All-time vs. Recent market:</strong> On any setup detail page, toggle between <em>All-time</em> (steadier across multiple market regimes—start here if unsure) and <em>Recent market</em> (tuned to recent months on less data).</li>
+            <li><strong>Check the Confidence breakdown:</strong> Click the Confidence badge to see all four pass/warn checks: <strong>Trades</strong> (sample size), <strong>Stability</strong> (walk-forward consistency across separate history stretches), <strong>Sensitivity</strong> (whether neighbouring settings also hold up), and <strong>History</strong> (total span).</li>
+            <li><strong>Export Trade Ledger CSV:</strong> Click <strong>Export CSV</strong> to download the closed-trade ledger for your own spreadsheet analysis or prop-firm verification.</li>
+            <li><strong>Apply to TradingView (2 ways):</strong>
+              <ul>
+                <li><strong>Manual checklist:</strong> Lists only the inputs that differ from TradingView's IMG Pro v3.1 defaults with one-click copy and tick-off progress (<code>Apply (done/total)</code>).</li>
+                <li><strong>Copy AI Prompt:</strong> Copies a guided prompt for connecting your AI browser assistant to TradingView (<em>Connect AI to TradingView — 2 min</em>).</li>
+              </ul>
+            </li>
+            <li><strong>Mark as on my chart + enable Live Trading Mode:</strong> Click <strong>Mark as on my chart</strong> so Optimizer v2 tracks freshness for you. On TradingView, set your real capital, fees, and leverage, turn on <strong>Section 8 → Live Trading Mode</strong> with your launch date, and create your <code>Any alert() function call</code> alert.</li>
+          </ol>
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="Page navigation">
+        <a href="webhooks.html"><small>Previous</small><strong>← 5. Alerts &amp; Webhooks</strong></a>
+        <a href="aavwap.html"><small>Next</small><strong>7A. Auto Anchored VWAP v2.8 →</strong></a>
+      </nav>
+    </main>
+  </div>
+
+  <dialog id="img-nav-drawer" class="nav-drawer" closedby="any" aria-labelledby="nav-drawer-h">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h1 id="nav-drawer-h" class="eyebrow eyebrow--signal" style="margin:0">IMG Manual</h1>
+      <form method="dialog"><button class="btn-ghost" value="close">Close</button></form>
+    </div>
+    <div class="tier-switcher" role="group" aria-label="Select IMG tier" style="margin-bottom:16px">
+      <button type="button" data-tier="basic">Basic</button>
+      <button type="button" data-tier="lite">Lite</button>
+      <button type="button" data-tier="core">Core</button>
+      <button type="button" data-tier="pro">Pro</button>
+    </div>
+    <nav class="nav-section">
+      <a class="nav-link" href="index.html">Manual Home</a>
+      <a class="nav-link" href="start.html">1. Start Here</a>
+      <a class="nav-link" href="concepts.html">2. Core Concepts</a>
+      <a class="nav-link" href="settings.html">3. Settings Mirror</a>
+      <a class="nav-link" href="backtester.html">4. Backtester &amp; Execution</a>
+      <a class="nav-link" href="webhooks.html">5. Alerts &amp; Webhooks</a>
+      <a class="nav-link" href="optimizer.html" aria-current="page">6. IMG Optimizer v2</a>
+      <a class="nav-link" href="aavwap.html">7A. Auto Anchored VWAP v2.8</a>
+      <a class="nav-link" href="trend-filter.html">7B. Trend Filter v2.1</a>
+      <a class="nav-link" href="tiers.html">8. Tier Matrix</a>
+      <a class="nav-link" href="changelog.html">9. v3.1 Release Notes</a>
+    </nav>
+  </dialog>
+
+  <dialog id="img-search-dialog" class="search-dialog" closedby="any" aria-labelledby="search-title">
+    <h1 id="search-title" class="sr-only">Search IMG Manual</h1>
+    <div class="search-head">
+      <span class="eyebrow">Search</span>
+      <input type="search" placeholder="Search any setting, v3.1 change, Optimizer v2, AAVWAP…" autofocus>
+      <form method="dialog"><button class="btn-ghost" value="close">Esc</button></form>
+    </div>
+    <div class="search-results"></div>
+  </dialog>
+
+  <script src="assets/settings-data.js"></script>
+  <script src="assets/diagrams.js"></script>
+  <script src="assets/manual.js"></script>
+</body>
+</html>

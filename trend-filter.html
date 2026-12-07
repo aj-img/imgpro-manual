@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <script>try{const t=localStorage.getItem("img-manual-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;}catch(_){}</script>
+  <title>7B. Trend Filter v2.1 — IMG User Manual</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/manual.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="btn-ghost mobile-menu-btn" data-open-nav aria-label="Open chapters">☰</button>
+      <a class="img-logo" href="index.html">
+        <svg viewBox="0 -43 1686 430" aria-hidden="true">
+          <g transform="translate(0 -43) scale(6.71875)">
+            <path d="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z" fill="#FFB000"/>
+            <path d="M18 12H29V33H35.14L38 29H54V43H38L35.14 39H29V52H18V39H10V33H18Z" fill="#1A1300"/>
+          </g>
+          <path class="img-logo-word" transform="translate(568 0)" d="M0 0H96V344H0Z M200 344V0H346L419 228L494 0H634V344H541V92L457 344H374L289 92V344Z M1118 123C1118 42 1036 -6 921 -6C806 -6 725 62 725 172C725 287 806 350 916 350C981 350 1031 332 1054 305L1062 344H1118V153H919V218H1025C1025 257 986 277 926 277C861 277 823 237 823 172C823 102 861 67 926 67C986 67 1021 87 1025 123Z"/>
+        </svg>
+        <span class="img-logo-sub">User Manual · v3.1</span>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn-ghost" data-open-search>Search <kbd>⌘K</kbd></button>
+      <button type="button" class="btn-ghost" data-theme-toggle>Light mode</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="rail" aria-label="Manual navigation">
+      <div style="display:grid;gap:7px">
+        <span class="eyebrow">Your Tier</span>
+        <div class="tier-switcher" role="group" aria-label="Select IMG tier">
+          <button type="button" data-tier="basic">Basic</button>
+          <button type="button" data-tier="lite">Lite</button>
+          <button type="button" data-tier="core">Core</button>
+          <button type="button" data-tier="pro">Pro</button>
+        </div>
+      </div>
+      <nav class="nav-section">
+        <span class="nav-label">Learn</span>
+        <a class="nav-link" href="index.html">Manual Home</a>
+        <a class="nav-link" href="start.html">1. Start Here</a>
+        <a class="nav-link" href="concepts.html">2. Core Concepts</a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Reference</span>
+        <a class="nav-link" href="settings.html">3. Settings Mirror <span class="pill">1:1 TV</span></a>
+        <a class="nav-link" href="backtester.html">4. Backtester &amp; Execution <span class="pill">Pro</span></a>
+        <a class="nav-link" href="webhooks.html">5. Alerts &amp; Webhooks</a>
+        <a class="nav-link" href="optimizer.html">6. IMG Optimizer v2 <span class="pill">Pro</span></a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Pro Companions</span>
+        <a class="nav-link" href="aavwap.html">7A. Auto Anchored VWAP <span class="pill">v2.8</span></a>
+        <a class="nav-link" href="trend-filter.html" aria-current="page">7B. Trend Filter <span class="pill">v2.1</span></a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Suite</span>
+        <a class="nav-link" href="tiers.html">8. Tier Matrix</a>
+        <a class="nav-link" href="changelog.html">9. v3.1 Release Notes</a>
+      </nav>
+    </aside>
+
+    <main class="workspace" data-settings-mirror="trendFilterSettings">
+      <header class="page-head">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="eyebrow eyebrow--signal">Section 7B · Pro Companion Indicator</span>
+          <span class="tier-badge" data-level="4"><i><b></b><b></b><b></b><b></b></i>Included with Pro</span>
+        </div>
+        <h1>Trend Filter v2.1</h1>
+        <p class="lead">Combines a Short Anchor (Daily) and Long Anchor (Weekly) VWAP or SMA stack to separate directional trend regimes from sideways chop.</p>
+      </header>
+
+      <section class="section-block" id="how-tf-works">
+        <h2 class="section-rule">1. Dual-Anchor Regime Alignment <small>FIG 7B.1</small></h2>
+        <div class="split-2">
+          <div class="prose">
+            <p><strong>Trend Filter v2.1</strong> compares price against two anchored VWAP/SMA periods simultaneously—by default <strong>Short Anchor = Daily (<code>D</code>)</strong> and <strong>Long Anchor = Weekly (<code>W</code>)</strong>—along with each period's current, previous, and prior high/low anchors:</p>
+            <ul>
+              <li><strong>Bullish:</strong> Price holds above both Short and Long anchor stacks.</li>
+              <li><strong>Neutral (Chop):</strong> Price sits between the two periods—short-term and higher-timeframe anchors disagree.</li>
+              <li><strong>Bearish:</strong> Price trades below both Short and Long anchor stacks.</li>
+            </ul>
+            <div class="callout">
+              <p class="callout-title">Pairing with IMG Pro</p>
+              <p>Keep Trend Filter on screen when trading discretionary IMG Pro setups: take with-trend setups when both anchors agree, and dial back size or skip internal liquidity fades when Trend Filter turns neutral.</p>
+            </div>
+          </div>
+
+          <figure class="plate" data-plate="trend-filter" id="plate-tf">
+            <div class="plate-head">
+              <span class="plate-fig"><strong>FIG 7B.1</strong> · Short (D) + Long (W) Confluence</span>
+              <span class="pill">v2.1</span>
+            </div>
+            <div class="plate-controls">
+              <button type="button" class="seg-btn" data-tf="bull">Bullish</button>
+              <button type="button" class="seg-btn" data-tf="neutral">Neutral / Chop</button>
+              <button type="button" class="seg-btn" data-tf="bear">Bearish</button>
+            </div>
+            <div class="plate-canvas"></div>
+            <figcaption class="plate-readout"><div class="note"></div><div class="plate-tags"></div></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section-block" id="tf-settings">
+        <h2 class="section-rule">2. Trend Filter v2.1 Settings Mirror <small>All TradingView Groups</small></h2>
+        <div class="mirror-toolbar">
+          <input type="search" class="mirror-search" data-mirror-search placeholder="Filter Trend Filter settings…" aria-label="Filter Trend Filter settings">
+          <div class="mirror-groups" data-mirror-groups role="group" aria-label="Filter Trend Filter groups"></div>
+        </div>
+        <div class="mirror-grid">
+          <div class="tv-mirror" role="region" aria-label="Trend Filter TradingView settings">
+            <div class="tv-mirror-head">
+              <span class="eyebrow">Trend Filter v2.1</span>
+              <span class="mono" style="font-size:11px;color:var(--img-color-muted)">Select a row →</span>
+            </div>
+            <div data-mirror-list></div>
+          </div>
+          <aside class="inspector" aria-live="polite">
+            <div class="inspector-head">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                <span class="eyebrow eyebrow--signal" data-insp-group>Anchor Options</span>
+                <span data-insp-tier></span>
+              </div>
+              <h2 data-insp-title>Type &amp; Band Type</h2>
+            </div>
+            <div class="inspector-body">
+              <div class="inspector-kv">
+                <div><span>Default</span><b data-insp-default></b></div>
+                <div><span>Options</span><b data-insp-options></b></div>
+              </div>
+              <p data-insp-desc></p>
+              <div class="callout">
+                <p class="callout-title">Alerts &amp; Notes</p>
+                <p data-insp-note></p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="Page navigation">
+        <a href="aavwap.html"><small>Previous</small><strong>← 7A. Auto Anchored VWAP v2.8</strong></a>
+        <a href="tiers.html"><small>Next</small><strong>8. Tier Matrix →</strong></a>
+      </nav>
+    </main>
+  </div>
+
+  <dialog id="img-nav-drawer" class="nav-drawer" closedby="any" aria-labelledby="nav-drawer-h">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h1 id="nav-drawer-h" class="eyebrow eyebrow--signal" style="margin:0">IMG Manual</h1>
+      <form method="dialog"><button class="btn-ghost" value="close">Close</button></form>
+    </div>
+    <div class="tier-switcher" role="group" aria-label="Select IMG tier" style="margin-bottom:16px">
+      <button type="button" data-tier="basic">Basic</button>
+      <button type="button" data-tier="lite">Lite</button>
+      <button type="button" data-tier="core">Core</button>
+      <button type="button" data-tier="pro">Pro</button>
+    </div>
+    <nav class="nav-section">
+      <a class="nav-link" href="index.html">Manual Home</a>
+      <a class="nav-link" href="start.html">1. Start Here</a>
+      <a class="nav-link" href="concepts.html">2. Core Concepts</a>
+      <a class="nav-link" href="settings.html">3. Settings Mirror</a>
+      <a class="nav-link" href="backtester.html">4. Backtester &amp; Execution</a>
+      <a class="nav-link" href="webhooks.html">5. Alerts &amp; Webhooks</a>
+      <a class="nav-link" href="optimizer.html">6. IMG Optimizer v2</a>
+      <a class="nav-link" href="aavwap.html">7A. Auto Anchored VWAP v2.8</a>
+      <a class="nav-link" href="trend-filter.html" aria-current="page">7B. Trend Filter v2.1</a>
+      <a class="nav-link" href="tiers.html">8. Tier Matrix</a>
+      <a class="nav-link" href="changelog.html">9. v3.1 Release Notes</a>
+    </nav>
+  </dialog>
+
+  <dialog id="img-search-dialog" class="search-dialog" closedby="any" aria-labelledby="search-title">
+    <h1 id="search-title" class="sr-only">Search IMG Manual</h1>
+    <div class="search-head">
+      <span class="eyebrow">Search</span>
+      <input type="search" placeholder="Search any setting, v3.1 change, Optimizer v2, AAVWAP…" autofocus>
+      <form method="dialog"><button class="btn-ghost" value="close">Esc</button></form>
+    </div>
+    <div class="search-results"></div>
+  </dialog>
+
+  <script src="assets/settings-data.js"></script>
+  <script src="assets/diagrams.js"></script>
+  <script src="assets/manual.js"></script>
+</body>
+</html>

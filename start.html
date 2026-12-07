@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <script>try{const t=localStorage.getItem("img-manual-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;}catch(_){}</script>
+  <title>1. Start Here — IMG v3.1 User Manual</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/manual.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="btn-ghost mobile-menu-btn" data-open-nav aria-label="Open chapters">☰</button>
+      <a class="img-logo" href="index.html">
+        <svg viewBox="0 -43 1686 430" aria-hidden="true">
+          <g transform="translate(0 -43) scale(6.71875)">
+            <path d="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z" fill="#FFB000"/>
+            <path d="M18 12H29V33H35.14L38 29H54V43H38L35.14 39H29V52H18V39H10V33H18Z" fill="#1A1300"/>
+          </g>
+          <path class="img-logo-word" transform="translate(568 0)" d="M0 0H96V344H0Z M200 344V0H346L419 228L494 0H634V344H541V92L457 344H374L289 92V344Z M1118 123C1118 42 1036 -6 921 -6C806 -6 725 62 725 172C725 287 806 350 916 350C981 350 1031 332 1054 305L1062 344H1118V153H919V218H1025C1025 257 986 277 926 277C861 277 823 237 823 172C823 102 861 67 926 67C986 67 1021 87 1025 123Z"/>
+        </svg>
+        <span class="img-logo-sub">User Manual · v3.1</span>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn-ghost" data-open-search>Search <kbd>⌘K</kbd></button>
+      <button type="button" class="btn-ghost" data-theme-toggle>Light mode</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="rail" aria-label="Manual navigation">
+      <div style="display:grid;gap:7px">
+        <span class="eyebrow">Your Tier</span>
+        <div class="tier-switcher" role="group" aria-label="Select IMG tier">
+          <button type="button" data-tier="basic">Basic</button>
+          <button type="button" data-tier="lite">Lite</button>
+          <button type="button" data-tier="core">Core</button>
+          <button type="button" data-tier="pro">Pro</button>
+        </div>
+      </div>
+      <nav class="nav-section">
+        <span class="nav-label">Learn</span>
+        <a class="nav-link" href="index.html">Manual Home</a>
+        <a class="nav-link" href="start.html" aria-current="page">1. Start Here</a>
+        <a class="nav-link" href="concepts.html">2. Core Concepts</a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Reference</span>
+        <a class="nav-link" href="settings.html">3. Settings Mirror <span class="pill">1:1 TV</span></a>
+        <a class="nav-link" href="backtester.html">4. Backtester &amp; Execution <span class="pill">Pro</span></a>
+        <a class="nav-link" href="webhooks.html">5. Alerts &amp; Webhooks</a>
+        <a class="nav-link" href="optimizer.html">6. IMG Optimizer v2 <span class="pill">Pro</span></a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Pro Companions</span>
+        <a class="nav-link" href="aavwap.html">7A. Auto Anchored VWAP <span class="pill">v2.8</span></a>
+        <a class="nav-link" href="trend-filter.html">7B. Trend Filter <span class="pill">v2.1</span></a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Suite</span>
+        <a class="nav-link" href="tiers.html">8. Tier Matrix</a>
+        <a class="nav-link" href="changelog.html">9. v3.1 Release Notes</a>
+      </nav>
+    </aside>
+
+    <main class="workspace">
+      <header class="page-head">
+        <span class="eyebrow eyebrow--signal">Section 1 · First 5 Minutes</span>
+        <h1>Start Here</h1>
+        <p class="lead">Add the right indicator to your TradingView chart, pick a valid timeframe pair, and understand what is drawn before changing any settings.</p>
+      </header>
+
+      <section class="section-block" id="checklist">
+        <h2 class="section-rule">Quick-start checklist <small data-tier-name>IMG Pro v3.1</small></h2>
+        <div class="callout">
+          <p class="callout-title">Steps for your selected tier</p>
+          <div class="prose">
+            <ol data-tier-copy="start-checklist"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" id="install">
+        <h2 class="section-rule">Adding scripts in TradingView <small>Invite-only access</small></h2>
+        <div class="prose">
+          <p>Paid tiers (<strong>Lite</strong>, <strong>Core</strong>, <strong>Pro</strong>) and the two Pro companions (<strong>Auto Anchored VWAP v2.8</strong> and <strong>Trend Filter v2.1</strong>) are invite-only scripts linked to your TradingView username. <strong>IMG Basic v3.0</strong> is free and open in the TradingView Community library.</p>
+          <ol>
+            <li>Open any TradingView chart and click <strong>Indicators</strong> (or press <code>/</code>).</li>
+            <li>Open <strong>Invite-only scripts</strong> in the left sidebar (for Basic, search <code>IMG BASIC - V3.0</code> under Community Scripts).</li>
+            <li>Click your indicator to load it onto the chart, then click the gear icon next to its name to open Settings.</li>
+          </ol>
+          <p>If an invite-only script does not appear yet after sign-up, refresh your TradingView tab and confirm the TradingView username on your account matches your exact handle. Need help with access? Email <a href="mailto:admin@imgpro.ai">admin@imgpro.ai</a>.</p>
+        </div>
+      </section>
+
+      <section class="section-block" id="timeframes">
+        <h2 class="section-rule">Choosing an HTF / LTF timeframe pair <small>Divisibility &amp; ratio rules</small></h2>
+        <div class="prose">
+          <p>IMG always works with two timeframes at once:</p>
+          <ul>
+            <li><strong>HTF Structure (Setting):</strong> The higher timeframe used to plot market structure, Order Blocks, Breakers, FVGs, and internal liquidity. Defaults to <code>12h</code> (<code>720</code>).</li>
+            <li><strong>Chart Timeframe (LTF):</strong> Whatever timeframe your TradingView chart is set to. Used to detect lower-timeframe breaks, entries, stops, and alerts.</li>
+          </ul>
+          <p>The Pine engine enforces three checks when the indicator loads:</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Rule</th><th>Valid example</th><th>Causes script error</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>HTF &gt;= Chart TF</td>
+                <td><code>4h</code> HTF on <code>15m</code> chart</td>
+                <td><code>1h</code> HTF on <code>4h</code> chart</td>
+              </tr>
+              <tr>
+                <td>Evenly divisible</td>
+                <td><code>12h</code> (720m) on <code>15m</code> (ratio 48)</td>
+                <td><code>4h</code> (240m) on <code>45m</code> (5.33×)</td>
+              </tr>
+              <tr>
+                <td>Max ratio &lt;= 750×</td>
+                <td><code>12h</code> on <code>1m</code> (720×)</td>
+                <td><code>1D</code> on <code>1m</code> (1440×)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>Popular pairs traders start with: <strong>12h / 1h</strong> or <strong>1D / 1h</strong> for swing trading, <strong>4h / 15m</strong> for intraday swings, and <strong>1h / 5m</strong> for active intraday sessions. If you browse the HTF chart itself (where Chart TF = HTF), tick <code>Hide Signals on HTF</code> in <em>1. Core &amp; Appearance</em> to hide signal drawings while keeping alerts and accounting running.</p>
+        </div>
+      </section>
+
+      <section class="section-block" id="themes">
+        <h2 class="section-rule">Visual Themes &amp; chart readability <small>10 palettes in v3.1</small></h2>
+        <div class="prose">
+          <p><strong>IMG Pro, Core, and Lite v3.1</strong> ship with <strong>10 Visual Themes</strong> in <em>1. Core &amp; Appearance</em>—6 modern palettes built around the <strong>Chart Surface</strong> (<code>Dark</code> / <code>Light</code>) switch, plus 4 legacy themes. <strong>IMG Instrument Pro</strong> is the default out of the box.</p>
+        </div>
+        <div class="card-grid">
+          <div class="card">
+            <span class="pill pill--good" style="justify-self:start">Default · Modern</span>
+            <h3>IMG Instrument Pro</h3>
+            <p>High-clarity teal/coral/amber palette with automatic Dark and Light chart surface matching, non-overlapping right-edge <code>HTF HIGH / EQ 50% / HTF LOW</code> pills, and stepped borderless R:R boxes.</p>
+          </div>
+          <div class="card">
+            <span class="pill" style="justify-self:start">Modern (5 more)</span>
+            <h3>Instrument · Minimal · Institutional · Quant · Layers</h3>
+            <p>Five extra modern palettes tuned for different chart tastes: <strong>IMG Instrument</strong>, <strong>Price-First Minimal</strong> (lightest chart ink), <strong>Signature Institutional</strong>, <strong>Quant Desk</strong>, and <strong>Architectural Layers</strong>.</p>
+          </div>
+          <div class="card">
+            <span class="pill" style="justify-self:start">Chart Clarity</span>
+            <h3>Active Focus, R:R Boxes &amp; Trade Command HUD</h3>
+            <p><strong>Highlight Active Trades Only</strong> (ON by default) dims closed history so active zones and open positions stand out. <strong>Last N RR Boxes</strong> (<code>1–10</code>, default <code>3</code>) prioritises open trades first, and Pro's <strong>Trade Command HUD</strong> lists all open and pending positions.</p>
+          </div>
+          <div class="card">
+            <span class="pill" style="justify-self:start">Legacy (4 themes)</span>
+            <h3>Terminal Focus · Dark · Paper Light · Classic</h3>
+            <p>All four legacy themes remain available (and are the four themes in <strong>IMG Basic v3.0</strong>). Switch to <strong>Classic</strong> whenever you want full manual control over every colour picker in <em>10. Drawings &amp; Classic Colors</em>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" id="basic-note" data-only-tier="basic">
+        <h2 class="section-rule">What IMG Basic v3.0 includes <small>Free tier</small></h2>
+        <div class="prose">
+          <p>IMG Basic v3.0 runs on its own protected source (<code>IMGBASIC v3.0.txt</code>). It plots <strong>HTF Market Structure (MSB)</strong>, the <strong>Range 50% Line</strong> (ON by default), <strong>HTF Order Blocks</strong> (ON by default), and <strong>HTF Breakers</strong> (OFF by default), plus the four legacy Visual Themes (<code>Terminal Focus</code>, <code>Terminal Dark</code>, <code>Paper Light</code>, <code>Classic</code>) and active POI labels. It does not generate LTF signals, alerts, FVGs, position sizing, or backtesting—those start in <strong>Lite v3.1</strong> and scale up through <strong>Core</strong> and <strong>Pro</strong>.</p>
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="Page navigation">
+        <a href="index.html"><small>Previous</small><strong>← Manual Home</strong></a>
+        <a href="concepts.html"><small>Next</small><strong>2. Core Concepts →</strong></a>
+      </nav>
+    </main>
+  </div>
+
+  <dialog id="img-nav-drawer" class="nav-drawer" closedby="any" aria-labelledby="nav-drawer-h">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h1 id="nav-drawer-h" class="eyebrow eyebrow--signal" style="margin:0">IMG Manual</h1>
+      <form method="dialog"><button class="btn-ghost" value="close">Close</button></form>
+    </div>
+    <div class="tier-switcher" role="group" aria-label="Select IMG tier" style="margin-bottom:16px">
+      <button type="button" data-tier="basic">Basic</button>
+      <button type="button" data-tier="lite">Lite</button>
+      <button type="button" data-tier="core">Core</button>
+      <button type="button" data-tier="pro">Pro</button>
+    </div>
+    <nav class="nav-section">
+      <a class="nav-link" href="index.html">Manual Home</a>
+      <a class="nav-link" href="start.html" aria-current="page">1. Start Here</a>
+      <a class="nav-link" href="concepts.html">2. Core Concepts</a>
+      <a class="nav-link" href="settings.html">3. Settings Mirror</a>
+      <a class="nav-link" href="backtester.html">4. Backtester &amp; Execution</a>
+      <a class="nav-link" href="webhooks.html">5. Alerts &amp; Webhooks</a>
+      <a class="nav-link" href="optimizer.html">6. IMG Optimizer v2</a>
+      <a class="nav-link" href="aavwap.html">7A. Auto Anchored VWAP v2.8</a>
+      <a class="nav-link" href="trend-filter.html">7B. Trend Filter v2.1</a>
+      <a class="nav-link" href="tiers.html">8. Tier Matrix</a>
+      <a class="nav-link" href="changelog.html">9. v3.1 Release Notes</a>
+    </nav>
+  </dialog>
+
+  <dialog id="img-search-dialog" class="search-dialog" closedby="any" aria-labelledby="search-title">
+    <h1 id="search-title" class="sr-only">Search IMG Manual</h1>
+    <div class="search-head">
+      <span class="eyebrow">Search</span>
+      <input type="search" placeholder="Search any setting, v3.1 change, Optimizer v2, AAVWAP…" autofocus>
+      <form method="dialog"><button class="btn-ghost" value="close">Esc</button></form>
+    </div>
+    <div class="search-results"></div>
+  </dialog>
+
+  <script src="assets/settings-data.js"></script>
+  <script src="assets/manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <script>try{const t=localStorage.getItem("img-manual-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;}catch(_){}</script>
+  <title>2. Core Concepts — IMG v3.1 User Manual</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/manual.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="btn-ghost mobile-menu-btn" data-open-nav aria-label="Open chapters">☰</button>
+      <a class="img-logo" href="index.html">
+        <svg viewBox="0 -43 1686 430" aria-hidden="true">
+          <g transform="translate(0 -43) scale(6.71875)">
+            <path d="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z" fill="#FFB000"/>
+            <path d="M18 12H29V33H35.14L38 29H54V43H38L35.14 39H29V52H18V39H10V33H18Z" fill="#1A1300"/>
+          </g>
+          <path class="img-logo-word" transform="translate(568 0)" d="M0 0H96V344H0Z M200 344V0H346L419 228L494 0H634V344H541V92L457 344H374L289 92V344Z M1118 123C1118 42 1036 -6 921 -6C806 -6 725 62 725 172C725 287 806 350 916 350C981 350 1031 332 1054 305L1062 344H1118V153H919V218H1025C1025 257 986 277 926 277C861 277 823 237 823 172C823 102 861 67 926 67C986 67 1021 87 1025 123Z"/>
+        </svg>
+        <span class="img-logo-sub">User Manual · v3.1</span>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn-ghost" data-open-search>Search <kbd>⌘K</kbd></button>
+      <button type="button" class="btn-ghost" data-theme-toggle>Light mode</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="rail" aria-label="Manual navigation">
+      <div style="display:grid;gap:7px">
+        <span class="eyebrow">Your Tier</span>
+        <div class="tier-switcher" role="group" aria-label="Select IMG tier">
+          <button type="button" data-tier="basic">Basic</button>
+          <button type="button" data-tier="lite">Lite</button>
+          <button type="button" data-tier="core">Core</button>
+          <button type="button" data-tier="pro">Pro</button>
+        </div>
+      </div>
+      <nav class="nav-section">
+        <span class="nav-label">Learn</span>
+        <a class="nav-link" href="index.html">Manual Home</a>
+        <a class="nav-link" href="start.html">1. Start Here</a>
+        <a class="nav-link" href="concepts.html" aria-current="page">2. Core Concepts</a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Reference</span>
+        <a class="nav-link" href="settings.html">3. Settings Mirror <span class="pill">1:1 TV</span></a>
+        <a class="nav-link" href="backtester.html">4. Backtester &amp; Execution <span class="pill">Pro</span></a>
+        <a class="nav-link" href="webhooks.html">5. Alerts &amp; Webhooks</a>
+        <a class="nav-link" href="optimizer.html">6. IMG Optimizer v2 <span class="pill">Pro</span></a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Pro Companions</span>
+        <a class="nav-link" href="aavwap.html">7A. Auto Anchored VWAP <span class="pill">v2.8</span></a>
+        <a class="nav-link" href="trend-filter.html">7B. Trend Filter <span class="pill">v2.1</span></a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Suite</span>
+        <a class="nav-link" href="tiers.html">8. Tier Matrix</a>
+        <a class="nav-link" href="changelog.html">9. v3.1 Release Notes</a>
+      </nav>
+    </aside>
+
+    <main class="workspace">
+      <header class="page-head">
+        <span class="eyebrow eyebrow--signal">Section 2 · Visual System Guide</span>
+        <h1>Core Concepts</h1>
+        <p class="lead">Every concept behind IMG v3.1 in one visual sequence: structure, POIs, sweeps, LTF entries, stepped &amp; split exits, pending-limit supersede, position sizing, and session filters.</p>
+      </header>
+
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <a class="seg-btn" style="text-decoration:none" href="#msb-mss">1. MSB vs. MSS</a>
+        <a class="seg-btn" style="text-decoration:none" href="#pois">2. POIs &amp; Overlaps</a>
+        <a class="seg-btn" style="text-decoration:none" href="#sfp-ews">3. Sweeps &amp; Early Warning</a>
+        <a class="seg-btn" style="text-decoration:none" href="#setups">4. Setup Families</a>
+        <a class="seg-btn" style="text-decoration:none" href="#ltf-entries">5. LTF Entries &amp; Filters</a>
+        <a class="seg-btn" style="text-decoration:none" href="#exits-partials">6. Stepped &amp; Split Exits</a>
+        <a class="seg-btn" style="text-decoration:none" href="#invalidations">7. Supersede &amp; Invalidations</a>
+        <a class="seg-btn" style="text-decoration:none" href="#position-sizing">8. Position Sizing &amp; BE</a>
+        <a class="seg-btn" style="text-decoration:none" href="#sessions">9. Sessions &amp; Days</a>
+      </div>
+
+      <!-- 1. MSB vs MSS -->
+      <section class="section-block" id="msb-mss">
+        <h2 class="section-rule">1. HTF Market Structure: MSB vs. MSS <small>Basic → Pro</small></h2>
+        <div class="split-2">
+          <div class="prose">
+            <p><strong>MSB (Market Structure Break)</strong> is the standard model used on Basic, Lite, Core, and optionally Pro. It anchors the range to the swing extreme that caused the last structure break. Price must close beyond that outer level before bias flips.</p>
+            <p><strong>IMG Pro</strong> adds three <strong>MSS (Market Structure Shift)</strong> modes that move the active break line inward to internal HTF pivots:</p>
+            <ul>
+              <li><strong>First Opposite Pivot (MSS) — Pro v3.1 default:</strong> Moves the break line to the first opposite HTF pivot formed inside the new range.</li>
+              <li><strong>Closest Opposite Pivot (MSS):</strong> Keeps stepping the break line to the closest opposite HTF pivot within structure.</li>
+              <li><strong>Closest Pivot (MSS):</strong> Tightens unbroken opposite pivots on both sides of the range.</li>
+            </ul>
+            <div class="callout">
+              <p class="callout-title">v3.1 MSS POI Recalculation</p>
+              <p>Whenever an MSS pivot tightens in v3.1, fresh <strong>Order Blocks</strong>—and downstream <strong>Breakers</strong> if structure later flips—recalculate directly around that tightened pivot.</p>
+            </div>
+          </div>
+
+          <figure class="plate" data-plate="msb-mss" id="plate-concepts-msb">
+            <div class="plate-head">
+              <span class="plate-fig"><strong>FIG 2.1</strong> · MSB vs. MSS Break Tightening</span>
+              <span class="tier-badge" data-level="4"><i><b></b><b></b><b></b><b></b></i>Pro MSS</span>
+            </div>
+            <div class="plate-controls" role="group" aria-label="HTF Break Type">
+              <button type="button" class="seg-btn" data-mode="msb">MSB</button>
+              <button type="button" class="seg-btn" data-mode="first">First Opp Pivot</button>
+              <button type="button" class="seg-btn" data-mode="closestOpp">Closest Opp Pivot</button>
+              <button type="button" class="seg-btn" data-mode="closest">Closest Pivot</button>
+            </div>
+            <div class="plate-canvas"></div>
+            <figcaption class="plate-readout"><div class="note"></div><div class="plate-tags"></div></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 2. POIs & Overlaps -->
+      <section class="section-block" id="pois">
+        <h2 class="section-rule">2. Points of Interest &amp; FVG Overlaps <small>OB · Breaker · FVG</small></h2>
+        <div class="split-2">
+          <div class="prose">
+            <p>IMG plots three higher-timeframe Points of Interest:</p>
+            <ul>
+              <li><strong>Order Blocks (POI 1 — Basic+):</strong> The last opposing HTF candle before a structure break. Valid for the life of the HTF range unless <em>HTF Close Invalidates OBs/BRKRs</em> (Pro) is enabled.</li>
+              <li><strong>Breakers (POI 2 — Basic+):</strong> A former Order Block that failed when HTF structure flipped, now acting as support or resistance in the new direction.</li>
+              <li><strong>Fair Value Gaps (POI 3 — Lite+):</strong> Three-candle imbalances on the HTF, plotted independently of structure bias and invalidated once an HTF candle closes through them.</li>
+            </ul>
+            <p>In <strong>IMG Pro</strong>, <code>OB+FVG</code> and <code>BR+FVG</code> isolate only the band where an Order Block or Breaker intersects an active HTF FVG.</p>
+            <div class="callout">
+              <p class="callout-title">Two v3.1 POI rules</p>
+              <p><strong>1. Independent FVG tracking:</strong> <code>OB+FVG</code> and <code>BR+FVG</code> track against all active HTF FVGs even if <em>POI 3: Fair Value Gaps</em> is unchecked.<br>
+              <strong>2. Untested exit filter:</strong> Once price tests a POI, v3.1 marks it tested and excludes it from <em>Exit at Untested HTF POI</em> targets.</p>
+            </div>
+          </div>
+
+          <figure class="plate" data-plate="poi-overlap" id="plate-concepts-poi">
+            <div class="plate-head">
+              <span class="plate-fig"><strong>FIG 2.2</strong> · OB / Breaker + FVG Overlaps &amp; Tested State</span>
+              <span class="tier-badge" data-level="4"><i><b></b><b></b><b></b><b></b></i>Pro Overlaps</span>
+            </div>
+            <div class="plate-controls">
+              <button type="button" class="seg-btn" data-poimode="full">Full OB / Breaker</button>
+              <button type="button" class="seg-btn" data-poimode="overlap">OB+FVG / BR+FVG</button>
+              <button type="button" class="seg-btn" data-showfvg="true">POI 3: ON</button>
+              <button type="button" class="seg-btn" data-showfvg="false">POI 3: OFF</button>
+              <button type="button" class="seg-btn" data-tested="false">Untested</button>
+              <button type="button" class="seg-btn" data-tested="true">Tested</button>
+            </div>
+            <div class="plate-canvas"></div>
+            <figcaption class="plate-readout"><div class="note"></div><div class="plate-tags"></div></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 3. SFP vs No SFP Required x Early Warning -->
+      <section class="section-block" id="sfp-ews">
+        <h2 class="section-rule">3. No SFP Required vs. Early Warning <small>Pro · v3.1</small></h2>
+        <div class="split-2">
+          <div class="prose">
+            <p>A <strong>Swing Failure Pattern (SFP)</strong> happens when price wicks beyond a swing high or low and closes back inside. Two separate Pro controls handle sweep strictness and confirmation timing:</p>
+            <ul>
+              <li><strong>No SFP Required</strong> (<em>Section 5</em>): Decides <em>what qualifies as a sweep</em>. OFF = candle must close back inside the pivot. ON = candle may close beyond the pivot and still trigger once LTF structure breaks. Applies to LTF setups at POIs and HTF Liquidity setups (never Range Extremes).</li>
+              <li><strong>Early Warning</strong> (<em>Section 4</em>): Decides <em>when an HTF-LTF setup arms</em>. <code>None</code> (v3.1 default) waits for the HTF candle to close. <code>LTF Structure Break</code> or <code>LTF FVG</code> arms mid-HTF bar on the opposite LTF shift.</li>
+            </ul>
+            <div class="callout">
+              <p class="callout-title">How v3.1 eliminates duplicate alerts</p>
+              <p>With <strong>No SFP Required = ON</strong> and <strong>Early Warning = None</strong>, HTF-LTF setups wait for the HTF candle to close, trigger on LTF break, and then <strong>retire the broken pivot</strong> so one level cannot fire repeat H4–M15 alerts.</p>
+            </div>
+          </div>
+
+          <figure class="plate" data-plate="sfp-ews" id="plate-concepts-sfp">
+            <div class="plate-head">
+              <span class="plate-fig"><strong>FIG 2.3</strong> · Sweep Rule × Early Warning Timing</span>
+              <span class="pill pill--good">v3.1 Pivot Retirement</span>
+            </div>
+            <div class="plate-controls">
+              <button type="button" class="seg-btn" data-nosfp="false">SFP Required</button>
+              <button type="button" class="seg-btn" data-nosfp="true">No SFP Required</button>
+              <button type="button" class="seg-btn" data-ews="none">EWS: None</button>
+              <button type="button" class="seg-btn" data-ews="sb">EWS: LTF Break</button>
+              <button type="button" class="seg-btn" data-ews="fvg">EWS: LTF FVG</button>
+            </div>
+            <div class="plate-canvas"></div>
+            <figcaption class="plate-readout"><div class="note"></div><div class="plate-tags"></div></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 4. Setup Families -->
+      <section class="section-block" id="setups">
+        <h2 class="section-rule">4. Setup Families <small>Section 4 · Trade Setups</small></h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Setup Family</th><th>What triggers it</th><th>Minimum Tier</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Range Extreme Setups</td>
+                <td>HTF SFP at the active Range High or Range Low + LTF structure break. Works in both directions regardless of structure bias.</td>
+                <td><span class="tier-badge" data-level="2"><i><b></b><b></b><b></b><b></b></i>Lite+</span></td>
+              </tr>
+              <tr>
+                <td>HTF Liquidity Setups</td>
+                <td>HTF sweep of an internal HTF pivot + LTF structure break. Core: <code>At POIs</code>. Pro adds <code>All</code> and <code>All - With Structure</code>.</td>
+                <td><span class="tier-badge" data-level="3"><i><b></b><b></b><b></b><b></b></i>Core+</span></td>
+              </tr>
+              <tr>
+                <td>Old Untested Highs/Lows</td>
+                <td>HTF-LTF sweeps against prior untested swing highs and lows from earlier ranges (default ON in Pro v3.1).</td>
+                <td><span class="tier-badge" data-level="4"><i><b></b><b></b><b></b><b></b></i>Pro</span></td>
+              </tr>
+              <tr>
+                <td>LTF Setups at POIs</td>
+                <td>LTF sweep + LTF break inside an enabled HTF OB, Breaker, FVG, or overlap. Pro adds <code>Inside Confirmed Signal</code> to stack only inside a live HTF-LTF setup.</td>
+                <td><span class="tier-badge" data-level="2"><i><b></b><b></b><b></b><b></b></i>Lite+</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. LTF Break Types, Entry Modes & Filters -->
+      <section class="section-block" id="ltf-entries">
+        <h2 class="section-rule">5. LTF Break Types, Entry Modes &amp; Filters <small>Section 5 · Entries</small></h2>
+        <div class="split-2">
+          <div class="prose">
+            <p>Once an HTF sweep or POI tap happens, <strong>LTF Break Type</strong> defines which lower-timeframe level price must close past to confirm the setup (Pro offers 6 modes: <code>MSB</code>, <code>MSS</code>, <code>CP: Closest Pivot</code>, <code>Breaker: High/Low</code> [default], <code>Breaker: Close</code>, and <code>First: Breaker or MSS</code>).</p>
+            <p><strong>Entry Mode</strong> then picks where your order sits: <strong>OB</strong> (Pro default), <strong>Breaker</strong> (Core default), <strong>MSB Level</strong> (Lite default), or immediate <strong>Market Entry On Signal</strong>.</p>
+            <ul>
+              <li><strong>Require FVG (Pro):</strong> Requires an LTF Fair Value Gap inside the setup box or on the breakout bar.</li>
+              <li><strong>Prem/Disc % (Pro):</strong> Restricts longs to the bottom X% of the HTF range and shorts to the top X% (<code>50%</code> uses the <code>Range 50% Line</code> midpoint; <code>0%</code> allows entries anywhere).</li>
+            </ul>
+          </div>
+
+          <figure class="plate" data-plate="ltf-entries" id="plate-concepts-entries">
+            <div class="plate-head">
+              <span class="plate-fig"><strong>FIG 2.4</strong> · LTF Entry Modes &amp; Confluence Filters</span>
+              <span class="tier-badge" data-level="2"><i><b></b><b></b><b></b><b></b></i>Lite → Pro</span>
+            </div>
+            <div class="plate-controls">
+              <button type="button" class="seg-btn" data-emode="ob">OB (Pro)</button>
+              <button type="button" class="seg-btn" data-emode="breaker">Breaker (Core+)</button>
+              <button type="button" class="seg-btn" data-emode="msb">MSB Level (Lite+)</button>
+              <button type="button" class="seg-btn" data-emode="market">Market</button>
+              <button type="button" class="seg-btn" data-efvg="true">Require FVG: ON</button>
+              <button type="button" class="seg-btn" data-efvg="false">FVG: OFF</button>
+              <button type="button" class="seg-btn" data-edisc="true">Prem/Disc 50%</button>
+              <button type="button" class="seg-btn" data-edisc="false">Any Range</button>
+            </div>
+            <div class="plate-canvas"></div>
+            <figcaption class="plate-readout"><div class="note"></div><div class="plate-tags"></div></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 6. Stepped & Split Exits -->
+      <section class="section-block" id="exits-partials">
+        <h2 class="section-rule">6. Stepped R:R &amp; Split POI / Range Exits <small>Section 6 · New v3.1</small></h2>
+        <div class="split-2">
+          <div class="prose">
+            <p>Final v3.1 splits structural take-profit exits into two independent percentage dropdowns alongside your 3 fixed-R:R partial slots:</p>
+            <ul>
+              <li><strong>1st / 2nd / 3rd Partial % At R:R:</strong> Fixed Risk:Reward targets (Pro). Lite &amp; Core use a single R:R input (100% exit when &gt; 0; signal-only mode when <code>0</code>).</li>
+              <li><strong>Exit at Untested HTF POI (Pro):</strong> Take <code>25%</code>, <code>33%</code>, <code>50%</code>, <code>75%</code>, or <code>100% (Balance)</code> at the closest untested opposing HTF POI.</li>
+              <li><strong>Exit at Range Extreme (Pro):</strong> Independently take <code>25%</code>, <code>33%</code>, <code>50%</code>, <code>75%</code>, or <code>100% (Balance)</code> at the opposing HTF Range Extreme.</li>
+              <li><strong>Opposite Signal Exit (Core+):</strong> Closes any remaining balance immediately if an opposing signal triggers first—trumping unhit partials.</li>
+            </ul>
+            <p>All active targets sort closest-to-furthest, merge equal-price TPs, and promote exact <code>33%</code> thirds (`100/3%`) so zero dust units ever remain open. Without Opposite Signal or Session exit, active partials must sum to 100%.</p>
+          </div>
+
+          <figure class="plate" data-plate="exits-partials" id="plate-concepts-exits">
+            <div class="plate-head">
+              <span class="plate-fig"><strong>FIG 2.5</strong> · Stepped R:R Boxes &amp; Split Structural Exits</span>
+              <span class="pill pill--good">v3.1 Split Exits</span>
+            </div>
+            <div class="plate-controls">
+              <button type="button" class="seg-btn" data-exitmode="split">33% R:R + 33% POI + Range</button>
+              <button type="button" class="seg-btn" data-exitmode="opp">Opposite Signal Trumps</button>
+              <button type="button" class="seg-btn" data-exitmode="lite">Lite/Core Single R:R</button>
+            </div>
+            <div class="plate-canvas"></div>
+            <figcaption class="plate-readout"><div class="note"></div></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 7. Pending-Limit Supersede & Unentered Invalidations -->
+      <section class="section-block" id="invalidations">
+        <h2 class="section-rule">7. Pending-Limit Supersede &amp; Invalidations <small>Sections 5 &amp; 7 · v3.1</small></h2>
+        <div class="split-2">
+          <div class="prose">
+            <p>Unfilled limit orders do not sit stale forever when market conditions change:</p>
+            <ul>
+              <li><strong>Automatic Pending-Limit Supersede (new in v3.1):</strong> When your open + pending count hits <code>Max Longs</code> or <code>Max Shorts</code> and a fresher same-direction setup prints, IMG cancels the stale unfilled limit first (<code>Replaced by Newer Long/Short Setup</code>) and then places the new limit. Filled positions and limits filling on the same bar are never superseded, and webhooks receive the cancel before the new entry.</li>
+              <li><strong>Optional Unentered Invalidations (Section 7):</strong> Cancel pending limits early on an <strong>Opposite HTF SFP</strong>, a <strong>Confirmed Opposite Setup</strong>, an <strong>HTF MS Break</strong>, or reject setups whose <strong>Signal Pivot is Outside MS</strong>.</li>
+            </ul>
+          </div>
+
+          <figure class="plate" data-plate="invalidations" id="plate-concepts-inv">
+            <div class="plate-head">
+              <span class="plate-fig"><strong>FIG 2.6</strong> · Pending-Limit Supersede &amp; Invalidations</span>
+              <span class="tier-badge" data-level="4"><i><b></b><b></b><b></b><b></b></i>Pro</span>
+            </div>
+            <div class="plate-controls">
+              <button type="button" class="seg-btn" data-inv="supersede">v3.1 Limit Supersede</button>
+              <button type="button" class="seg-btn" data-inv="oppSfp">Opposite HTF SFP</button>
+              <button type="button" class="seg-btn" data-inv="msBreak">HTF MS Break</button>
+            </div>
+            <div class="plate-canvas"></div>
+            <figcaption class="plate-readout"><div class="note"></div><div class="plate-tags"></div></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 8. Position Sizing, Fees, Leverage & Move SL to BE -->
+      <section class="section-block" id="position-sizing">
+        <h2 class="section-rule">8. Position Sizing, Leverage, Fees &amp; Breakeven <small>Section 8 · Risk Management</small></h2>
+        <div class="split-2">
+          <div class="prose">
+            <p>IMG solves exact position size directly from your entry-to-stop distance so a normal stop-out stays inside your risk budget—including both entry and stop-exit fees:</p>
+            <ul>
+              <li><strong>Risk Mode &amp; Risk / Trade:</strong> Risk either a percentage of capital (<code>% Of Capital</code>, Lite+) or a fixed dollar amount (<code>Fixed $ Value</code>, Pro).</li>
+              <li><strong>Available Capital vs. Size from Equity (PV):</strong> OFF sizes from realised capital minus open margin; ON sizes from live mark-to-market equity (realised + unrealised P&amp;L).</li>
+              <li><strong>SL Ticks &amp; Use Breaker for SL:</strong> Adds a tick buffer past the stop level, or tightens the initial stop behind the LTF Breaker candle instead of the sweep wick.</li>
+              <li><strong>Max Leverage &amp; Max Risk %:</strong> <code>Max Leverage</code> (default <code>100x</code>) caps total notional size on tight stops; <code>Max Risk %</code> (Section 5) skips setups whose stop distance % is too wide.</li>
+              <li><strong>Move SL to BE at R:R (Pro default <code>2</code>):</strong> Shifts your stop to entry price once price reaches +nR on a bar after entry, updating the Trade Command HUD to <code>ENTRY OR BETTER</code>.</li>
+            </ul>
+          </div>
+
+          <figure class="plate" data-plate="position-sizing" id="plate-concepts-ps">
+            <div class="plate-head">
+              <span class="plate-fig"><strong>FIG 2.7</strong> · Interactive Position Sizing &amp; BE Calculator</span>
+              <span class="tier-badge" data-level="2"><i><b></b><b></b><b></b><b></b></i>Lite → Pro</span>
+            </div>
+            <div class="plate-controls" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+              <label style="display:grid;gap:3px;font-family:var(--img-font-mono);font-size:10.5px;color:var(--img-color-muted)">Capital ($)
+                <input type="number" data-ps-cap value="10000" min="100" step="1000" style="padding:5px 7px;border-radius:4px;border:1px solid var(--img-color-line-strong);background:var(--img-color-bg);color:var(--img-color-text);font-family:var(--img-font-mono);font-size:12px">
+              </label>
+              <label style="display:grid;gap:3px;font-family:var(--img-font-mono);font-size:10.5px;color:var(--img-color-muted)">Risk / Trade (%)
+                <input type="number" data-ps-risk value="1" min="0.1" max="10" step="0.25" style="padding:5px 7px;border-radius:4px;border:1px solid var(--img-color-line-strong);background:var(--img-color-bg);color:var(--img-color-text);font-family:var(--img-font-mono);font-size:12px">
+              </label>
+              <label style="display:grid;gap:3px;font-family:var(--img-font-mono);font-size:10.5px;color:var(--img-color-muted)">Stop Dist (%)
+                <input type="number" data-ps-stop value="1.2" min="0.1" max="10" step="0.1" style="padding:5px 7px;border-radius:4px;border:1px solid var(--img-color-line-strong);background:var(--img-color-bg);color:var(--img-color-text);font-family:var(--img-font-mono);font-size:12px">
+              </label>
+              <label style="display:grid;gap:3px;font-family:var(--img-font-mono);font-size:10.5px;color:var(--img-color-muted)">Max Lev (x)
+                <input type="number" data-ps-lev value="10" min="1" max="100" step="1" style="padding:5px 7px;border-radius:4px;border:1px solid var(--img-color-line-strong);background:var(--img-color-bg);color:var(--img-color-text);font-family:var(--img-font-mono);font-size:12px">
+              </label>
+              <label style="display:grid;gap:3px;font-family:var(--img-font-mono);font-size:10.5px;color:var(--img-color-muted)">Fee/side (%)
+                <input type="number" data-ps-fee value="0.06" min="0" max="1" step="0.01" style="padding:5px 7px;border-radius:4px;border:1px solid var(--img-color-line-strong);background:var(--img-color-bg);color:var(--img-color-text);font-family:var(--img-font-mono);font-size:12px">
+              </label>
+              <label style="display:grid;gap:3px;font-family:var(--img-font-mono);font-size:10.5px;color:var(--img-color-muted)">Move SL to BE (R)
+                <input type="number" data-ps-be value="2" min="0.5" max="10" step="0.5" style="padding:5px 7px;border-radius:4px;border:1px solid var(--img-color-line-strong);background:var(--img-color-bg);color:var(--img-color-text);font-family:var(--img-font-mono);font-size:12px">
+              </label>
+            </div>
+            <div class="plate-canvas"></div>
+            <figcaption class="plate-readout"><div class="note"></div><div class="plate-tags"></div></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 9. Sessions & Day Filtering -->
+      <section class="section-block" id="sessions">
+        <h2 class="section-rule">9. Sessions, Day Filter &amp; Window End <small>Section 9 · Pro</small></h2>
+        <div class="split-2">
+          <div class="prose">
+            <p><strong>Trade Days</strong> uses TradingView's 1–7 numbering where <code>1 = Sun</code>, <code>2 = Mon</code>, <code>3 = Tue</code>, <code>4 = Wed</code>, <code>5 = Thu</code>, <code>6 = Fri</code>, <code>7 = Sat</code> (v3.1 default <code>1234567</code> = all 7 days). Enable <strong>Session 1</strong> and/or <strong>Session 2</strong> in your chosen UTC timezone to restrict entries to specific intraday windows.</p>
+            <p>In v3.1, the engine looks one scheduled bar ahead: <strong>unfilled limit orders always cancel at session end</strong> (even if <em>Auto Close Positions at Session End</em> is OFF), and day filtering works accurately on daily charts even when both intraday sessions are unchecked.</p>
+          </div>
+
+          <figure class="plate" data-plate="sessions" id="plate-concepts-sessions">
+            <div class="plate-head">
+              <span class="plate-fig"><strong>FIG 2.8</strong> · Session Window &amp; Unfilled Limit Handling</span>
+              <span class="tier-badge" data-level="4"><i><b></b><b></b><b></b><b></b></i>Pro</span>
+            </div>
+            <div class="plate-controls">
+              <button type="button" class="seg-btn" data-sclose="false">Auto Close: OFF</button>
+              <button type="button" class="seg-btn" data-sclose="true">Auto Close: ON</button>
+            </div>
+            <div class="plate-canvas"></div>
+            <figcaption class="plate-readout"><div class="note"></div></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="Page navigation">
+        <a href="start.html"><small>Previous</small><strong>← 1. Start Here</strong></a>
+        <a href="settings.html"><small>Next</small><strong>3. Settings Mirror →</strong></a>
+      </nav>
+    </main>
+  </div>
+
+  <dialog id="img-nav-drawer" class="nav-drawer" closedby="any" aria-labelledby="nav-drawer-h">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h1 id="nav-drawer-h" class="eyebrow eyebrow--signal" style="margin:0">IMG Manual</h1>
+      <form method="dialog"><button class="btn-ghost" value="close">Close</button></form>
+    </div>
+    <div class="tier-switcher" role="group" aria-label="Select IMG tier" style="margin-bottom:16px">
+      <button type="button" data-tier="basic">Basic</button>
+      <button type="button" data-tier="lite">Lite</button>
+      <button type="button" data-tier="core">Core</button>
+      <button type="button" data-tier="pro">Pro</button>
+    </div>
+    <nav class="nav-section">
+      <a class="nav-link" href="index.html">Manual Home</a>
+      <a class="nav-link" href="start.html">1. Start Here</a>
+      <a class="nav-link" href="concepts.html" aria-current="page">2. Core Concepts</a>
+      <a class="nav-link" href="settings.html">3. Settings Mirror</a>
+      <a class="nav-link" href="backtester.html">4. Backtester &amp; Execution</a>
+      <a class="nav-link" href="webhooks.html">5. Alerts &amp; Webhooks</a>
+      <a class="nav-link" href="optimizer.html">6. IMG Optimizer v2</a>
+      <a class="nav-link" href="aavwap.html">7A. Auto Anchored VWAP v2.8</a>
+      <a class="nav-link" href="trend-filter.html">7B. Trend Filter v2.1</a>
+      <a class="nav-link" href="tiers.html">8. Tier Matrix</a>
+      <a class="nav-link" href="changelog.html">9. v3.1 Release Notes</a>
+    </nav>
+  </dialog>
+
+  <dialog id="img-search-dialog" class="search-dialog" closedby="any" aria-labelledby="search-title">
+    <h1 id="search-title" class="sr-only">Search IMG Manual</h1>
+    <div class="search-head">
+      <span class="eyebrow">Search</span>
+      <input type="search" placeholder="Search any setting, v3.1 change, Optimizer v2, AAVWAP…" autofocus>
+      <form method="dialog"><button class="btn-ghost" value="close">Esc</button></form>
+    </div>
+    <div class="search-results"></div>
+  </dialog>
+
+  <script src="assets/settings-data.js"></script>
+  <script src="assets/diagrams.js"></script>
+  <script src="assets/manual.js"></script>
+</body>
+</html>

@@ -2,10 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://docs.imgpro.ai/</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://docs.imgpro.ai/start</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://docs.imgpro.ai/concepts</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://docs.imgpro.ai/settings</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://docs.imgpro.ai/backtester</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://docs.imgpro.ai/webhooks</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://docs.imgpro.ai/optimizer</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://docs.imgpro.ai/optimizer/getting-started/</loc>
     <lastmod>2026-11-04</lastmod>
+  </url>
+  <url>
+    <loc>https://docs.imgpro.ai/aavwap</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://docs.imgpro.ai/trend-filter</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://docs.imgpro.ai/tiers</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://docs.imgpro.ai/changelog</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
 </urlset>

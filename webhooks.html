@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <script>try{const t=localStorage.getItem("img-manual-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;}catch(_){}</script>
+  <title>5. Alerts &amp; Webhooks — IMG v3.1 User Manual</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/manual.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="btn-ghost mobile-menu-btn" data-open-nav aria-label="Open chapters">☰</button>
+      <a class="img-logo" href="index.html">
+        <svg viewBox="0 -43 1686 430" aria-hidden="true">
+          <g transform="translate(0 -43) scale(6.71875)">
+            <path d="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z" fill="#FFB000"/>
+            <path d="M18 12H29V33H35.14L38 29H54V43H38L35.14 39H29V52H18V39H10V33H18Z" fill="#1A1300"/>
+          </g>
+          <path class="img-logo-word" transform="translate(568 0)" d="M0 0H96V344H0Z M200 344V0H346L419 228L494 0H634V344H541V92L457 344H374L289 92V344Z M1118 123C1118 42 1036 -6 921 -6C806 -6 725 62 725 172C725 287 806 350 916 350C981 350 1031 332 1054 305L1062 344H1118V153H919V218H1025C1025 257 986 277 926 277C861 277 823 237 823 172C823 102 861 67 926 67C986 67 1021 87 1025 123Z"/>
+        </svg>
+        <span class="img-logo-sub">User Manual · v3.1</span>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn-ghost" data-open-search>Search <kbd>⌘K</kbd></button>
+      <button type="button" class="btn-ghost" data-theme-toggle>Light mode</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="rail" aria-label="Manual navigation">
+      <div style="display:grid;gap:7px">
+        <span class="eyebrow">Your Tier</span>
+        <div class="tier-switcher" role="group" aria-label="Select IMG tier">
+          <button type="button" data-tier="basic">Basic</button>
+          <button type="button" data-tier="lite">Lite</button>
+          <button type="button" data-tier="core">Core</button>
+          <button type="button" data-tier="pro">Pro</button>
+        </div>
+      </div>
+      <nav class="nav-section">
+        <span class="nav-label">Learn</span>
+        <a class="nav-link" href="index.html">Manual Home</a>
+        <a class="nav-link" href="start.html">1. Start Here</a>
+        <a class="nav-link" href="concepts.html">2. Core Concepts</a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Reference</span>
+        <a class="nav-link" href="settings.html">3. Settings Mirror <span class="pill">1:1 TV</span></a>
+        <a class="nav-link" href="backtester.html">4. Backtester &amp; Execution <span class="pill">Pro</span></a>
+        <a class="nav-link" href="webhooks.html" aria-current="page">5. Alerts &amp; Webhooks</a>
+        <a class="nav-link" href="optimizer.html">6. IMG Optimizer v2 <span class="pill">Pro</span></a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Pro Companions</span>
+        <a class="nav-link" href="aavwap.html">7A. Auto Anchored VWAP <span class="pill">v2.8</span></a>
+        <a class="nav-link" href="trend-filter.html">7B. Trend Filter <span class="pill">v2.1</span></a>
+      </nav>
+      <nav class="nav-section">
+        <span class="nav-label">Suite</span>
+        <a class="nav-link" href="tiers.html">8. Tier Matrix</a>
+        <a class="nav-link" href="changelog.html">9. v3.1 Release Notes</a>
+      </nav>
+    </aside>
+
+    <main class="workspace">
+      <header class="page-head">
+        <span class="eyebrow eyebrow--signal">Section 5 · Lite · Core · Pro</span>
+        <h1>Alerts &amp; Webhook Setup</h1>
+        <p class="lead">Configure TradingView alerts once, isolate live position sizing with v3.1 <strong>Live Trading Mode</strong>, and read every alert payload your chart emits.</p>
+      </header>
+
+      <!-- Live Trading Mode -->
+      <section class="section-block" id="live-mode">
+        <h2 class="section-rule">1. Why turn on Live Trading Mode first <small>New in v3.1</small></h2>
+        <div class="prose">
+          <p>Before v3.1, enabling dynamic position sizing with the backtester meant months of historical trades altered your current capital before your first real order ever fired. <strong>Live Trading Mode</strong> (in <em>Risk Management &amp; Position Sizing</em>, available on <strong>Lite</strong>, <strong>Core</strong>, and <strong>Pro</strong>) fixes that directly:</p>
+          <ul>
+            <li><strong>Full-history levels:</strong> HTF market structure, Order Blocks, Breakers, FVGs, and internal liquidity still compute from full chart history so every zone is ready on your start bar.</li>
+            <li><strong>Fresh trade start:</strong> Signals, webhook alerts, and—on Pro—dynamic compounding position sizing only begin from your chosen date/time onward.</li>
+            <li><strong>On-chart proof:</strong> The <strong>Trade Command HUD</strong> displays <code>LIVE FROM yy-MM-dd HH:mm</code> on its footer across all four HUD layouts so you can confirm live gating before walking away from the chart.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Interactive Alert & Webhook Configurator -->
+      <section class="section-block" id="configurator" data-webhook-builder>
+        <h2 class="section-rule">2. Alert &amp; Payload Previewer <small data-tier-name>IMG Pro v3.1</small></h2>
+        <div class="split-2">
+          <div class="card" style="gap:16px">
+            <span class="eyebrow eyebrow--signal">Configure your chart</span>
+            <label style="display:grid;gap:6px;font-size:13.5px">
+              <strong>1. Core &amp; Appearance &gt; Alerts</strong>
+              <select data-wb-alerts style="padding:8px 10px;border-radius:6px;border:1px solid var(--img-color-line-strong);background:var(--img-color-bg);color:var(--img-color-text);font-family:var(--img-font-mono);font-size:12.5px">
+                <option value="Valid Signals" selected>Valid Signals (Recommended for live trading)</option>
+                <option value="All">All (Includes SFPs &amp; filtered setups)</option>
+              </select>
+            </label>
+            <label style="display:flex;align-items:center;gap:10px;font-size:13.5px;cursor:pointer">
+              <input type="checkbox" data-wb-live checked>
+              <span><strong>Live Trading Mode</strong> enabled</span>
+            </label>
+            <label style="display:grid;gap:6px;font-size:13.5px">
+              <strong>Start Date / Time (UTC)</strong>
+              <input type="datetime-local" data-wb-date value="2026-12-06T00:00" style="padding:8px 10px;border-radius:6px;border:1px solid var(--img-color-line-strong);background:var(--img-color-bg);color:var(--img-color-text);font-family:var(--img-font-mono);font-size:12.5px">
+            </label>
+
+            <div class="callout" style="margin-top:4px">
+              <p class="callout-title">Position Sizing Behaviour</p>
+              <p data-wb-sizing></p>
+            </div>
+
+            <div class="tv-table">
+              <div class="tv-table-hdr"><span>TRADE COMMAND HUD</span><span style="color:#4dc7b0">SCANNING</span></div>
+              <div class="tv-row"><span class="k">Active / Pending</span><span class="v">0 / 0</span></div>
+              <div class="tv-row is-live" data-wb-status><span class="k">LIVE FROM</span><span class="v">26-12-06 00:00</span></div>
+            </div>
+          </div>
+
+          <div style="display:grid;gap:14px">
+            <span class="eyebrow">Sample Confirmed-Bar Alert Payload</span>
+            <pre data-wb-payload></pre>
+            <div class="callout">
+              <p class="callout-title">TradingView Alert Dialog Settings</p>
+              <p>1. Open <strong>Alerts (Alt+A) → Create Alert</strong>.<br>
+              2. Condition: select your <strong>IMG indicator</strong> → <strong>Any alert() function call</strong>.<br>
+              3. Under <strong>Notifications</strong>, paste your webhook URL (if automating) or enable app/email alerts.<br>
+              4. Leave Message blank—IMG builds the exact event payload itself and deduplicates to <strong>at most once per confirmed bar</strong> (<code>#190</code>).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Event Catalogue -->
+      <section class="section-block" id="events">
+        <h2 class="section-rule">3. Alert Event Types <small>Valid Signals vs. All</small></h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Event</th><th>Included in <code>Valid Signals</code></th><th>Included in <code>All</code></th><th>Key fields sent</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Valid Trade Setup</td>
+                <td><span class="pill pill--good">Yes</span></td>
+                <td><span class="pill pill--good">Yes</span></td>
+                <td>Setup type, ID, Side, Limit/Market, Size ($ &amp; units), Risk %, TPs, Entry, Stop, Capital</td>
+              </tr>
+              <tr>
+                <td>Limit Entry Hit / Market Entry</td>
+                <td><span class="pill pill--good">Yes</span></td>
+                <td><span class="pill pill--good">Yes</span></td>
+                <td>Event title, ID, HTF/LTF tag</td>
+              </tr>
+              <tr>
+                <td>Entry Invalidated</td>
+                <td><span class="pill pill--good">Yes</span></td>
+                <td><span class="pill pill--good">Yes</span></td>
+                <td>ID + exact reason (<code>Stop Loss Hit Before Entry</code>, <code>Replaced by Newer Long/Short Setup</code>—always sent <em>before</em> the replacement entry alert—<code>Session Closed Before Entry</code>, <code>MS Break</code>, etc.)</td>
+              </tr>
+              <tr>
+                <td>Take Profit / Stop Loss / Fluid / Session Exit</td>
+                <td><span class="pill pill--good">Yes</span></td>
+                <td><span class="pill pill--good">Yes</span></td>
+                <td>Exit type, ID, Price, Net Profit %, Units Exited, Fees $, Trade Status</td>
+              </tr>
+              <tr>
+                <td>Stop Loss Adjusted to Entry</td>
+                <td><span class="pill pill--good">Yes</span></td>
+                <td><span class="pill pill--good">Yes</span></td>
+                <td>ID, new Stop Loss (= entry price)</td>
+              </tr>
+              <tr>
+                <td>HTF / LTF SFP markers &amp; filtered setups</td>
+                <td><span class="pill">No</span></td>
+                <td><span class="pill pill--good">Yes</span></td>
+                <td>Early watch alerts when a sweep confirms or a setup fails a filter (e.g. missing FVG)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Optimizer -> TradingView -> Live Mode Handoff -->
+      <section class="section-block" id="optimizer-handoff">
+        <h2 class="section-rule">4. Optimizer v2 → TradingView Live Workflow <small>Pro</small></h2>
+        <div class="prose">
+          <ol>
+            <li>Find candidate settings on <strong>optimizer.imgpro.ai</strong> (see <a href="optimizer.html#apply-to-tv">Section 6 · IMG Optimizer v2</a>; Optimizer v2 screens against running <strong>Equity Max DD</strong> by default to match v3.1's headline DD).</li>
+            <li>Apply those settings to <strong>IMG PRO - V3.1</strong> on the exact same exchange symbol and HTF/LTF pair using either the Manual Checklist or Copy AI Prompt.</li>
+            <li>With the backtester enabled (ON by default in v3.1), confirm the chart's trade count, return, and drawdown match the Optimizer card.</li>
+            <li>Set your real account <strong>Capital</strong>, <strong>Max Risk per Trade</strong>, <strong>Maker/Taker Fees</strong>, and <strong>Max Leverage</strong>.</li>
+            <li>Tick <strong>Live Trading Mode</strong>, set the timestamp to right now (or the next bar open), verify <code>LIVE FROM</code> appears in the Trade Command HUD, and create your TradingView <code>Any alert() function call</code> alert.</li>
+          </ol>
+          <p><strong>Important:</strong> Whenever you edit any indicator setting later, delete and recreate your TradingView alert—TradingView snapshots indicator inputs at the moment the alert is created.</p>
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="Page navigation">
+        <a href="backtester.html"><small>Previous</small><strong>← 4. Backtester &amp; Execution</strong></a>
+        <a href="optimizer.html"><small>Next</small><strong>6. IMG Optimizer v2 →</strong></a>
+      </nav>
+    </main>
+  </div>
+
+  <dialog id="img-nav-drawer" class="nav-drawer" closedby="any" aria-labelledby="nav-drawer-h">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h1 id="nav-drawer-h" class="eyebrow eyebrow--signal" style="margin:0">IMG Manual</h1>
+      <form method="dialog"><button class="btn-ghost" value="close">Close</button></form>
+    </div>
+    <div class="tier-switcher" role="group" aria-label="Select IMG tier" style="margin-bottom:16px">
+      <button type="button" data-tier="basic">Basic</button>
+      <button type="button" data-tier="lite">Lite</button>
+      <button type="button" data-tier="core">Core</button>
+      <button type="button" data-tier="pro">Pro</button>
+    </div>
+    <nav class="nav-section">
+      <a class="nav-link" href="index.html">Manual Home</a>
+      <a class="nav-link" href="start.html">1. Start Here</a>
+      <a class="nav-link" href="concepts.html">2. Core Concepts</a>
+      <a class="nav-link" href="settings.html">3. Settings Mirror</a>
+      <a class="nav-link" href="backtester.html">4. Backtester &amp; Execution</a>
+      <a class="nav-link" href="webhooks.html" aria-current="page">5. Alerts &amp; Webhooks</a>
+      <a class="nav-link" href="optimizer.html">6. IMG Optimizer v2</a>
+      <a class="nav-link" href="aavwap.html">7A. Auto Anchored VWAP v2.8</a>
+      <a class="nav-link" href="trend-filter.html">7B. Trend Filter v2.1</a>
+      <a class="nav-link" href="tiers.html">8. Tier Matrix</a>
+      <a class="nav-link" href="changelog.html">9. v3.1 Release Notes</a>
+    </nav>
+  </dialog>
+
+  <dialog id="img-search-dialog" class="search-dialog" closedby="any" aria-labelledby="search-title">
+    <h1 id="search-title" class="sr-only">Search IMG Manual</h1>
+    <div class="search-head">
+      <span class="eyebrow">Search</span>
+      <input type="search" placeholder="Search any setting, v3.1 change, Optimizer v2, AAVWAP…" autofocus>
+      <form method="dialog"><button class="btn-ghost" value="close">Esc</button></form>
+    </div>
+    <div class="search-results"></div>
+  </dialog>
+
+  <script src="assets/settings-data.js"></script>
+  <script src="assets/manual.js"></script>
+</body>
+</html>
