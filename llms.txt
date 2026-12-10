@@ -1,0 +1,23 @@
+# IMG Pro v3.1 & IMG Optimizer v2 Documentation
+
+> Official documentation for the IMG TradingView indicator suite (IMG Basic v3.0, IMG Lite v3.1, IMG Core v3.1, IMG Pro v3.1), IMG Optimizer v2, Auto Anchored VWAP v2.8, and Trend Filter v2.1.
+
+- Main site: https://www.imgpro.ai/
+- Documentation: https://docs.imgpro.ai/
+- IMG Optimizer v2: https://optimizer.imgpro.ai/
+- TradingView scripts: https://www.tradingview.com/u/IMGPro/
+
+## Manual Chapters
+
+- [Manual Home](https://docs.imgpro.ai/): Overview of IMG Basic v3.0, IMG Lite v3.1, IMG Core v3.1, IMG Pro v3.1, IMG Optimizer v2, and Pro companions.
+- [1. Start Here](https://docs.imgpro.ai/start): Adding TradingView invite-only scripts, valid HTF/LTF timeframe pairs, and all 10 Visual Themes.
+- [2. Core Concepts](https://docs.imgpro.ai/concepts): Interactive visual guides for MSB vs MSS, Order Blocks, Breakers, Fair Value Gaps (FVG), OB+FVG overlaps, No SFP Required vs Early Warning, LTF Entry Modes, Split Partial Exits, Pending-Limit Supersede, Position Sizing & Fees, and Sessions.
+- [3. Settings Mirror](https://docs.imgpro.ai/settings): 1:1 TradingView Settings dialog reference covering all 10 input groups, exact defaults per tier, and v3.1 rules.
+- [4. Backtester & Execution](https://docs.imgpro.ai/backtester): Dual Max Drawdown (Running Equity vs Closed), realistic limit gap fills, maker/taker fees, Sharpe/Sortino ratios, pending-limit supersede, and Trade Command HUD.
+- [5. Alerts & Webhooks](https://docs.imgpro.ai/webhooks): TradingView alert() webhook setup, Live Trading Mode, event payload reference, and Optimizer-to-TradingView live workflow.
+- [6. IMG Optimizer v2](https://docs.imgpro.ai/optimizer): How Engine v2 5-priority Pareto search works, Running Equity DD vs Closed DD, Setups/Search/My Charts screens, 8 lockable parameters, confidence checks, CSV export, and applying setups to TradingView.
+- [IMG Optimizer Getting Started Guide](https://docs.imgpro.ai/optimizer/getting-started/): Visual walkthrough of IMG Optimizer for Pro members.
+- [7A. Auto Anchored VWAP v2.8](https://docs.imgpro.ai/aavwap): Bias shifts, Handoff VWAP/SMA chains, session anchors, and 6 built-in TradingView alerts.
+- [7B. Trend Filter v2.1](https://docs.imgpro.ai/trend-filter): Short (Daily) and Long (Weekly) dual-anchor VWAP/SMA regime alignment and period breach alerts.
+- [8. Tier Comparison Matrix](https://docs.imgpro.ai/tiers): Exact Pine tier-gate comparison across IMG Basic v3.0, IMG Lite v3.1, IMG Core v3.1, and IMG Pro v3.1.
+- [9. v3.1 & Optimizer v2 Release Notes](https://docs.imgpro.ai/changelog): Full changelog, template migration compatibility (107 legacy + 6 appended inputs), and suite version table.

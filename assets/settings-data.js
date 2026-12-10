@@ -7,17 +7,17 @@
 
 window.IMG_MANUAL_DATA = {
   pages: [
-    { title: "Manual Home", href: "index.html", tag: "Overview", desc: "Suite map, tier switcher, and what changed in v3.1 + Optimizer v2." },
-    { title: "1. Start Here", href: "start.html", tag: "Setup", desc: "Add invite-only scripts, pick HTF/LTF pairs, and choose among all 10 Visual Themes." },
-    { title: "2. Core Concepts", href: "concepts.html", tag: "Visual Guides", desc: "Interactive diagrams for MSB/MSS, POIs, SFP vs Early Warning, Entries, Split Exits, Supersede/Invalidations, Position Sizing, and Sessions." },
-    { title: "3. Settings Mirror", href: "settings.html", tag: "1:1 TV Mirror", desc: "All 10 TradingView settings sections with per-tier defaults, v3.1 rules, and direct links to visual guides." },
-    { title: "4. Backtester & Execution", href: "backtester.html", tag: "Pro", desc: "Dual Max DD (Equity vs Closed), gap fills, pending-limit supersede, fees, Sharpe/Sortino, Trade Command HUD." },
-    { title: "5. Alerts & Webhooks", href: "webhooks.html", tag: "Lite+", desc: "TradingView alerts, Live Trading Mode start date, cancel-before-entry ordering, payload fields." },
-    { title: "6. IMG Optimizer v2", href: "optimizer.html", tag: "Pro", desc: "5-priority Pareto TPE search, Running Equity vs Closed DD, Guided vs Custom runs, Locked Parameters, Trade Ledger CSV, AI/Manual apply." },
-    { title: "7A. Auto Anchored VWAP v2.8", href: "aavwap.html", tag: "Pro Companion", desc: "Bias shifts, First & Handoff anchors, Handoff Aggression, 6 alerts." },
-    { title: "7B. Trend Filter v2.1", href: "trend-filter.html", tag: "Pro Companion", desc: "Short (D) + Long (W) dual-anchor filter, BB boxes, breach alerts." },
-    { title: "8. Tier Comparison Matrix", href: "tiers.html", tag: "All Tiers", desc: "Filterable breakdown across Basic v3.0, Lite, Core, Pro, Optimizer v2 & Companions." },
-    { title: "9. v3.1 Release Notes", href: "changelog.html", tag: "v3.1", desc: "Final v3.1 release summary, 10 themes, split exits, pending-limit supersede, and template migration." }
+    { title: "Manual Home", href: "/", tag: "Overview", desc: "Suite map, tier switcher, and what changed in v3.1 + Optimizer v2." },
+    { title: "1. Start Here", href: "/start", tag: "Setup", desc: "Add invite-only scripts, pick HTF/LTF pairs, and choose among all 10 Visual Themes." },
+    { title: "2. Core Concepts", href: "/concepts", tag: "Visual Guides", desc: "Interactive diagrams for MSB/MSS, POIs, SFP vs Early Warning, Entries, Split Exits, Supersede/Invalidations, Position Sizing, and Sessions." },
+    { title: "3. Settings Mirror", href: "/settings", tag: "1:1 TV Mirror", desc: "All 10 TradingView settings sections with per-tier defaults, v3.1 rules, and direct links to visual guides." },
+    { title: "4. Backtester & Execution", href: "/backtester", tag: "Pro", desc: "Dual Max DD (Equity vs Closed), gap fills, pending-limit supersede, fees, Sharpe/Sortino, Trade Command HUD." },
+    { title: "5. Alerts & Webhooks", href: "/webhooks", tag: "Lite+", desc: "TradingView alerts, Live Trading Mode start date, cancel-before-entry ordering, payload fields." },
+    { title: "6. IMG Optimizer v2", href: "/optimizer", tag: "Pro", desc: "5-priority Pareto TPE search, Running Equity vs Closed DD, Guided vs Custom runs, Locked Parameters, Trade Ledger CSV, AI/Manual apply." },
+    { title: "7A. Auto Anchored VWAP v2.8", href: "/aavwap", tag: "Pro Companion", desc: "Bias shifts, First & Handoff anchors, Handoff Aggression, 6 alerts." },
+    { title: "7B. Trend Filter v2.1", href: "/trend-filter", tag: "Pro Companion", desc: "Short (D) + Long (W) dual-anchor filter, BB boxes, breach alerts." },
+    { title: "8. Tier Comparison Matrix", href: "/tiers", tag: "All Tiers", desc: "Filterable breakdown across Basic v3.0, Lite, Core, Pro, Optimizer v2 & Companions." },
+    { title: "9. v3.1 Release Notes", href: "/changelog", tag: "v3.1", desc: "Final v3.1 release summary, 10 themes, split exits, pending-limit supersede, and template migration." }
   ],
 
   /* Main suite: Pro (4), Core (3), Lite (2), Basic v3.0 (1) — exact 10-section TradingView order */
@@ -30,7 +30,7 @@ window.IMG_MANUAL_DATA = {
       options: "Any TradingView timeframe >= chart TF",
       desc: "Higher timeframe used to compute market structure, Order Blocks, Breakers, FVGs, and internal liquidity. Your active chart timeframe acts as the Lower Timeframe (LTF) for setups and alerts.",
       note: "Three checks run at load: HTF must be >= your chart timeframe, evenly divisible by your chart timeframe, and no larger than a 750x ratio (12h on 1m is 720x and valid; 1D on 1m is 1440x and errors).",
-      link: "start.html#timeframes", linkLabel: "Guide: HTF / LTF timeframe rules →"
+      link: "/start#timeframes", linkLabel: "Guide: HTF / LTF timeframe rules →"
     },
     {
       id: "htf-break-type", group: "1. Core & Appearance", minTier: 4, v31: true,
@@ -39,7 +39,7 @@ window.IMG_MANUAL_DATA = {
       options: "MSB · First Opposite Pivot (MSS) · Closest Opposite Pivot (MSS) · Closest Pivot (MSS)",
       desc: "Controls how the active HTF structure break line moves. MSB holds the original break extreme. First Opposite Pivot (new v3.1 default) adopts the first opposite HTF pivot inside new structure. Closest Opposite Pivot keeps stepping tighter; Closest Pivot tightens both sides.",
       note: "In v3.1, fresh Order Blocks—and downstream Breakers when structure flips—recalculate directly around every tightened MSS pivot.",
-      link: "concepts.html#msb-mss", linkLabel: "Visual guide: MSB vs. MSS →"
+      link: "/concepts#msb-mss", linkLabel: "Visual guide: MSB vs. MSS →"
     },
     {
       id: "hide-historical", group: "1. Core & Appearance", minTier: 1,
@@ -56,7 +56,7 @@ window.IMG_MANUAL_DATA = {
       options: "Checkbox (true / false)",
       desc: "Draws a dashed midpoint line across the current HTF range (labelled EQ 50% at the right edge when Structure & Liq Tags is on), dividing the range into premium (upper half) and discount (lower half).",
       note: "Pairs directly with Entries & Filters > Prem/Disc % when filtering longs to discount and shorts to premium.",
-      link: "concepts.html#ltf-entries", linkLabel: "Visual guide: Premium / Discount 50% →"
+      link: "/concepts#ltf-entries", linkLabel: "Visual guide: Premium / Discount 50% →"
     },
     {
       id: "equal-pivots", group: "1. Core & Appearance", minTier: 3,
@@ -65,7 +65,7 @@ window.IMG_MANUAL_DATA = {
       options: "Checkbox (true / false)",
       desc: "Allows up to three consecutive equal highs or equal lows to qualify as a valid pivot (for example, 100 · 103 · 103 · 100 marks bar 3 as a pivot).",
       note: "Default ON in final v3.1 so double/triple highs and lows register as real pivots on tick-bound markets.",
-      link: "concepts.html#msb-mss", linkLabel: "Visual guide: HTF Pivots & Structure →"
+      link: "/concepts#msb-mss", linkLabel: "Visual guide: HTF Pivots & Structure →"
     },
     {
       id: "hide-same-tf", group: "1. Core & Appearance", minTier: 2,
@@ -82,7 +82,7 @@ window.IMG_MANUAL_DATA = {
       options: "None · Valid Signals · All",
       desc: "Controls which events emit TradingView alert() messages. Valid Signals sends actionable trade events only (valid setups, fills, invalidations/supersedes, partial & full exits, breakeven moves). All adds SFPs and skipped setups.",
       note: "Create one TradingView alert on 'Any alert() function call'. v3.1 dispatches at most once per confirmed bar (#190) and guarantees cancel-before-entry ordering when a pending limit is superseded.",
-      link: "webhooks.html#events", linkLabel: "Guide: Alert Events & Webhooks →"
+      link: "/webhooks#events", linkLabel: "Guide: Alert Events & Webhooks →"
     },
     {
       id: "visual-theme", group: "1. Core & Appearance", minTier: 1, v31: true,
@@ -91,7 +91,7 @@ window.IMG_MANUAL_DATA = {
       options: "6 modern themes (IMG Instrument Pro, IMG Instrument, Price-First Minimal, Signature Institutional, Quant Desk, Architectural Layers) + 4 legacy (Terminal Focus, Terminal Dark, Paper Light, Classic) · Chart Surface: Dark / Light",
       desc: "Switches the entire chart palette, POI styling, HUD layout, and tearsheet typography in one click. Chart Surface adapts all 6 modern themes to Dark or Light TradingView backgrounds automatically.",
       note: "Basic v3.0 includes the 4 legacy themes (Terminal Focus default). Pick Classic if you want the manual colour pickers in Section 10 to drive colours directly.",
-      link: "start.html#themes", linkLabel: "Guide: All 10 Visual Themes →"
+      link: "/start#themes", linkLabel: "Guide: All 10 Visual Themes →"
     },
     {
       id: "active-overlays", group: "1. Core & Appearance", minTier: 1, v31: true,
@@ -100,7 +100,7 @@ window.IMG_MANUAL_DATA = {
       options: "Checkboxes + Edge Offset 2–100 bars (modern themes)",
       desc: "Highlight Active Trades Only fades finished trades so open and pending setups stand out. Fade Historical mutes ended structure/POI drawings. Structure & Liq Tags adds non-overlapping right-edge HTF HIGH / EQ 50% / HTF LOW and BSL/SSL pills. Label Active POIs prints right-docked labels with plain-English hover tooltips.",
       note: "Edge Offset (default 16 bars) sets how far right of the live candle active POI and structure pills dock.",
-      link: "start.html#themes", linkLabel: "Guide: Themes & Chart Overlays →"
+      link: "/start#themes", linkLabel: "Guide: Themes & Chart Overlays →"
     },
     {
       id: "trade-command-hud", group: "1. Core & Appearance", minTier: 4, v31: true,
@@ -109,7 +109,7 @@ window.IMG_MANUAL_DATA = {
       options: "Checkbox (active in modern themes & Terminal Focus)",
       desc: "Multi-position live status HUD that docks automatically to the corner opposite the Backtest Dashboard. Lists all open positions with live Open P&L / R, resting pending limit orders, HTF range context, and LIVE FROM / SIMULATED status.",
       note: "All 4 HUD layouts (including Quant Desk docked strip and Instrument layouts) show the LIVE FROM yy-MM-dd HH:mm footer when Live Trading Mode is active.",
-      link: "backtester.html#trade-panel", linkLabel: "Guide: Trade Command HUD →"
+      link: "/backtester#trade-panel", linkLabel: "Guide: Trade Command HUD →"
     },
     {
       id: "rr-boxes", group: "1. Core & Appearance", minTier: 2, v31: true,
@@ -118,7 +118,7 @@ window.IMG_MANUAL_DATA = {
       options: "Checkbox + Last N RR Boxes (1 to 10, default 3)",
       desc: "Draws borderless stepped Risk/Reward boxes for the most recent N trades along with right-axis Entry, Stop, and TP levels. Automatically merges equal-price TPs and steps across partial exits into balance exits.",
       note: "Open trades always get priority over historical closed trades inside the N-box window so live positions never disappear.",
-      link: "concepts.html#exits-partials", linkLabel: "Visual guide: Stepped R:R & Partial Exits →"
+      link: "/concepts#exits-partials", linkLabel: "Visual guide: Stepped R:R & Partial Exits →"
     },
 
     /* ---------- 2. BACKTEST & DASHBOARD ---------- */
@@ -129,7 +129,7 @@ window.IMG_MANUAL_DATA = {
       options: "Table Size: Tiny/Small/Normal/Auto · Detail: Compact/Detailed · Position: Top/Bottom Left/Right",
       desc: "Backtester is ON by default in final v3.1 with Detailed 4-column/modern tearsheet showing Net P&L, Equity, highlighted Max DD (Equity) above unhighlighted Max DD (Closed), Profit Factor, Win Rate, Sharpe, and Sortino. Checking Disable Backtester hides the table and sizes trades from fixed Initial Capital (unless Live Trading Mode is on).",
       note: "Top Context Pill sits at top-centre to stay clear of TradingView's top-left OHLC bar and bottom-left logo.",
-      link: "backtester.html#drawdown", linkLabel: "Visual guide: Dual Max DD & Dashboard →"
+      link: "/backtester#drawdown", linkLabel: "Visual guide: Dual Max DD & Dashboard →"
     },
     {
       id: "custom-start-date", group: "2. Backtest & Dashboard", minTier: 4,
@@ -138,7 +138,7 @@ window.IMG_MANUAL_DATA = {
       options: "Checkbox + Date/Time picker (active when Backtester is enabled)",
       desc: "Starts backtest trade accounting and compounding from a specific historical date while HTF structure still loads from earlier chart bars.",
       note: "For live trading or webhooks, use Section 8 > Live Trading Mode instead—it works whether the backtest table is on or off and stamps LIVE FROM on the Trade Command HUD.",
-      link: "webhooks.html#live-mode", linkLabel: "Guide: Live Trading Mode vs. Custom Start →"
+      link: "/webhooks#live-mode", linkLabel: "Guide: Live Trading Mode vs. Custom Start →"
     },
     {
       id: "risk-free-rate", group: "2. Backtest & Dashboard", minTier: 4, v31: true,
@@ -147,7 +147,7 @@ window.IMG_MANUAL_DATA = {
       options: "Number (% annual)",
       desc: "Annual hurdle rate subtracted from daily mark-to-market returns when computing the Sharpe and Sortino ratios.",
       note: "v3.1 scales annualisation properly across multi-day chart bars (365 days/year for crypto, 252 trading days/year for non-crypto).",
-      link: "backtester.html#partials", linkLabel: "Guide: Sharpe & Sortino math →"
+      link: "/backtester#partials", linkLabel: "Guide: Sharpe & Sortino math →"
     },
 
     /* ---------- 3. HTF POINTS OF INTEREST (POIs) ---------- */
@@ -158,7 +158,7 @@ window.IMG_MANUAL_DATA = {
       options: "Basic/Lite/Core: None · Order Blocks | Pro: + OB+FVG | Extend: Core+",
       desc: "Plots HTF Order Blocks—or on Pro, only the zone where an HTF Order Block overlaps an active HTF Fair Value Gap (OB+FVG). Extend (Core/Pro) keeps untested zones alive across structure resets until tapped.",
       note: "v3.1 tracks OB+FVG overlaps against all active HTF FVGs even if POI 3: Fair Value Gaps is unchecked.",
-      link: "concepts.html#pois", linkLabel: "Visual guide: Order Blocks & OB+FVG →"
+      link: "/concepts#pois", linkLabel: "Visual guide: Order Blocks & OB+FVG →"
     },
     {
       id: "poi-2-breaker", group: "3. HTF Points of Interest (POIs)", minTier: 1, v31: true,
@@ -167,7 +167,7 @@ window.IMG_MANUAL_DATA = {
       options: "Basic/Lite/Core: None · Breakers | Pro: + BR+FVG | Extend: Core+",
       desc: "Plots HTF Breakers (failed Order Blocks after structure flips) or Pro's BR+FVG overlap zone. Extend (Core/Pro) keeps untested Breakers projected until tested.",
       note: "v3.1 tracks BR+FVG overlaps independently of POI 3 display and recalculates downstream Breakers after MSS pivot tightenings.",
-      link: "concepts.html#pois", linkLabel: "Visual guide: Breakers & BR+FVG →"
+      link: "/concepts#pois", linkLabel: "Visual guide: Breakers & BR+FVG →"
     },
     {
       id: "poi-3-fvg", group: "3. HTF Points of Interest (POIs)", minTier: 2,
@@ -176,7 +176,7 @@ window.IMG_MANUAL_DATA = {
       options: "Checkbox (Lite+) · Extend checkbox (Core+)",
       desc: "Plots HTF Fair Value Gaps regardless of current market structure direction. Invalidated once an HTF candle closes through the gap. Extend (Core/Pro) keeps untouched FVGs across structure resets.",
       note: "Unchecking POI 3 hides standalone FVG boxes and stops standalone FVG setups, while OB+FVG and BR+FVG overlaps keep tracking active HTF FVGs internally.",
-      link: "concepts.html#pois", linkLabel: "Visual guide: FVGs & Overlap Tracking →"
+      link: "/concepts#pois", linkLabel: "Visual guide: FVGs & Overlap Tracking →"
     },
     {
       id: "internal-pivots", group: "3. HTF Points of Interest (POIs)", minTier: 3,
@@ -185,7 +185,7 @@ window.IMG_MANUAL_DATA = {
       options: "Checkbox (true / false)",
       desc: "Draws horizontal liquidity lines (with BSL/SSL tags when Structure & Liq Tags is on) for untested HTF pivots inside the active range.",
       note: "Even when hidden visually, internal HTF pivots still drive HTF Liquidity Setups whenever enabled in Section 4.",
-      link: "concepts.html#sfp-ews", linkLabel: "Visual guide: Internal Liquidity Sweeps →"
+      link: "/concepts#sfp-ews", linkLabel: "Visual guide: Internal Liquidity Sweeps →"
     },
     {
       id: "htf-close-poi", group: "3. HTF Points of Interest (POIs)", minTier: 4,
@@ -194,7 +194,7 @@ window.IMG_MANUAL_DATA = {
       options: "Checkbox (true / false)",
       desc: "Invalidates HTF Order Blocks and Breakers as soon as an HTF candle closes beyond them (matching FVG invalidation) rather than waiting for the wider HTF range to flip.",
       note: "Leave OFF to keep OBs and Breakers valid for the life of their HTF structural range.",
-      link: "concepts.html#pois", linkLabel: "Visual guide: POI Invalidation Rules →"
+      link: "/concepts#pois", linkLabel: "Visual guide: POI Invalidation Rules →"
     },
 
     /* ---------- 4. TRADE SETUPS (HTF & LTF) ---------- */
@@ -205,7 +205,7 @@ window.IMG_MANUAL_DATA = {
       options: "Checkbox (true / false)",
       desc: "Uses prior untested HTF swing highs and lows from earlier ranges as valid sweep targets for HTF-LTF setups.",
       note: "Default ON in final v3.1 to catch major stop runs around prior swing highs/lows.",
-      link: "concepts.html#setups", linkLabel: "Guide: Setup Families →"
+      link: "/concepts#setups", linkLabel: "Guide: Setup Families →"
     },
     {
       id: "range-extreme-setups", group: "4. Trade Setups (HTF & LTF)", minTier: 2,
@@ -214,7 +214,7 @@ window.IMG_MANUAL_DATA = {
       options: "Setups checkbox + SFP marker checkbox",
       desc: "Fires an HTF-LTF setup when HTF price prints a Swing Failure Pattern at the active Range High or Range Low followed by an LTF structure break. Works both with and against structure bias.",
       note: "No SFP Required does NOT apply to Range Extremes—closing beyond a Range Extreme breaks HTF structure instead of sweeping it.",
-      link: "concepts.html#setups", linkLabel: "Guide: Range Extreme Setups →"
+      link: "/concepts#setups", linkLabel: "Guide: Range Extreme Setups →"
     },
     {
       id: "htf-ltf-liquidity", group: "4. Trade Setups (HTF & LTF)", minTier: 3,
@@ -223,7 +223,7 @@ window.IMG_MANUAL_DATA = {
       options: "Core: None · At POIs | Pro: None · At POIs · All · All - With Structure",
       desc: "Fires setups when price sweeps an internal HTF liquidity pivot followed by an LTF structure break. At POIs restricts setups to enabled HTF POIs in the POI's direction; All allows both directions; All - With Structure aligns strictly with current HTF bias.",
       note: "Keep HTF Liquidity SFPs checked to see confirmed liquidity sweeps before LTF confirmation completes.",
-      link: "concepts.html#sfp-ews", linkLabel: "Visual guide: Liquidity Sweeps & SFPs →"
+      link: "/concepts#sfp-ews", linkLabel: "Visual guide: Liquidity Sweeps & SFPs →"
     },
     {
       id: "early-warning", group: "4. Trade Setups (HTF & LTF)", minTier: 4, v31: true,
@@ -232,7 +232,7 @@ window.IMG_MANUAL_DATA = {
       options: "None · LTF Structure Break · LTF FVG",
       desc: "Controls when HTF-LTF setups arm. None (v3.1 default) waits for the HTF candle to close. LTF Structure Break or LTF FVG arms mid-HTF bar as soon as price sweeps a level and shifts on the LTF.",
       note: "With Early Warning = None and No SFP Required = ON, v3.1 waits for HTF close and retires the broken pivot right after so duplicate H4–M15 alerts never fire.",
-      link: "concepts.html#sfp-ews", linkLabel: "Visual guide: No SFP vs. Early Warning →"
+      link: "/concepts#sfp-ews", linkLabel: "Visual guide: No SFP vs. Early Warning →"
     },
     {
       id: "ltf-setups", group: "4. Trade Setups (HTF & LTF)", minTier: 2,
@@ -241,7 +241,7 @@ window.IMG_MANUAL_DATA = {
       options: "Lite/Core: None · At HTF POIs | Pro: + Inside Confirmed Signal",
       desc: "Generates LTF-LTF setups when an LTF sweep + LTF break occurs inside an enabled HTF POI (OB, Breaker, FVG, or overlap). On Pro, Inside Confirmed Signal restricts LTF entries to stack only inside an already confirmed HTF-LTF setup.",
       note: "Great for scaling into HTF zones on lower timeframes when HTF Liquidity Setups alone are too sparse.",
-      link: "concepts.html#setups", linkLabel: "Guide: LTF Setups at HTF POIs →"
+      link: "/concepts#setups", linkLabel: "Guide: LTF Setups at HTF POIs →"
     },
 
     /* ---------- 5. ENTRIES & FILTERS ---------- */
@@ -252,7 +252,7 @@ window.IMG_MANUAL_DATA = {
       options: "MSB: Market Structure Break · MSS: Market Structure Shift · CP: Closest Pivot · Breaker: High/Low · Breaker: Close · First: Breaker or MSS",
       desc: "Defines which LTF level price must close through to confirm a setup. MSB uses the first opposite pivot left of the sweep; MSS uses the closest opposite pivot left or right; Breaker High/Low or Close uses the last opposing candle before the sweep; First: Breaker or MSS triggers on whichever breaks first.",
       note: "Breaker modes confirm faster with tighter stops; MSB is slower and filters out shallow swings.",
-      link: "concepts.html#ltf-entries", linkLabel: "Visual guide: LTF Break Types & Entries →"
+      link: "/concepts#ltf-entries", linkLabel: "Visual guide: LTF Break Types & Entries →"
     },
     {
       id: "do-not-require-sfp", group: "5. Entries & Filters", minTier: 4, v31: true,
@@ -261,7 +261,7 @@ window.IMG_MANUAL_DATA = {
       options: "Checkbox (true / false)",
       desc: "Applies to LTF-LTF setups at HTF POIs and HTF-LTF setups at Liquidity Levels (not Range Extremes). When ON, a candle can CLOSE beyond the liquidity pivot—not just wick back inside—and still trigger once LTF structure breaks.",
       note: "When paired with Early Warning = None, the indicator still waits for HTF close and then retires the broken pivot so it never triggers twice.",
-      link: "concepts.html#sfp-ews", linkLabel: "Visual guide: No SFP Required vs. Early Warning →"
+      link: "/concepts#sfp-ews", linkLabel: "Visual guide: No SFP Required vs. Early Warning →"
     },
     {
       id: "ltf-entry-mode", group: "5. Entries & Filters", minTier: 2, v31: true,
@@ -270,7 +270,7 @@ window.IMG_MANUAL_DATA = {
       options: "Lite: MSB Level · Market Entry On Signal | Core: + Breaker | Pro: + OB",
       desc: "Places the order at the LTF MSB Breakout Line, immediately at market close on confirmation, at the LTF Breaker, or at the LTF Order Block that caused the break.",
       note: "v3.1 fills gapped limits at bar open, or cancels as 'Stop Loss Hit Before Entry' if a bar opens past your stop.",
-      link: "concepts.html#ltf-entries", linkLabel: "Visual guide: Entry Modes & Filters →"
+      link: "/concepts#ltf-entries", linkLabel: "Visual guide: Entry Modes & Filters →"
     },
     {
       id: "require-fvg", group: "5. Entries & Filters", minTier: 4,
@@ -279,7 +279,7 @@ window.IMG_MANUAL_DATA = {
       options: "Checkbox (true / false)",
       desc: "Requires an LTF Fair Value Gap inside the setup box or on the breakout bar before marking the signal valid. Confirmation can shift by 1–2 bars while checking the breakout bar.",
       note: "Setups missing an FVG are treated as skipped/invalid—they do not trigger Valid Signals alerts or Valid Opposite Signal exits.",
-      link: "concepts.html#ltf-entries", linkLabel: "Visual guide: Require FVG & Entry Filters →"
+      link: "/concepts#ltf-entries", linkLabel: "Visual guide: Require FVG & Entry Filters →"
     },
     {
       id: "max-trade-risk", group: "5. Entries & Filters", minTier: 3,
@@ -288,7 +288,7 @@ window.IMG_MANUAL_DATA = {
       options: "Number (% distance from entry to stop; 0 = unlimited)",
       desc: "Skips setups whose price distance from entry to stop loss exceeds this percentage, protecting you from oversized wick stops.",
       note: "Measures stop-distance %, not account risk %. Account risk per trade lives in Section 8 > Risk / Trade.",
-      link: "concepts.html#position-sizing", linkLabel: "Visual guide: Stop Distance & Position Sizing →"
+      link: "/concepts#position-sizing", linkLabel: "Visual guide: Stop Distance & Position Sizing →"
     },
     {
       id: "premium-discount", group: "5. Entries & Filters", minTier: 4,
@@ -297,7 +297,7 @@ window.IMG_MANUAL_DATA = {
       options: "0 to 50 (%)",
       desc: "Restricts longs to the bottom X% of the current HTF range and shorts to the top X%. Use 0 for anywhere in the range, 50 for discount/premium halves, or 38.2 for outer OTE zones.",
       note: "Keep Section 1 > Range 50% Line ON when using 50% filtering so you see the exact midpoint on screen.",
-      link: "concepts.html#ltf-entries", linkLabel: "Visual guide: Premium / Discount Filter →"
+      link: "/concepts#ltf-entries", linkLabel: "Visual guide: Premium / Discount Filter →"
     },
     {
       id: "max-open-positions", group: "5. Entries & Filters", minTier: 4, v31: true,
@@ -306,7 +306,7 @@ window.IMG_MANUAL_DATA = {
       options: "Integer per side",
       desc: "Caps concurrent open positions per direction. Set to 1/1 for single-position trading or raise them to allow stacking across multiple signals.",
       note: "New v3.1 execution rule: stale unfilled pending limit orders are superseded automatically ('Replaced by Newer Long/Short Setup') when a fresher same-direction setup prints—with cancel-before-entry webhook ordering. Filled positions and same-bar-filling limits are never superseded.",
-      link: "concepts.html#invalidations", linkLabel: "Visual guide: Pending-Limit Supersede →"
+      link: "/concepts#invalidations", linkLabel: "Visual guide: Pending-Limit Supersede →"
     },
 
     /* ---------- 6. EXITS & TAKE PROFITS ---------- */
@@ -317,7 +317,7 @@ window.IMG_MANUAL_DATA = {
       options: "Lite/Core: 1st R:R target (100% when > 0; 0 = signal-only) | Pro: 3 partials (% + R:R)",
       desc: "Fixed Risk:Reward take-profit targets. Can be used alone or combined with Exit at Untested HTF POI, Exit at Range Extreme, Opposite Signal Exit, or Session Close. Without Opposite Signal or Session exit, total enabled partials must reach 100%.",
       note: "v3.1 (#312): On Pro, a partial with % > 0 and R:R = 0 is skipped with an orange top-centre banner instead of stopping bar 0. On Lite/Core, leaving R:R = 0 runs signal-only mode with zero errors.",
-      link: "concepts.html#exits-partials", linkLabel: "Visual guide: Stepped R:R & Split Exits →"
+      link: "/concepts#exits-partials", linkLabel: "Visual guide: Stepped R:R & Split Exits →"
     },
     {
       id: "exit-opposite", group: "6. Exits & Take Profits", minTier: 3, v31: true,
@@ -326,7 +326,7 @@ window.IMG_MANUAL_DATA = {
       options: "Core: None · Any opposite signal | Pro: + Valid opposite signals only",
       desc: "Closes the remaining open balance at bar close when an opposing signal prints. Always trumps any unhit partial targets if it fires first.",
       note: "Pro defaults to Valid opposite signals only in final v3.1 (Core defaults to Any opposite signal).",
-      link: "concepts.html#exits-partials", linkLabel: "Visual guide: Opposite Signal Exits →"
+      link: "/concepts#exits-partials", linkLabel: "Visual guide: Opposite Signal Exits →"
     },
     {
       id: "exit-htf-poi", group: "6. Exits & Take Profits", minTier: 4, v31: true,
@@ -335,7 +335,7 @@ window.IMG_MANUAL_DATA = {
       options: "Off · 25% · 33% · 50% · 75% · 100% (Balance)",
       desc: "Independent v3.1 partial dropdown: takes the chosen % off when price reaches the closest untested opposing HTF POI (OB, Breaker, FVG, or overlap) or internal liquidity level. 100% (Balance) closes all remaining units.",
       note: "Sorted closest-to-furthest alongside R:R partials and Range Extreme exits. Selecting 33% uses exact 100/3% math with dust promotion so 3 equal thirds close out to zero with no leftover units. Tested POIs are always excluded.",
-      link: "concepts.html#exits-partials", linkLabel: "Visual guide: Split POI & Range Exits →"
+      link: "/concepts#exits-partials", linkLabel: "Visual guide: Split POI & Range Exits →"
     },
     {
       id: "exit-range-extreme", group: "6. Exits & Take Profits", minTier: 4, v31: true,
@@ -344,7 +344,7 @@ window.IMG_MANUAL_DATA = {
       options: "Off · 25% · 33% · 50% · 75% · 100% (Balance)",
       desc: "Independent v3.1 partial dropdown split out from HTF POI exits: takes the chosen % off at the opposite untested HTF Range Extreme (or furthest sweep beyond a tested extreme). Combine freely with R:R partials and Exit at Untested HTF POI.",
       note: "Opposite Signal Exit still closes any remaining balance if it triggers first. Without Opposite Signal or Session exit, total enabled partials must reach 100%.",
-      link: "concepts.html#exits-partials", linkLabel: "Visual guide: Split POI & Range Exits →"
+      link: "/concepts#exits-partials", linkLabel: "Visual guide: Split POI & Range Exits →"
     },
 
     /* ---------- 7. UNENTERED TRADE INVALIDATIONS ---------- */
@@ -355,7 +355,7 @@ window.IMG_MANUAL_DATA = {
       options: "4 independent checkboxes",
       desc: "Cancels resting unfilled limit orders before entry if opposing HTF structure, an opposite HTF SFP, or an opposite setup prints—or rejects setups whose pivot sits outside the MS range.",
       note: "Cancelled limits draw a grey circle (when Show Fills & Invalidations is on) and emit an 'Entry Invalidated' alert with the exact reason.",
-      link: "concepts.html#invalidations", linkLabel: "Visual guide: Pending-Limit Invalidations →"
+      link: "/concepts#invalidations", linkLabel: "Visual guide: Pending-Limit Invalidations →"
     },
 
     /* ---------- 8. RISK MANAGEMENT & POSITION SIZING ---------- */
@@ -366,7 +366,7 @@ window.IMG_MANUAL_DATA = {
       options: "Risk Mode: % Of Capital (Lite+) · Fixed $ Value (Pro)",
       desc: "Sizes every trade directly from your risk budget, entry-to-stop distance, fees, and leverage cap. Lot Size converts units into contract lots inside alerts when set > 1.",
       note: "v3.1 calculates per-trade Net Profit % against live account capital (not post-margin available capital).",
-      link: "concepts.html#position-sizing", linkLabel: "Visual guide: Position Sizing & Risk Math →"
+      link: "/concepts#position-sizing", linkLabel: "Visual guide: Position Sizing & Risk Math →"
     },
     {
       id: "fees-lev-sl", group: "8. Risk Management & Position Sizing", minTier: 2, v31: true,
@@ -375,7 +375,7 @@ window.IMG_MANUAL_DATA = {
       options: "Maker %, Taker %, SL Ticks (int), Max Leverage (min 1, default 100x), Taker-for-TPs checkbox",
       desc: "Maker Fee applies to limit entries and limit TPs; Taker Fee applies to market entries, stops, fluid exits, and session closes. SL Ticks buffers your stop beyond the sweep extreme. Max Leverage caps total notional exposure.",
       note: "Position sizing always includes the entry fee and market stop-exit fee at the stop price so a normal stop-out stays inside your risk budget (excluding slippage and gaps).",
-      link: "concepts.html#position-sizing", linkLabel: "Visual guide: Fees, Leverage & Stop Buffer →"
+      link: "/concepts#position-sizing", linkLabel: "Visual guide: Fees, Leverage & Stop Buffer →"
     },
     {
       id: "portfolio-risk", group: "8. Risk Management & Position Sizing", minTier: 4,
@@ -384,7 +384,7 @@ window.IMG_MANUAL_DATA = {
       options: "Checkbox (true / false)",
       desc: "OFF sizes new positions from Available Capital (realised net capital minus margin locked in open trades). ON sizes from total mark-to-market Portfolio Equity (realised capital plus directional unrealised P&L).",
       note: "Active whenever dynamic capital tracking runs (backtester enabled OR Pro Live Trading Mode enabled).",
-      link: "concepts.html#position-sizing", linkLabel: "Visual guide: Available Capital vs. Equity →"
+      link: "/concepts#position-sizing", linkLabel: "Visual guide: Available Capital vs. Equity →"
     },
     {
       id: "sl-to-entry", group: "8. Risk Management & Position Sizing", minTier: 4, v31: true,
@@ -393,7 +393,7 @@ window.IMG_MANUAL_DATA = {
       options: "Move SL to BE: 0–100 (0 = off, Pro) · Use Breaker for SL: checkbox (All)",
       desc: "Move SL to BE automatically shifts an open trade's stop to entry price once price moves +nR in your favour on a bar after entry (v3.1 default: 2R). Use Breaker for SL places the initial stop behind the LTF Breaker instead of the sweep extreme.",
       note: "Breakeven moves draw a diamond marker, flip Trade Command HUD protection to ENTRY OR BETTER, and send a 'Stop Loss Adjusted to Entry' alert.",
-      link: "concepts.html#position-sizing", linkLabel: "Visual guide: Move SL to BE & Breaker SL →"
+      link: "/concepts#position-sizing", linkLabel: "Visual guide: Move SL to BE & Breaker SL →"
     },
     {
       id: "live-trading-mode", group: "8. Risk Management & Position Sizing", minTier: 2, v31: true,
@@ -402,7 +402,7 @@ window.IMG_MANUAL_DATA = {
       options: "Checkbox + Date/Time picker",
       desc: "Starts trade signals, webhook alerts, and (on Pro) dynamic compounding position sizing from your chosen timestamp onward, while HTF structure, POIs, and liquidity still build from full chart history.",
       note: "Always enable this for live webhook bots so prior chart history never shifts your live capital or sizing. All 4 Trade Command HUD layouts display LIVE FROM yy-MM-dd HH:mm.",
-      link: "webhooks.html#live-mode", linkLabel: "Guide: Live Trading Mode & Webhooks →"
+      link: "/webhooks#live-mode", linkLabel: "Guide: Live Trading Mode & Webhooks →"
     },
 
     /* ---------- 9. SESSIONS ---------- */
@@ -413,7 +413,7 @@ window.IMG_MANUAL_DATA = {
       options: "Days string (1=Sun … 7=Sat) · 30 UTC offsets · 2 session windows · Auto Close checkbox",
       desc: "Limits trading to chosen days of the week and up to two intraday session windows in your selected timezone. Default '1234567' trades all 7 days.",
       note: "v3.1 looks one scheduled bar ahead so unfilled limit orders always cancel at session end even when Auto Close Positions at Session End is OFF, and enforces day filtering accurately on daily charts.",
-      link: "concepts.html#sessions", linkLabel: "Visual guide: Sessions & Day Filtering →"
+      link: "/concepts#sessions", linkLabel: "Visual guide: Sessions & Day Filtering →"
     },
 
     /* ---------- 10. DRAWINGS & CLASSIC COLORS ---------- */

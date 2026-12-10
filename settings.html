@@ -1,24 +1,44 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en-GB" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <script>try{const t=localStorage.getItem("img-manual-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;}catch(_){}</script>
-  <title>3. Settings Mirror — IMG v3.1 User Manual</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#121210">
+  <script>try{const t=localStorage.getItem("img-manual-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;document.querySelector('meta[name="theme-color"]').content=t==="light"?"#F1EFE9":"#121210";}catch(_){}</script>
+  <title>IMG Pro v3.1 TradingView Settings Reference (1:1 Inputs) | imgpro.ai</title>
+  <meta name="description" content="Complete 1:1 TradingView Settings reference for IMG Pro, Core, Lite v3.1, and Basic v3.0 across all 10 input groups with exact defaults, options, and visual guides.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://docs.imgpro.ai/settings">
+  <meta property="og:site_name" content="IMG Pro Documentation">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="IMG Pro v3.1 TradingView Settings Reference (1:1 Inputs) | imgpro.ai">
+  <meta property="og:description" content="Complete 1:1 TradingView Settings reference for IMG Pro, Core, Lite v3.1, and Basic v3.0 across all 10 input groups with exact defaults, options, and visual guides.">
+  <meta property="og:url" content="https://docs.imgpro.ai/settings">
+  <meta property="og:image" content="https://docs.imgpro.ai/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="IMG Pro v3.1 and IMG Optimizer v2 TradingView Documentation">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IMG Pro v3.1 TradingView Settings Reference (1:1 Inputs) | imgpro.ai">
+  <meta name="twitter:description" content="Complete 1:1 TradingView Settings reference for IMG Pro, Core, Lite v3.1, and Basic v3.0 across all 10 input groups with exact defaults, options, and visual guides.">
+  <meta name="twitter:image" content="https://docs.imgpro.ai/assets/og-card.png">
+  <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-48.png?v=2" type="image/png" sizes="48x48">
+  <link rel="icon" href="/assets/favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2" sizes="180x180">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="assets/manual.css">
+  <link rel="stylesheet" href="/assets/manual.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://docs.imgpro.ai/settings#article","headline":"IMG Pro v3.1 TradingView Settings Reference (1:1 Inputs) | imgpro.ai","description":"Complete 1:1 TradingView Settings reference for IMG Pro, Core, Lite v3.1, and Basic v3.0 across all 10 input groups with exact defaults, options, and visual guides.","url":"https://docs.imgpro.ai/settings","image":"https://docs.imgpro.ai/assets/og-card.png","datePublished":"2026-12-07","dateModified":"2026-12-10","inLanguage":"en-GB","author":{"@type":"Organization","@id":"https://www.imgpro.ai/#org","name":"IMG","alternateName":"IMG Pro","url":"https://www.imgpro.ai/","logo":{"@type":"ImageObject","url":"https://docs.imgpro.ai/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.tradingview.com/u/IMGPro/","https://www.youtube.com/@IMG-PRO","https://www.imgpro.ai/","https://docs.imgpro.ai/"]},"publisher":{"@type":"Organization","@id":"https://www.imgpro.ai/#org","name":"IMG","alternateName":"IMG Pro","url":"https://www.imgpro.ai/","logo":{"@type":"ImageObject","url":"https://docs.imgpro.ai/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.tradingview.com/u/IMGPro/","https://www.youtube.com/@IMG-PRO","https://www.imgpro.ai/","https://docs.imgpro.ai/"]},"mainEntityOfPage":{"@type":"WebPage","@id":"https://docs.imgpro.ai/settings"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"IMG User Manual","item":"https://docs.imgpro.ai/"},{"@type":"ListItem","position":2,"name":"3. Settings Mirror","item":"https://docs.imgpro.ai/settings"}]}]}</script>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-left">
       <button type="button" class="btn-ghost mobile-menu-btn" data-open-nav aria-label="Open chapters">☰</button>
-      <a class="img-logo" href="index.html">
+      <a class="img-logo" href="/">
         <svg viewBox="0 -43 1686 430" aria-hidden="true">
           <g transform="translate(0 -43) scale(6.71875)">
             <path d="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z" fill="#FFB000"/>
@@ -48,26 +68,26 @@
       </div>
       <nav class="nav-section">
         <span class="nav-label">Learn</span>
-        <a class="nav-link" href="index.html">Manual Home</a>
-        <a class="nav-link" href="start.html">1. Start Here</a>
-        <a class="nav-link" href="concepts.html">2. Core Concepts</a>
+        <a class="nav-link" href="/">Manual Home</a>
+        <a class="nav-link" href="/start">1. Start Here</a>
+        <a class="nav-link" href="/concepts">2. Core Concepts</a>
       </nav>
       <nav class="nav-section">
         <span class="nav-label">Reference</span>
-        <a class="nav-link" href="settings.html" aria-current="page">3. Settings Mirror <span class="pill">1:1 TV</span></a>
-        <a class="nav-link" href="backtester.html">4. Backtester &amp; Execution <span class="pill">Pro</span></a>
-        <a class="nav-link" href="webhooks.html">5. Alerts &amp; Webhooks</a>
-        <a class="nav-link" href="optimizer.html">6. IMG Optimizer v2 <span class="pill">Pro</span></a>
+        <a class="nav-link" href="/settings" aria-current="page">3. Settings Mirror <span class="pill">1:1 TV</span></a>
+        <a class="nav-link" href="/backtester">4. Backtester &amp; Execution <span class="pill">Pro</span></a>
+        <a class="nav-link" href="/webhooks">5. Alerts &amp; Webhooks</a>
+        <a class="nav-link" href="/optimizer">6. IMG Optimizer v2 <span class="pill">Pro</span></a>
       </nav>
       <nav class="nav-section">
         <span class="nav-label">Pro Companions</span>
-        <a class="nav-link" href="aavwap.html">7A. Auto Anchored VWAP <span class="pill">v2.8</span></a>
-        <a class="nav-link" href="trend-filter.html">7B. Trend Filter <span class="pill">v2.1</span></a>
+        <a class="nav-link" href="/aavwap">7A. Auto Anchored VWAP <span class="pill">v2.8</span></a>
+        <a class="nav-link" href="/trend-filter">7B. Trend Filter <span class="pill">v2.1</span></a>
       </nav>
       <nav class="nav-section">
         <span class="nav-label">Suite</span>
-        <a class="nav-link" href="tiers.html">8. Tier Matrix</a>
-        <a class="nav-link" href="changelog.html">9. v3.1 Release Notes</a>
+        <a class="nav-link" href="/tiers">8. Tier Matrix</a>
+        <a class="nav-link" href="/changelog">9. v3.1 Release Notes</a>
       </nav>
     </aside>
 
@@ -118,16 +138,46 @@
         </aside>
       </div>
 
+            <section class="section-block" id="settings-index" aria-labelledby="settings-index-h">
+        <h2 id="settings-index-h" class="section-rule">All 10 TradingView Settings Groups <small>Quick Reference Index</small></h2>
+        <div class="prose">
+          <p>Every input in <strong>IMG Pro v3.1</strong>, <strong>IMG Core v3.1</strong>, and <strong>IMG Lite v3.1</strong> is organised into 10 groups matching TradingView's Settings dialog (113 inputs total, preserving all 107 legacy v3.0.3 template slots):</p>
+          <ul>
+            <li><strong>1. Core &amp; Appearance:</strong> HTF Structure timeframe, HTF Break (MSB, First Opposite Pivot MSS, Closest Opposite Pivot, Closest Pivot), Visual Theme (10 themes led by IMG Instrument Pro), Chart Surface, Trade Command HUD, and Last N RR Boxes.</li>
+            <li><strong>2. Backtest &amp; Dashboard:</strong> Disable Backtester, Dashboard Detail (Detailed/Compact), Dual Max Drawdown (Equity vs Closed), Custom Start Date, and Sharpe/Sortino Risk-Free Rate.</li>
+            <li><strong>3. HTF Points of Interest (POIs):</strong> Order Blocks, Breakers, Fair Value Gaps (FVGs), OB+FVG / BR+FVG overlaps, Internal HTF Pivots, and Close-Through invalidation rules.</li>
+            <li><strong>4. Trade Setups (HTF &amp; LTF):</strong> Range Extremes, Old Untested Highs/Lows, HTF Liquidity Setups, Early Warning System (None, LTF Structure Break, LTF FVG), and LTF Setups at POIs.</li>
+            <li><strong>5. Entries &amp; Filters:</strong> LTF Break Type (6 Pro modes), No SFP Required, Entry Mode (OB, Breaker, MSB Level, Market), Require FVG, Max Risk %, Premium/Discount %, and Max Longs/Shorts with pending-limit supersede.</li>
+            <li><strong>6. Exits &amp; Take Profits:</strong> Up to 3 fixed R:R partials, Opposite Signal Exit, and independent Exit at Untested HTF POI &amp; Exit at Range Extreme percentages.</li>
+            <li><strong>7. Unentered Trade Invalidations:</strong> Cancel pending limits on Opposite HTF SFP, HTF MS Break, Target Reached, or New Range.</li>
+            <li><strong>8. Risk Management &amp; Position Sizing:</strong> Capital, Risk per Trade (% or Fixed $), Maker/Taker Fees, Max Leverage, Move SL to BE at R:R, and Live Trading Mode with start timestamp.</li>
+            <li><strong>9. Sessions:</strong> Up to 2 trading session windows, Trade Days filter, and Auto Close Positions at Session End.</li>
+            <li><strong>10. Drawings &amp; Classic Colors:</strong> Context Pill, active/historical overlays, and full colour pickers when Visual Theme = Classic.</li>
+          </ul>
+        </div>
+      </section>
+
       <nav class="pager" aria-label="Page navigation">
-        <a href="concepts.html"><small>Previous</small><strong>← 2. Core Concepts</strong></a>
-        <a href="backtester.html"><small>Next</small><strong>4. Backtester &amp; Execution →</strong></a>
+        <a href="/concepts"><small>Previous</small><strong>← 2. Core Concepts</strong></a>
+        <a href="/backtester"><small>Next</small><strong>4. Backtester &amp; Execution →</strong></a>
       </nav>
+      <footer class="manual-footer" aria-label="IMG Suite links">
+        <span>IMG Pro v3.1 &amp; Optimizer v2 Documentation · <a href="/" style="color:inherit;text-decoration:none">docs.imgpro.ai</a></span>
+        <nav class="manual-footer-links" aria-label="External IMG links">
+          <a href="https://www.imgpro.ai/" rel="noopener">imgpro.ai</a>
+          <a href="https://optimizer.imgpro.ai/" rel="noopener">IMG Optimizer v2</a>
+          <a href="https://www.tradingview.com/u/IMGPro/" rel="noopener">TradingView (IMGPro)</a>
+          <a href="https://www.youtube.com/@IMG-PRO" rel="noopener">YouTube</a>
+          <a href="/tiers">Tier Matrix</a>
+          <a href="/changelog">v3.1 Notes</a>
+        </nav>
+      </footer>
     </main>
   </div>
 
   <dialog id="img-nav-drawer" class="nav-drawer" closedby="any" aria-labelledby="nav-drawer-h">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-      <h1 id="nav-drawer-h" class="eyebrow eyebrow--signal" style="margin:0">IMG Manual</h1>
+      <h2 id="nav-drawer-h" class="eyebrow eyebrow--signal" style="margin:0">IMG Manual</h2>
       <form method="dialog"><button class="btn-ghost" value="close">Close</button></form>
     </div>
     <div class="tier-switcher" role="group" aria-label="Select IMG tier" style="margin-bottom:16px">
@@ -137,22 +187,22 @@
       <button type="button" data-tier="pro">Pro</button>
     </div>
     <nav class="nav-section">
-      <a class="nav-link" href="index.html">Manual Home</a>
-      <a class="nav-link" href="start.html">1. Start Here</a>
-      <a class="nav-link" href="concepts.html">2. Core Concepts</a>
-      <a class="nav-link" href="settings.html" aria-current="page">3. Settings Mirror</a>
-      <a class="nav-link" href="backtester.html">4. Backtester &amp; Execution</a>
-      <a class="nav-link" href="webhooks.html">5. Alerts &amp; Webhooks</a>
-      <a class="nav-link" href="optimizer.html">6. IMG Optimizer v2</a>
-      <a class="nav-link" href="aavwap.html">7A. Auto Anchored VWAP v2.8</a>
-      <a class="nav-link" href="trend-filter.html">7B. Trend Filter v2.1</a>
-      <a class="nav-link" href="tiers.html">8. Tier Matrix</a>
-      <a class="nav-link" href="changelog.html">9. v3.1 Release Notes</a>
+      <a class="nav-link" href="/">Manual Home</a>
+      <a class="nav-link" href="/start">1. Start Here</a>
+      <a class="nav-link" href="/concepts">2. Core Concepts</a>
+      <a class="nav-link" href="/settings" aria-current="page">3. Settings Mirror</a>
+      <a class="nav-link" href="/backtester">4. Backtester &amp; Execution</a>
+      <a class="nav-link" href="/webhooks">5. Alerts &amp; Webhooks</a>
+      <a class="nav-link" href="/optimizer">6. IMG Optimizer v2</a>
+      <a class="nav-link" href="/aavwap">7A. Auto Anchored VWAP v2.8</a>
+      <a class="nav-link" href="/trend-filter">7B. Trend Filter v2.1</a>
+      <a class="nav-link" href="/tiers">8. Tier Matrix</a>
+      <a class="nav-link" href="/changelog">9. v3.1 Release Notes</a>
     </nav>
   </dialog>
 
   <dialog id="img-search-dialog" class="search-dialog" closedby="any" aria-labelledby="search-title">
-    <h1 id="search-title" class="sr-only">Search IMG Manual</h1>
+    <h2 id="search-title" class="sr-only">Search IMG Manual</h2>
     <div class="search-head">
       <span class="eyebrow">Search</span>
       <input type="search" placeholder="Search any setting, v3.1 change, Optimizer v2, AAVWAP…" autofocus>
@@ -161,7 +211,7 @@
     <div class="search-results"></div>
   </dialog>
 
-  <script src="assets/settings-data.js"></script>
-  <script src="assets/manual.js"></script>
+  <script src="/assets/settings-data.js"></script>
+  <script src="/assets/manual.js"></script>
 </body>
 </html>

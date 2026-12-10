@@ -16,6 +16,8 @@
     document.documentElement.setAttribute("data-theme", t);
     const meta = document.querySelector('meta[name="color-scheme"]');
     if (meta) meta.content = t;
+    const tc = document.querySelector('meta[name="theme-color"]');
+    if (tc) tc.content = t === "light" ? "#F1EFE9" : "#121210";
     try { localStorage.setItem("img-manual-theme", t); } catch (_) {}
     document.querySelectorAll("[data-theme-toggle]").forEach(btn => {
       btn.textContent = t === "dark" ? "Light mode" : "Dark mode";
@@ -100,9 +102,9 @@
 
     const corpus = [
       ...data.pages.map(p => ({ title: p.title, desc: p.desc, href: p.href, tag: p.tag })),
-      ...data.imgSettings.map(s => ({ title: s.name, desc: `${s.group} — ${s.desc}`, href: `settings.html#${s.id}`, tag: s.minTier === 4 ? "Pro" : s.minTier === 3 ? "Core+" : s.minTier === 2 ? "Lite+" : "All" })),
-      ...data.aavwapSettings.map(s => ({ title: `AAVWAP: ${s.name}`, desc: s.desc, href: `aavwap.html#${s.id}`, tag: "AAVWAP" })),
-      ...data.trendFilterSettings.map(s => ({ title: `Trend Filter: ${s.name}`, desc: s.desc, href: `trend-filter.html#${s.id}`, tag: "Trend Filter" }))
+      ...data.imgSettings.map(s => ({ title: s.name, desc: `${s.group} — ${s.desc}`, href: `/settings#${s.id}`, tag: s.minTier === 4 ? "Pro" : s.minTier === 3 ? "Core+" : s.minTier === 2 ? "Lite+" : "All" })),
+      ...data.aavwapSettings.map(s => ({ title: `AAVWAP: ${s.name}`, desc: s.desc, href: `/aavwap#${s.id}`, tag: "AAVWAP" })),
+      ...data.trendFilterSettings.map(s => ({ title: `Trend Filter: ${s.name}`, desc: s.desc, href: `/trend-filter#${s.id}`, tag: "Trend Filter" }))
     ];
 
     function render(q = "") {
