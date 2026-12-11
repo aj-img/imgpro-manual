@@ -1,49 +1,49 @@
-/* IMG v3.1 User Manual — Interactive SVG Plates
+/* IMG v3.1.1 User Manual — Interactive SVG Plates
    Every diagram reads CSS custom properties so dark and light themes stay crisp. */
 
 (function () {
   /* 1. MSB vs MSS Pivot Tightening Lab */
   const MSB_STATES = {
     msb: {
-      title: "MSB (Standard)",
-      tier: "Basic · Lite · Core · Pro",
+      title: "MSB (Conservative · Default)",
+      tier: "Basic · Lite · Core · Pro v3.1.1",
       breakY: 162,
       breakLbl: "MSB Break · 64,200",
       obX: 86, obY: 152, obH: 18, obLbl: "HTF OB",
-      note: "Uses the pivot that caused the original structure break as the range extreme. Widest structural range with fewer internal shifts.",
-      tags: ["Original Extreme", "All Tiers"]
+      note: "Default across all tiers in v3.1.1. Anchors the structural range to the pivot that caused the original break—widest range with fewer internal shifts.",
+      tags: ["v3.1.1 Default", "Conservative"]
     },
     first: {
-      title: "First Opposite Pivot (MSS)",
-      tier: "Pro default",
+      title: "First Opposite Pivot (MSS · Moderate)",
+      tier: "Pro only",
       breakY: 118,
       breakLbl: "MSS Break · 66,450",
-      obX: 184, obY: 108, obH: 18, obLbl: "Fresh OB (v3.1)",
-      note: "Pro v3.1 default. Once new HTF structure confirms, adopts the first opposite HTF pivot inside that range as the new break level. Fresh Order Blocks—and Breakers if structure flips—recalculate around this tightened pivot.",
-      tags: ["Pro Default", "v3.1 OB + Breaker Update"]
+      obX: 86, obY: 152, obH: 18, obLbl: "Prior OB stays intact",
+      note: "Once new HTF structure confirms, moves the break line to the first opposite HTF pivot within the range (new structure low). In v3.1.1, tightening the break line leaves the prior Order Block intact and emits no Breaker until structure actually breaks.",
+      tags: ["Moderate MSS", "v3.1.1 OB Kept Until Break"]
     },
     closestOpp: {
-      title: "Closest Opposite Pivot (MSS)",
+      title: "Closest Opposite Pivot (MSS · Aggressive)",
       tier: "Pro only",
       breakY: 94,
       breakLbl: "MSS Break · 67,800",
-      obX: 266, obY: 84, obH: 18, obLbl: "Tight OB (v3.1)",
-      note: "Keeps stepping the break level to the closest opposite HTF pivot inside structure. Fresh Order Blocks and downstream Breakers recalculate around each tightening.",
-      tags: ["Very Aggressive", "v3.1 OB + Breaker Update"]
+      obX: 86, obY: 152, obH: 18, obLbl: "Prior OB stays intact",
+      note: "Keeps stepping the break line to the closest opposite HTF pivot within the range (new structure low). Tightening skips OB search and leaves the prior Order Block printing until an actual structure break occurs.",
+      tags: ["Aggressive MSS", "v3.1.1 OB Kept Until Break"]
     },
     closest: {
-      title: "Closest Pivot (MSS)",
+      title: "Closest Pivot (MSS · Super Aggressive)",
       tier: "Pro only",
       breakY: 78,
       breakLbl: "Dual MSS · 68,600",
-      obX: 318, obY: 68, obH: 18, obLbl: "Dual-Side OB",
-      note: "Applies the closest unbroken opposite pivots to both sides of the active range simultaneously. Fastest structural flips and tightest POIs.",
-      tags: ["Extremely Aggressive", "Both Sides Tightened"]
+      obX: 86, obY: 152, obH: 18, obLbl: "Prior OB stays intact",
+      note: "Applies the closest unbroken opposite pivots to both sides of the active range, updating both structural range high and low. As in all v3.1.1 MSS modes, prior Order Blocks remain untouched until price actually breaks structure.",
+      tags: ["Super Aggressive MSS", "Updates Range High & Low"]
     }
   };
 
   function renderMsbMss(root, mode) {
-    const s = MSB_STATES[mode] || MSB_STATES.closestOpp;
+    const s = MSB_STATES[mode] || MSB_STATES.msb;
     const gid = root.id || "msb";
     root.querySelector(".plate-canvas").innerHTML = `
       <svg viewBox="0 0 540 220" role="img" aria-label="HTF break levels comparing MSB against MSS modes">
@@ -126,7 +126,7 @@
     root.querySelectorAll(".seg-btn[data-tested]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.tested === "true") === tested)));
   }
 
-  /* 3. SFP vs Do Not Require SFP x Early Warning System */
+  /* 3. SFP vs No SFP Required x Early Warning System */
   function renderSfpEws(root, noSfp, ews) {
     const early = ews !== "none";
     const htfBodyTop = noSfp ? 54 : 96;
@@ -139,8 +139,8 @@
       : !noSfp && early
       ? `<strong>SFP Required + EWS (${ews === "sb" ? "LTF Break" : "LTF FVG"}):</strong> Arms mid-HTF bar on sweep + LTF shift. If the HTF candle later closes through the pivot, the pending order is cancelled.`
       : noSfp && !early
-      ? "<strong>Do Not Require SFP + EWS None (v3.1):</strong> The HTF candle can close beyond the pivot and still trigger once the HTF bar closes and LTF shifts. The broken pivot is retired immediately after so it never fires duplicate signals."
-      : `<strong>Do Not Require SFP + EWS (${ews === "sb" ? "LTF Break" : "LTF FVG"}):</strong> Arms mid-HTF bar on sweep + LTF shift, and keeps the setup active even if the HTF candle closes beyond the pivot.`;
+      ? "<strong>No SFP Required + EWS None (v3.1):</strong> The HTF candle can close beyond the pivot and still trigger once the HTF bar closes and LTF shifts. The broken pivot is retired immediately after so it never fires duplicate signals."
+      : `<strong>No SFP Required + EWS (${ews === "sb" ? "LTF Break" : "LTF FVG"}):</strong> Arms mid-HTF bar on sweep + LTF shift, and keeps the setup active even if the HTF candle closes beyond the pivot.`;
 
     const badge = !noSfp && early
       ? `<span class="pill pill--warn">Cancels if HTF closes through</span>`
@@ -151,7 +151,7 @@
       : `<span class="pill">Wick SFP only · Waits HTF close</span>`;
 
     root.querySelector(".plate-canvas").innerHTML = `
-      <svg viewBox="0 0 530 210" role="img" aria-label="SFP versus Do Not Require SFP and Early Warning timing">
+      <svg viewBox="0 0 530 210" role="img" aria-label="SFP versus No SFP Required and Early Warning timing">
         <rect width="530" height="210" fill="var(--img-color-chart-bg)"/>
         <rect x="20" y="18" width="166" height="176" rx="6" fill="var(--img-color-surface)" stroke="var(--img-color-line)"/>
         <text x="32" y="36" fill="var(--img-color-muted)" font-family="var(--img-font-mono)" font-size="9.5">HTF CANDLE STATE</text>
@@ -509,7 +509,7 @@
   /* 11. Position Sizing, Leverage Cap, Fees & Move SL to BE (concepts.html#position-sizing) */
   function renderPositionSizing(root) {
     const cap = Number(root.querySelector("[data-ps-cap]").value) || 10000;
-    const riskPct = Number(root.querySelector("[data-ps-risk]").value) || 1;
+    const riskPct = Number(root.querySelector("[data-ps-risk]").value) || 2;
     const stopPct = Math.max(0.1, Number(root.querySelector("[data-ps-stop]").value) || 1.2);
     const lev = Math.max(1, Number(root.querySelector("[data-ps-lev]").value) || 100);
     const feePct = Math.max(0, Number(root.querySelector("[data-ps-fee]").value) || 0.06);
@@ -656,7 +656,7 @@
 
   function bootDiagrams() {
     document.querySelectorAll("[data-plate='msb-mss']").forEach(el => {
-      let mode = "first";
+      let mode = "msb";
       renderMsbMss(el, mode);
       el.querySelectorAll(".seg-btn[data-mode]").forEach(b => b.addEventListener("click", () => { mode = b.dataset.mode; renderMsbMss(el, mode); }));
     });

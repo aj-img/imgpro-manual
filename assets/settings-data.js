@@ -1,23 +1,23 @@
-/* IMG v3.1 User Manual — Canonical Settings Dataset
+/* IMG v3.1.1 User Manual — Canonical Settings Dataset
    Verified directly against final main sources:
-   - IMGPRO v3.1-focus.txt (SHA-256 b09247d1..., 113 inputs across 10 sections; tier 4 Pro, 3 Core, 2 Lite)
+   - IMGPRO v3.1-focus.txt (SHA-256 cb93ca1c..., IMG PRO - V3.1.1, 113 inputs across 10 sections; live Pro v3.1.1, Core & Lite v3.1)
    - IMGBASIC v3.0.txt (tier 1 Basic)
    - AAVWAP v2.8.txt (Pro companion)
    - TRENDFILTER v2.1.txt (Pro companion) */
 
 window.IMG_MANUAL_DATA = {
   pages: [
-    { title: "Manual Home", href: "/", tag: "Overview", desc: "Suite map, tier switcher, and what changed in v3.1 + Optimizer v2." },
+    { title: "Manual Home", href: "/", tag: "Overview", desc: "Suite map, tier switcher, and what changed in v3.1.1 + Optimizer v2." },
     { title: "1. Start Here", href: "/start", tag: "Setup", desc: "Add invite-only scripts, pick HTF/LTF pairs, and choose among all 10 Visual Themes." },
     { title: "2. Core Concepts", href: "/concepts", tag: "Visual Guides", desc: "Interactive diagrams for MSB/MSS, POIs, SFP vs Early Warning, Entries, Split Exits, Supersede/Invalidations, Position Sizing, and Sessions." },
-    { title: "3. Settings Mirror", href: "/settings", tag: "1:1 TV Mirror", desc: "All 10 TradingView settings sections with per-tier defaults, v3.1 rules, and direct links to visual guides." },
+    { title: "3. Settings Mirror", href: "/settings", tag: "1:1 TV Mirror", desc: "All 10 TradingView settings sections with per-tier defaults, v3.1.1 rules, and direct links to visual guides." },
     { title: "4. Backtester & Execution", href: "/backtester", tag: "Pro", desc: "Dual Max DD (Equity vs Closed), gap fills, pending-limit supersede, fees, Sharpe/Sortino, Trade Command HUD." },
     { title: "5. Alerts & Webhooks", href: "/webhooks", tag: "Lite+", desc: "TradingView alerts, Live Trading Mode start date, cancel-before-entry ordering, payload fields." },
-    { title: "6. IMG Optimizer v2", href: "/optimizer", tag: "Pro", desc: "5-priority Pareto TPE search, Running Equity vs Closed DD, Guided vs Custom runs, Locked Parameters, Trade Ledger CSV, AI/Manual apply." },
+    { title: "6. IMG Optimizer v2", href: "/optimizer", tag: "Pro", desc: "v3.1.1 parity, 5-priority Pareto TPE search, Running Equity vs Closed DD, Guided vs Custom runs, Locked Parameters, Trade Ledger CSV, AI/Manual apply." },
     { title: "7A. Auto Anchored VWAP v2.8", href: "/aavwap", tag: "Pro Companion", desc: "Bias shifts, First & Handoff anchors, Handoff Aggression, 6 alerts." },
     { title: "7B. Trend Filter v2.1", href: "/trend-filter", tag: "Pro Companion", desc: "Short (D) + Long (W) dual-anchor filter, BB boxes, breach alerts." },
-    { title: "8. Tier Comparison Matrix", href: "/tiers", tag: "All Tiers", desc: "Filterable breakdown across Basic v3.0, Lite, Core, Pro, Optimizer v2 & Companions." },
-    { title: "9. v3.1 Release Notes", href: "/changelog", tag: "v3.1", desc: "Final v3.1 release summary, 10 themes, split exits, pending-limit supersede, and template migration." }
+    { title: "8. Tier Comparison Matrix", href: "/tiers", tag: "All Tiers", desc: "Filterable breakdown across Basic v3.0, Lite v3.1, Core v3.1, Pro v3.1.1, Optimizer v2 & Companions." },
+    { title: "9. v3.1.1 Release Notes", href: "/changelog", tag: "v3.1.1", desc: "v3.1.1 MSS Order Block lifecycle fix, updated Pro defaults (MSB, Max Risk 0%, Risk/Trade 2%), full v3.1 changes, and template migration." }
   ],
 
   /* Main suite: Pro (4), Core (3), Lite (2), Basic v3.0 (1) — exact 10-section TradingView order */
@@ -33,12 +33,12 @@ window.IMG_MANUAL_DATA = {
       link: "/start#timeframes", linkLabel: "Guide: HTF / LTF timeframe rules →"
     },
     {
-      id: "htf-break-type", group: "1. Core & Appearance", minTier: 4, v31: true,
-      name: "HTF Break", control: "First Opposite Pivot (MSS)",
-      defaults: { basic: "MSB (fixed)", lite: "MSB (fixed)", core: "MSB (fixed)", pro: "First Opposite Pivot (MSS)" },
+      id: "htf-break-type", group: "1. Core & Appearance", minTier: 4, v311: true,
+      name: "HTF Break", control: "MSB",
+      defaults: { basic: "MSB (fixed)", lite: "MSB (fixed)", core: "MSB (fixed)", pro: "MSB" },
       options: "MSB · First Opposite Pivot (MSS) · Closest Opposite Pivot (MSS) · Closest Pivot (MSS)",
-      desc: "Controls how the active HTF structure break line moves. MSB holds the original break extreme. First Opposite Pivot (new v3.1 default) adopts the first opposite HTF pivot inside new structure. Closest Opposite Pivot keeps stepping tighter; Closest Pivot tightens both sides.",
-      note: "In v3.1, fresh Order Blocks—and downstream Breakers when structure flips—recalculate directly around every tightened MSS pivot.",
+      desc: "Controls how the active HTF structure break line moves. MSB (v3.1.1 default on all tiers) holds the original break extreme. First Opposite Pivot (MSS) moves the break line to the first opposite HTF pivot inside structure; Closest Opposite Pivot keeps stepping tighter; Closest Pivot tightens both sides of the range.",
+      note: "In v3.1.1, MSS pivot tightenings move the active break line only—they skip OB search, emit no Breakers, and leave the existing Order Block printing untouched until structure actually breaks. On an actual break, stale OB zones clear (after checking prior-OB Breaker promotion) before accepting a fresh OB, and continuation breaks reject stale previous-pivot OBs.",
       link: "/concepts#msb-mss", linkLabel: "Visual guide: MSB vs. MSS →"
     },
     {
@@ -152,21 +152,21 @@ window.IMG_MANUAL_DATA = {
 
     /* ---------- 3. HTF POINTS OF INTEREST (POIs) ---------- */
     {
-      id: "poi-1-ob", group: "3. HTF Points of Interest (POIs)", minTier: 1, v31: true,
+      id: "poi-1-ob", group: "3. HTF Points of Interest (POIs)", minTier: 1, v31: true, v311: true,
       name: "POI 1 (OB) (+ Extend)", control: "Order Blocks · Extend OFF",
       defaults: { basic: "Order Blocks", lite: "Order Blocks", core: "Order Blocks · Extend OFF", pro: "Order Blocks · Extend OFF" },
       options: "Basic/Lite/Core: None · Order Blocks | Pro: + OB+FVG | Extend: Core+",
       desc: "Plots HTF Order Blocks—or on Pro, only the zone where an HTF Order Block overlaps an active HTF Fair Value Gap (OB+FVG). Extend (Core/Pro) keeps untested zones alive across structure resets until tapped.",
-      note: "v3.1 tracks OB+FVG overlaps against all active HTF FVGs even if POI 3: Fair Value Gaps is unchecked.",
+      note: "OB+FVG overlaps track against all active HTF FVGs even if POI 3: Fair Value Gaps is unchecked. In v3.1.1, MSS pivot tightenings leave the existing Order Block printing untouched until structure actually breaks.",
       link: "/concepts#pois", linkLabel: "Visual guide: Order Blocks & OB+FVG →"
     },
     {
-      id: "poi-2-breaker", group: "3. HTF Points of Interest (POIs)", minTier: 1, v31: true,
+      id: "poi-2-breaker", group: "3. HTF Points of Interest (POIs)", minTier: 1, v31: true, v311: true,
       name: "POI 2 (Breaker) (+ Extend)", control: "Breakers · Extend OFF (Basic: None)",
       defaults: { basic: "None", lite: "Breakers", core: "Breakers · Extend OFF", pro: "Breakers · Extend OFF" },
       options: "Basic/Lite/Core: None · Breakers | Pro: + BR+FVG | Extend: Core+",
       desc: "Plots HTF Breakers (failed Order Blocks after structure flips) or Pro's BR+FVG overlap zone. Extend (Core/Pro) keeps untested Breakers projected until tested.",
-      note: "v3.1 tracks BR+FVG overlaps independently of POI 3 display and recalculates downstream Breakers after MSS pivot tightenings.",
+      note: "BR+FVG overlaps track independently of POI 3 display. In v3.1.1, Breakers promote only on an actual HTF structure break—never on an MSS opposite-pivot tightening.",
       link: "/concepts#pois", linkLabel: "Visual guide: Breakers & BR+FVG →"
     },
     {
@@ -282,12 +282,12 @@ window.IMG_MANUAL_DATA = {
       link: "/concepts#ltf-entries", linkLabel: "Visual guide: Require FVG & Entry Filters →"
     },
     {
-      id: "max-trade-risk", group: "5. Entries & Filters", minTier: 3,
-      name: "Max Risk %", control: "5%",
-      defaults: { core: "5", pro: "5" },
+      id: "max-trade-risk", group: "5. Entries & Filters", minTier: 3, v311: true,
+      name: "Max Risk %", control: "0% (Unlimited)",
+      defaults: { core: "5%", pro: "0% (Unlimited)" },
       options: "Number (% distance from entry to stop; 0 = unlimited)",
       desc: "Skips setups whose price distance from entry to stop loss exceeds this percentage, protecting you from oversized wick stops.",
-      note: "Measures stop-distance %, not account risk %. Account risk per trade lives in Section 8 > Risk / Trade.",
+      note: "Pro v3.1.1 defaults to 0 (unlimited) so wide swing stops are not filtered out by default; live Core v3.1 on TradingView still defaults to 5%. Measures stop-distance %, not account risk %. Account risk per trade lives in Section 8 > Risk / Trade.",
       link: "/concepts#position-sizing", linkLabel: "Visual guide: Stop Distance & Position Sizing →"
     },
     {
@@ -360,12 +360,12 @@ window.IMG_MANUAL_DATA = {
 
     /* ---------- 8. RISK MANAGEMENT & POSITION SIZING ---------- */
     {
-      id: "capital-lot-risk", group: "8. Risk Management & Position Sizing", minTier: 2,
-      name: "Capital · Lot Size · Risk Mode · Risk / Trade", control: "$10,000 · Lot 1 · % Of Capital · 1%",
-      defaults: { lite: "$10,000 · Lot 1 · % Of Capital · 1%", core: "$10,000 · Lot 1 · % Of Capital · 1%", pro: "$10,000 · Lot 1 · % Of Capital · 1%" },
+      id: "capital-lot-risk", group: "8. Risk Management & Position Sizing", minTier: 2, v311: true,
+      name: "Capital · Lot Size · Risk Mode · Risk / Trade", control: "$10,000 · Lot 1 · % Of Capital · 2%",
+      defaults: { lite: "$10,000 · Lot 1 · % Of Capital · 1%", core: "$10,000 · Lot 1 · % Of Capital · 1%", pro: "$10,000 · Lot 1 · % Of Capital · 2%" },
       options: "Risk Mode: % Of Capital (Lite+) · Fixed $ Value (Pro)",
       desc: "Sizes every trade directly from your risk budget, entry-to-stop distance, fees, and leverage cap. Lot Size converts units into contract lots inside alerts when set > 1.",
-      note: "v3.1 calculates per-trade Net Profit % against live account capital (not post-margin available capital).",
+      note: "Pro v3.1.1 defaults Risk / Trade to 2% (live Lite and Core v3.1 on TradingView still default to 1%). Per-trade Net Profit % calculates against live account capital (not post-margin available capital).",
       link: "/concepts#position-sizing", linkLabel: "Visual guide: Position Sizing & Risk Math →"
     },
     {

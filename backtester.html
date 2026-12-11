@@ -6,22 +6,22 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121210">
   <script>try{const t=localStorage.getItem("img-manual-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;document.querySelector('meta[name="theme-color"]').content=t==="light"?"#F1EFE9":"#121210";}catch(_){}</script>
-  <title>Backtester, Equity vs Closed Max Drawdown & Fees — IMG Pro v3.1 Manual</title>
-  <meta name="description" content="How IMG Pro v3.1 calculates Dual Max Drawdown (Running Equity vs Closed), realistic limit gap fills, maker/taker fees, Sharpe/Sortino ratios, and Trade Command HUD.">
+  <title>Backtester, Equity vs Closed Max Drawdown & Fees — IMG Pro v3.1.1 Manual</title>
+  <meta name="description" content="How IMG Pro v3.1.1 calculates Dual Max Drawdown (Running Equity vs Closed), realistic limit gap fills, maker/taker fees, Sharpe/Sortino ratios, and Trade Command HUD.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://docs.imgpro.ai/backtester">
   <meta property="og:site_name" content="IMG Pro Documentation">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Backtester, Equity vs Closed Max Drawdown & Fees — IMG Pro v3.1 Manual">
-  <meta property="og:description" content="How IMG Pro v3.1 calculates Dual Max Drawdown (Running Equity vs Closed), realistic limit gap fills, maker/taker fees, Sharpe/Sortino ratios, and Trade Command HUD.">
+  <meta property="og:title" content="Backtester, Equity vs Closed Max Drawdown & Fees — IMG Pro v3.1.1 Manual">
+  <meta property="og:description" content="How IMG Pro v3.1.1 calculates Dual Max Drawdown (Running Equity vs Closed), realistic limit gap fills, maker/taker fees, Sharpe/Sortino ratios, and Trade Command HUD.">
   <meta property="og:url" content="https://docs.imgpro.ai/backtester">
   <meta property="og:image" content="https://docs.imgpro.ai/assets/og-card.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="IMG Indicator Suite — Official TradingView User Manual">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Backtester, Equity vs Closed Max Drawdown & Fees — IMG Pro v3.1 Manual">
-  <meta name="twitter:description" content="How IMG Pro v3.1 calculates Dual Max Drawdown (Running Equity vs Closed), realistic limit gap fills, maker/taker fees, Sharpe/Sortino ratios, and Trade Command HUD.">
+  <meta name="twitter:title" content="Backtester, Equity vs Closed Max Drawdown & Fees — IMG Pro v3.1.1 Manual">
+  <meta name="twitter:description" content="How IMG Pro v3.1.1 calculates Dual Max Drawdown (Running Equity vs Closed), realistic limit gap fills, maker/taker fees, Sharpe/Sortino ratios, and Trade Command HUD.">
   <meta name="twitter:image" content="https://docs.imgpro.ai/assets/og-card.png?v=2">
   <link rel="icon" href="/assets/img-favicon-v2.ico" sizes="32x32">
   <link rel="icon" href="/assets/img-favicon-v2.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/assets/manual.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://docs.imgpro.ai/backtester#article","headline":"Backtester, Equity vs Closed Max Drawdown & Fees — IMG Pro v3.1 Manual","description":"How IMG Pro v3.1 calculates Dual Max Drawdown (Running Equity vs Closed), realistic limit gap fills, maker/taker fees, Sharpe/Sortino ratios, and Trade Command HUD.","url":"https://docs.imgpro.ai/backtester","image":"https://docs.imgpro.ai/assets/og-card.png?v=2","datePublished":"2026-12-07","dateModified":"2026-12-10","inLanguage":"en-GB","author":{"@type":"Organization","@id":"https://www.imgpro.ai/#org","name":"IMG","alternateName":"IMG Pro","url":"https://www.imgpro.ai/","logo":{"@type":"ImageObject","url":"https://docs.imgpro.ai/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.tradingview.com/u/IMGPro/","https://www.youtube.com/@IMG-PRO","https://www.imgpro.ai/","https://docs.imgpro.ai/"]},"publisher":{"@type":"Organization","@id":"https://www.imgpro.ai/#org","name":"IMG","alternateName":"IMG Pro","url":"https://www.imgpro.ai/","logo":{"@type":"ImageObject","url":"https://docs.imgpro.ai/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.tradingview.com/u/IMGPro/","https://www.youtube.com/@IMG-PRO","https://www.imgpro.ai/","https://docs.imgpro.ai/"]},"mainEntityOfPage":{"@type":"WebPage","@id":"https://docs.imgpro.ai/backtester"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"IMG User Manual","item":"https://docs.imgpro.ai/"},{"@type":"ListItem","position":2,"name":"4. Backtester & Execution","item":"https://docs.imgpro.ai/backtester"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between Max DD (Equity) and Max DD (Closed)?","acceptedAnswer":{"@type":"Answer","text":"Max DD (Equity) tracks live running mark-to-market drawdown across confirmed bars including open unrealised swings. Max DD (Closed) tracks realised closed-trade drawdown only. IMG Pro v3.1 displays both rows together."}},{"@type":"Question","name":"How does IMG Pro v3.1 handle limit orders during price gaps?","acceptedAnswer":{"@type":"Answer","text":"If a candle opens past your limit price without hitting your stop loss, the limit fills at the bar open. If it opens at or beyond your stop loss, the order cancels as Stop Loss Hit Before Entry."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://docs.imgpro.ai/backtester#article","headline":"Backtester, Equity vs Closed Max Drawdown & Fees — IMG Pro v3.1.1 Manual","description":"How IMG Pro v3.1.1 calculates Dual Max Drawdown (Running Equity vs Closed), realistic limit gap fills, maker/taker fees, Sharpe/Sortino ratios, and Trade Command HUD.","url":"https://docs.imgpro.ai/backtester","image":"https://docs.imgpro.ai/assets/og-card.png?v=2","datePublished":"2026-12-07","dateModified":"2026-12-11","inLanguage":"en-GB","author":{"@type":"Organization","@id":"https://www.imgpro.ai/#org","name":"IMG","alternateName":"IMG Pro","url":"https://www.imgpro.ai/","logo":{"@type":"ImageObject","url":"https://docs.imgpro.ai/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.tradingview.com/u/IMGPro/","https://www.youtube.com/@IMG-PRO","https://www.imgpro.ai/","https://docs.imgpro.ai/"]},"publisher":{"@type":"Organization","@id":"https://www.imgpro.ai/#org","name":"IMG","alternateName":"IMG Pro","url":"https://www.imgpro.ai/","logo":{"@type":"ImageObject","url":"https://docs.imgpro.ai/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.tradingview.com/u/IMGPro/","https://www.youtube.com/@IMG-PRO","https://www.imgpro.ai/","https://docs.imgpro.ai/"]},"mainEntityOfPage":{"@type":"WebPage","@id":"https://docs.imgpro.ai/backtester"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"IMG User Manual","item":"https://docs.imgpro.ai/"},{"@type":"ListItem","position":2,"name":"4. Backtester & Execution","item":"https://docs.imgpro.ai/backtester"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between Max DD (Equity) and Max DD (Closed)?","acceptedAnswer":{"@type":"Answer","text":"Max DD (Equity) tracks live running mark-to-market drawdown across confirmed bars including open unrealised swings. Max DD (Closed) tracks realised closed-trade drawdown only. IMG Pro v3.1.1 displays both rows together."}},{"@type":"Question","name":"How does IMG Pro v3.1.1 handle limit orders during price gaps?","acceptedAnswer":{"@type":"Answer","text":"If a candle opens past your limit price without hitting your stop loss, the limit fills at the bar open. If it opens at or beyond your stop loss, the order cancels as Stop Loss Hit Before Entry."}}]}]}</script>
 </head>
 <body>
   <header class="topbar">
@@ -46,7 +46,7 @@
           </g>
           <path class="img-logo-word" transform="translate(568 0)" d="M0 0H96V344H0Z M200 344V0H346L419 228L494 0H634V344H541V92L457 344H374L289 92V344Z M1118 123C1118 42 1036 -6 921 -6C806 -6 725 62 725 172C725 287 806 350 916 350C981 350 1031 332 1054 305L1062 344H1118V153H919V218H1025C1025 257 986 277 926 277C861 277 823 237 823 172C823 102 861 67 926 67C986 67 1021 87 1025 123Z"/>
         </svg>
-        <span class="img-logo-sub">User Manual · v3.1</span>
+        <span class="img-logo-sub">User Manual · v3.1.1</span>
       </a>
     </div>
     <div class="topbar-right">
@@ -87,7 +87,7 @@
       <nav class="nav-section">
         <span class="nav-label">Suite</span>
         <a class="nav-link" href="/tiers">8. Tier Matrix</a>
-        <a class="nav-link" href="/changelog">9. v3.1 Release Notes</a>
+        <a class="nav-link" href="/changelog">9. v3.1.1 Release Notes</a>
       </nav>
     </aside>
 
@@ -95,7 +95,7 @@
       <header class="page-head">
         <span class="eyebrow eyebrow--signal">Section 4 · IMG Pro Backtest Engine</span>
         <h1>Backtester &amp; Execution Rules</h1>
-        <p class="lead">How IMG Pro v3.1 simulates fills, calculates dual Max Drawdown, charges maker/taker fees, handles gaps and sessions, and reports live trade state.</p>
+        <p class="lead">How IMG Pro v3.1.1 simulates fills, calculates dual Max Drawdown, charges maker/taker fees, handles gaps and sessions, and reports live trade state.</p>
       </header>
 
       <!-- Dual Max Drawdown -->
@@ -103,14 +103,14 @@
         <h2 class="section-rule">1. Dual Max Drawdown <small>Equity vs. Closed</small></h2>
         <div class="split-2">
           <div class="prose">
-            <p>Closed-only drawdown hides open drawdowns you actually lived through before a trade recovered. IMG Pro v3.1 reports both metrics together in the backtest table (in both <strong>Compact</strong> and <strong>Detailed</strong> views, plus <strong>Classic</strong>):</p>
+            <p>Closed-only drawdown hides open drawdowns you actually lived through before a trade recovered. IMG Pro v3.1.1 reports both metrics together in the backtest table (in both <strong>Compact</strong> and <strong>Detailed</strong> views, plus <strong>Classic</strong>):</p>
             <ul>
               <li><strong>Max DD (Equity) — highlighted headline row:</strong> Live running mark-to-market drawdown sampled across confirmed bars after all fills, exits, and liquidations settle. Hover the cell in TradingView for exact peak and trough timestamps.</li>
               <li><strong>Max DD (Closed) — unhighlighted secondary row directly beneath it:</strong> Realised closed-trade drawdown only (excludes open unrealised swings). Also carries a peak/trough tooltip.</li>
             </ul>
             <div class="callout">
               <p class="callout-title">IMG Optimizer v2 alignment</p>
-              <p><a href="/optimizer#priorities">IMG Optimizer v2</a> runs exact bar-for-bar parity with IMG Pro v3.1 and defaults to running <strong>Equity Max DD</strong> when ranking candidates, with an <em>Advanced</em> switch for <strong>Closed Max DD</strong> when needed.</p>
+              <p><a href="/optimizer#priorities">IMG Optimizer v2</a> runs exact bar-for-bar parity with IMG Pro v3.1.1 and defaults to running <strong>Equity Max DD</strong> when ranking candidates, with an <em>Advanced</em> switch for <strong>Closed Max DD</strong> when needed.</p>
             </div>
           </div>
 
@@ -242,14 +242,14 @@
         <a href="/webhooks"><small>Next</small><strong>5. Alerts &amp; Webhooks →</strong></a>
       </nav>
       <footer class="manual-footer" aria-label="IMG Suite links">
-        <span>IMG Pro v3.1 &amp; Optimizer v2 Documentation · <a href="/" style="color:inherit;text-decoration:none">docs.imgpro.ai</a></span>
+        <span>IMG Pro v3.1.1 &amp; Optimizer v2 Documentation · <a href="/" style="color:inherit;text-decoration:none">docs.imgpro.ai</a></span>
         <nav class="manual-footer-links" aria-label="External IMG links">
           <a href="https://www.imgpro.ai/" rel="noopener">imgpro.ai</a>
           <a href="https://optimizer.imgpro.ai/" rel="noopener">IMG Optimizer v2</a>
           <a href="https://www.tradingview.com/u/IMGPro/" rel="noopener">TradingView (IMGPro)</a>
           <a href="https://www.youtube.com/@IMG-PRO" rel="noopener">YouTube</a>
           <a href="/tiers">Tier Matrix</a>
-          <a href="/changelog">v3.1 Notes</a>
+          <a href="/changelog">v3.1.1 Notes</a>
         </nav>
       </footer>
     </main>
@@ -277,7 +277,7 @@
       <a class="nav-link" href="/aavwap">7A. Auto Anchored VWAP v2.8</a>
       <a class="nav-link" href="/trend-filter">7B. Trend Filter v2.1</a>
       <a class="nav-link" href="/tiers">8. Tier Matrix</a>
-      <a class="nav-link" href="/changelog">9. v3.1 Release Notes</a>
+      <a class="nav-link" href="/changelog">9. v3.1.1 Release Notes</a>
     </nav>
   </dialog>
 
@@ -285,7 +285,7 @@
     <h2 id="search-title" class="sr-only">Search IMG Manual</h2>
     <div class="search-head">
       <span class="eyebrow">Search</span>
-      <input type="search" placeholder="Search any setting, v3.1 change, Optimizer v2, AAVWAP…" autofocus>
+      <input type="search" placeholder="Search any setting, v3.1.1 change, Optimizer v2, AAVWAP…" autofocus>
       <form method="dialog"><button class="btn-ghost" value="close">Esc</button></form>
     </div>
     <div class="search-results"></div>

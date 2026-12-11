@@ -1,11 +1,11 @@
-/* IMG v3.1 User Manual — Shared Runtime (Theme, Tier Switcher, Search, Settings Mirror, Webhook Builder, Tier Matrix) */
+/* IMG v3.1.1 User Manual — Shared Runtime (Theme, Tier Switcher, Search, Settings Mirror, Webhook Builder, Tier Matrix) */
 
 (function () {
   const TIERS = {
     basic: { level: 1, label: "Basic", version: "v3.0" },
     lite:  { level: 2, label: "Lite",  version: "v3.1" },
     core:  { level: 3, label: "Core",  version: "v3.1" },
-    pro:   { level: 4, label: "Pro",   version: "v3.1" }
+    pro:   { level: 4, label: "Pro",   version: "v3.1.1" }
   };
 
   function tierMeta(key) { return TIERS[key] || TIERS.pro; }
@@ -73,13 +73,13 @@
       } else if (k === "live-mode") {
         el.textContent = info.level >= 4 ? "Signals, webhook alerts, and dynamic compounding position sizing start at your chosen date."
           : info.level >= 2 ? "Signals and webhook alerts start at your chosen date (fixed-capital sizing)."
-          : "Live Trading Mode is available on Lite, Core, and Pro v3.1.";
+          : "Live Trading Mode is available on Lite v3.1, Core v3.1, and Pro v3.1.1.";
       } else if (k === "start-checklist") {
         el.innerHTML = info.level === 1
           ? "<li>Add <strong>IMG Basic - V3.0</strong> from Community Scripts.</li><li>Pick your <strong>HTF Structure</strong> timeframe (default <code>12h</code>).</li><li>Keep <strong>Visual Theme = Terminal Focus</strong> and toggle <strong>Order Blocks</strong> / <strong>Breakers</strong>.</li>"
           : info.level <= 3
           ? `<li>Add <strong>IMG ${info.label} - V3.1</strong> from Invite-only scripts.</li><li>Pick your <strong>HTF Structure</strong> (default <code>12h</code>), <strong>Visual Theme</strong> (default <code>IMG Instrument Pro</code>), and <strong>Entry Mode</strong>.</li><li>Set <strong>At R:R</strong> above 0 for fixed targets, or keep <code>0</code> for signal-only mode.</li><li>Turn on <strong>Live Trading Mode</strong> before creating TradingView alerts.</li>`
-          : "<li>Add <strong>IMG PRO - V3.1</strong> (plus optional <strong>Auto Anchored VWAP v2.8</strong> and <strong>Trend Filter v2.1</strong>).</li><li>Choose your HTF/LTF pair, <strong>Visual Theme</strong> (default <code>IMG Instrument Pro</code>), and <strong>HTF Break</strong> (default <code>First Opposite Pivot (MSS)</code>).</li><li>Review the live backtest dashboard (enabled by default)—check <strong>Max DD (Equity)</strong> alongside <strong>Max DD (Closed)</strong>, or pull tested settings from <strong>IMG Optimizer v2</strong>.</li><li>Enable <strong>Live Trading Mode</strong> with your launch date before connecting webhook alerts.</li>";
+          : "<li>Add <strong>IMG PRO - V3.1.1</strong> (plus optional <strong>Auto Anchored VWAP v2.8</strong> and <strong>Trend Filter v2.1</strong>).</li><li>Choose your HTF/LTF pair, <strong>Visual Theme</strong> (default <code>IMG Instrument Pro</code>), and <strong>HTF Break</strong> (default <code>MSB</code>, or pick one of the 3 MSS pivot modes).</li><li>Review the live backtest dashboard (enabled by default; <code>Risk / Trade = 2%</code>, <code>Max Risk % = 0</code>)—check <strong>Max DD (Equity)</strong> alongside <strong>Max DD (Closed)</strong>, or pull tested settings from <strong>IMG Optimizer v2</strong>.</li><li>Enable <strong>Live Trading Mode</strong> with your launch date before connecting webhook alerts.</li>";
       }
     });
 
@@ -231,9 +231,14 @@
           lastGroup = item.group;
         }
         const defVal = (item.defaults && (item.defaults[getTier()] || item.defaults.pro)) || item.control;
+        const verBadge = (tier.level >= 4 && item.v311)
+          ? ` <span class="pill pill--good">v3.1.1</span>`
+          : (tier.level >= 2 && item.v31)
+          ? ` <span class="pill pill--good">v3.1</span>`
+          : "";
         html += `<button type="button" class="tv-mirror-row" id="${item.id}" data-id="${item.id}" aria-current="${item.id === selectedId}">
           <div>
-            <div class="r-name">${item.name}${item.v31 ? ` <span class="pill pill--good">v3.1</span>` : ""}</div>
+            <div class="r-name">${item.name}${verBadge}</div>
             <div class="r-sub">${item.options.slice(0, 74)}${item.options.length > 74 ? "…" : ""}</div>
           </div>
           <span class="tv-fake-input">${defVal}</span>
@@ -302,11 +307,13 @@
           : "IMG Basic v3.0 does not emit trade setup alerts. Upgrade to Lite, Core, or Pro for TradingView alert() automation.";
       }
 
+      const posUsd = tier.level >= 4 ? "19941.18" : "9970.59";
+      const posUnits = tier.level >= 4 ? "0.294118" : "0.147059";
       const sample = tier.level === 1
         ? "// IMG Basic v3.0 plots HTF structure, Order Blocks, and Breakers only.\n// No alert() trade payloads are emitted on tier 1."
         : level === "All"
-        ? `BINANCE:BTCUSDT 12h/15m\nHTF-LTF Bullish Setup (Liquidity)\nID: HTF-L14 (12h-15m)\nSide: Long\nType: Limit\nPosition Size $: 14820.50\nPosition Size (units): 0.218591\nTrade Risk %: 1.00\nTake Profit 1 (50%): 69160\nEntry Price: 67800\nStop Loss: 67120\nAvailable Capital $: 10000\n\n// Note: 'All' also fires non-actionable SFP markers and filtered setups.`
-        : `BINANCE:BTCUSDT 12h/15m\nHTF-LTF Bullish Setup (Liquidity)\nID: HTF-L14 (12h-15m)\nSide: Long\nType: Limit\nPosition Size $: 14820.50\nPosition Size (units): 0.218591\nTrade Risk %: 1.00\nTake Profit 1 (50%): 69160\nEntry Price: 67800\nStop Loss: 67120\nSL to Entry At: 71200\nAvailable Capital $: 10000${tier.level >= 4 && liveOn ? "\nNet Capital $: 10000" : ""}`;
+        ? `BINANCE:BTCUSDT 12h/15m\nHTF-LTF Bullish Setup (Liquidity)\nID: HTF-L14 (12h-15m)\nSide: Long\nType: Limit\nPosition Size $: ${posUsd}\nPosition Size (units): ${posUnits}\nTrade Risk %: 1.00\nTake Profit 1 (50%): 69160\nEntry Price: 67800\nStop Loss: 67120\nAvailable Capital $: 10000\n\n// Note: 'All' also fires non-actionable SFP markers and filtered setups.`
+        : `BINANCE:BTCUSDT 12h/15m\nHTF-LTF Bullish Setup (Liquidity)\nID: HTF-L14 (12h-15m)\nSide: Long\nType: Limit\nPosition Size $: ${posUsd}\nPosition Size (units): ${posUnits}\nTrade Risk %: 1.00\nTake Profit 1 (50%): 69160\nEntry Price: 67800\nStop Loss: 67120\nSL to Entry At: 71200\nAvailable Capital $: 10000${tier.level >= 4 && liveOn ? "\nNet Capital $: 10000" : ""}`;
       outPayload.textContent = sample;
     }
 

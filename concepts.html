@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/assets/manual.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://docs.imgpro.ai/concepts#article","headline":"MSB vs MSS, Order Blocks, Breakers, FVG & SFP — IMG Pro TradingView Guide","description":"Interactive visual guides to higher-timeframe MSB vs MSS, Order Blocks, Breakers, Fair Value Gaps (FVG), OB+FVG overlaps, SFP vs Early Warning, entries, exits, and position sizing.","url":"https://docs.imgpro.ai/concepts","image":"https://docs.imgpro.ai/assets/og-card.png?v=2","datePublished":"2026-12-07","dateModified":"2026-12-10","inLanguage":"en-GB","author":{"@type":"Organization","@id":"https://www.imgpro.ai/#org","name":"IMG","alternateName":"IMG Pro","url":"https://www.imgpro.ai/","logo":{"@type":"ImageObject","url":"https://docs.imgpro.ai/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.tradingview.com/u/IMGPro/","https://www.youtube.com/@IMG-PRO","https://www.imgpro.ai/","https://docs.imgpro.ai/"]},"publisher":{"@type":"Organization","@id":"https://www.imgpro.ai/#org","name":"IMG","alternateName":"IMG Pro","url":"https://www.imgpro.ai/","logo":{"@type":"ImageObject","url":"https://docs.imgpro.ai/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.tradingview.com/u/IMGPro/","https://www.youtube.com/@IMG-PRO","https://www.imgpro.ai/","https://docs.imgpro.ai/"]},"mainEntityOfPage":{"@type":"WebPage","@id":"https://docs.imgpro.ai/concepts"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"IMG User Manual","item":"https://docs.imgpro.ai/"},{"@type":"ListItem","position":2,"name":"2. Core Concepts","item":"https://docs.imgpro.ai/concepts"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between MSB and MSS in IMG Pro?","acceptedAnswer":{"@type":"Answer","text":"MSB (Major Structure Break) waits for a candle close beyond the major swing origin, keeping the structural range widest. MSS (Market Structure Shift, Pro) tightens the break pivot to internal higher-timeframe pivots: First Opposite Pivot (default), Closest Opposite Pivot, or Closest Pivot (which updates both Structure High and Low)."}},{"@type":"Question","name":"How is an Order Block different from a Breaker Block?","acceptedAnswer":{"@type":"Answer","text":"An Order Block is the last opposite candle before a displacement that breaks structure. When price closes through an Order Block and structure flips, that zone turns into a Breaker Block on the opposite side."}},{"@type":"Question","name":"How does IMG Pro v3.1 track OB+FVG and BR+FVG overlaps?","acceptedAnswer":{"@type":"Answer","text":"IMG Pro tracks Order Block and Breaker overlaps against all active higher-timeframe Fair Value Gaps even when POI 3: Fair Value Gaps is hidden on the chart."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://docs.imgpro.ai/concepts#article","headline":"MSB vs MSS, Order Blocks, Breakers, FVG & SFP — IMG Pro TradingView Guide","description":"Interactive visual guides to higher-timeframe MSB vs MSS, Order Blocks, Breakers, Fair Value Gaps (FVG), OB+FVG overlaps, SFP vs Early Warning, entries, exits, and position sizing.","url":"https://docs.imgpro.ai/concepts","image":"https://docs.imgpro.ai/assets/og-card.png?v=2","datePublished":"2026-12-07","dateModified":"2026-12-11","inLanguage":"en-GB","author":{"@type":"Organization","@id":"https://www.imgpro.ai/#org","name":"IMG","alternateName":"IMG Pro","url":"https://www.imgpro.ai/","logo":{"@type":"ImageObject","url":"https://docs.imgpro.ai/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.tradingview.com/u/IMGPro/","https://www.youtube.com/@IMG-PRO","https://www.imgpro.ai/","https://docs.imgpro.ai/"]},"publisher":{"@type":"Organization","@id":"https://www.imgpro.ai/#org","name":"IMG","alternateName":"IMG Pro","url":"https://www.imgpro.ai/","logo":{"@type":"ImageObject","url":"https://docs.imgpro.ai/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.tradingview.com/u/IMGPro/","https://www.youtube.com/@IMG-PRO","https://www.imgpro.ai/","https://docs.imgpro.ai/"]},"mainEntityOfPage":{"@type":"WebPage","@id":"https://docs.imgpro.ai/concepts"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"IMG User Manual","item":"https://docs.imgpro.ai/"},{"@type":"ListItem","position":2,"name":"2. Core Concepts","item":"https://docs.imgpro.ai/concepts"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between MSB and MSS in IMG Pro?","acceptedAnswer":{"@type":"Answer","text":"MSB (Market Structure Break, default on all tiers in v3.1.1) waits for a candle close beyond the major swing origin, keeping the structural range widest. MSS (Market Structure Shift, Pro) tightens the break line to internal higher-timeframe pivots: First Opposite Pivot, Closest Opposite Pivot, or Closest Pivot (which updates both Structure High and Low). In v3.1.1, MSS tightenings move the break line only and leave the prior Order Block intact until structure actually breaks."}},{"@type":"Question","name":"How is an Order Block different from a Breaker Block?","acceptedAnswer":{"@type":"Answer","text":"An Order Block is the last opposite candle before a displacement that breaks structure. When price closes through an Order Block and structure flips, that zone turns into a Breaker Block on the opposite side."}},{"@type":"Question","name":"How does IMG Pro v3.1.1 track OB+FVG and BR+FVG overlaps?","acceptedAnswer":{"@type":"Answer","text":"IMG Pro tracks Order Block and Breaker overlaps against all active higher-timeframe Fair Value Gaps even when POI 3: Fair Value Gaps is hidden on the chart."}}]}]}</script>
 </head>
 <body>
   <header class="topbar">
@@ -46,7 +46,7 @@
           </g>
           <path class="img-logo-word" transform="translate(568 0)" d="M0 0H96V344H0Z M200 344V0H346L419 228L494 0H634V344H541V92L457 344H374L289 92V344Z M1118 123C1118 42 1036 -6 921 -6C806 -6 725 62 725 172C725 287 806 350 916 350C981 350 1031 332 1054 305L1062 344H1118V153H919V218H1025C1025 257 986 277 926 277C861 277 823 237 823 172C823 102 861 67 926 67C986 67 1021 87 1025 123Z"/>
         </svg>
-        <span class="img-logo-sub">User Manual · v3.1</span>
+        <span class="img-logo-sub">User Manual · v3.1.1</span>
       </a>
     </div>
     <div class="topbar-right">
@@ -87,7 +87,7 @@
       <nav class="nav-section">
         <span class="nav-label">Suite</span>
         <a class="nav-link" href="/tiers">8. Tier Matrix</a>
-        <a class="nav-link" href="/changelog">9. v3.1 Release Notes</a>
+        <a class="nav-link" href="/changelog">9. v3.1.1 Release Notes</a>
       </nav>
     </aside>
 
@@ -95,7 +95,7 @@
       <header class="page-head">
         <span class="eyebrow eyebrow--signal">Section 2 · Visual System Guide</span>
         <h1>Core Concepts</h1>
-        <p class="lead">Every concept behind IMG v3.1 in one visual sequence: structure, POIs, sweeps, LTF entries, stepped &amp; split exits, pending-limit supersede, position sizing, and session filters.</p>
+        <p class="lead">Every concept behind IMG v3.1.1 in one visual sequence: structure, POIs, sweeps, LTF entries, stepped &amp; split exits, pending-limit supersede, position sizing, and session filters.</p>
       </header>
 
       <div style="display:flex;flex-wrap:wrap;gap:6px">
@@ -115,16 +115,16 @@
         <h2 class="section-rule">1. HTF Market Structure: MSB vs. MSS <small>Basic → Pro</small></h2>
         <div class="split-2">
           <div class="prose">
-            <p><strong>MSB (Market Structure Break)</strong> is the standard model used on Basic, Lite, Core, and optionally Pro. It anchors the range to the swing extreme that caused the last structure break. Price must close beyond that outer level before bias flips.</p>
+            <p><strong>MSB (Market Structure Break) — default on Basic, Lite, Core, and Pro v3.1.1 (Conservative):</strong> Anchors the structural range to the HTF swing extreme that caused the last structure break. Price must close beyond that outer level before bias flips.</p>
             <p><strong>IMG Pro</strong> adds three <strong>MSS (Market Structure Shift)</strong> modes that move the active break line inward to internal HTF pivots:</p>
             <ul>
-              <li><strong>First Opposite Pivot (MSS) — Pro v3.1 default:</strong> Moves the break line to the first opposite HTF pivot formed inside the new range.</li>
-              <li><strong>Closest Opposite Pivot (MSS):</strong> Keeps stepping the break line to the closest opposite HTF pivot within structure.</li>
-              <li><strong>Closest Pivot (MSS):</strong> Tightens unbroken opposite pivots on both sides of the range.</li>
+              <li><strong>First Opposite Pivot (MSS · Moderate):</strong> Moves the break line to the first opposite HTF pivot formed within the structural range (new structure low/high).</li>
+              <li><strong>Closest Opposite Pivot (MSS · Aggressive):</strong> Keeps stepping the break line to the closest opposite HTF pivot within the structural range.</li>
+              <li><strong>Closest Pivot (MSS · Super Aggressive):</strong> Tightens unbroken opposite pivots on both sides, updating both structural range high and low.</li>
             </ul>
             <div class="callout">
-              <p class="callout-title">v3.1 MSS POI Recalculation</p>
-              <p>Whenever an MSS pivot tightens in v3.1, fresh <strong>Order Blocks</strong>—and downstream <strong>Breakers</strong> if structure later flips—recalculate directly around that tightened pivot.</p>
+              <p class="callout-title">v3.1.1 MSS Order Block &amp; Breaker Lifecycle</p>
+              <p>Tightening an MSS opposite pivot moves the active break line only—it skips <strong>Order Block</strong> search and emits no <strong>Breakers</strong>, so the existing Order Block stays on the chart until HTF structure actually breaks. When structure does break, stale OB ranges clear after checking prior-OB Breaker promotion, continuation breaks reject stale previous-pivot OBs if no new OB formed at the tightened pivot, and direction flips clear pending opposite-direction break state.</p>
             </div>
           </div>
 
@@ -351,10 +351,10 @@
           <div class="prose">
             <p>IMG solves exact position size directly from your entry-to-stop distance so a normal stop-out stays inside your risk budget—including both entry and stop-exit fees:</p>
             <ul>
-              <li><strong>Risk Mode &amp; Risk / Trade:</strong> Risk either a percentage of capital (<code>% Of Capital</code>, Lite+) or a fixed dollar amount (<code>Fixed $ Value</code>, Pro).</li>
+              <li><strong>Risk Mode &amp; Risk / Trade:</strong> Risk either a percentage of capital (<code>% Of Capital</code>, Lite+; Pro v3.1.1 default <code>2%</code>, live Lite/Core v3.1 default <code>1%</code>) or a fixed dollar amount (<code>Fixed $ Value</code>, Pro).</li>
               <li><strong>Available Capital vs. Size from Equity (PV):</strong> OFF sizes from realised capital minus open margin; ON sizes from live mark-to-market equity (realised + unrealised P&amp;L).</li>
               <li><strong>SL Ticks &amp; Use Breaker for SL:</strong> Adds a tick buffer past the stop level, or tightens the initial stop behind the LTF Breaker candle instead of the sweep wick.</li>
-              <li><strong>Max Leverage &amp; Max Risk %:</strong> <code>Max Leverage</code> (default <code>100x</code>) caps total notional size on tight stops; <code>Max Risk %</code> (Section 5) skips setups whose stop distance % is too wide.</li>
+              <li><strong>Max Leverage &amp; Max Risk %:</strong> <code>Max Leverage</code> (default <code>100x</code>) caps total notional size on tight stops; <code>Max Risk %</code> (Section 5; Pro v3.1.1 default <code>0%</code> unlimited, live Core v3.1 default <code>5%</code>) skips setups whose stop distance % is too wide.</li>
               <li><strong>Move SL to BE at R:R (Pro default <code>2</code>):</strong> Shifts your stop to entry price once price reaches +nR on a bar after entry, updating the Trade Command HUD to <code>ENTRY OR BETTER</code>.</li>
             </ul>
           </div>
@@ -369,7 +369,7 @@
                 <input type="number" data-ps-cap value="10000" min="100" step="1000" style="padding:5px 7px;border-radius:4px;border:1px solid var(--img-color-line-strong);background:var(--img-color-bg);color:var(--img-color-text);font-family:var(--img-font-mono);font-size:12px">
               </label>
               <label style="display:grid;gap:3px;font-family:var(--img-font-mono);font-size:10.5px;color:var(--img-color-muted)">Risk / Trade (%)
-                <input type="number" data-ps-risk value="1" min="0.1" max="10" step="0.25" style="padding:5px 7px;border-radius:4px;border:1px solid var(--img-color-line-strong);background:var(--img-color-bg);color:var(--img-color-text);font-family:var(--img-font-mono);font-size:12px">
+                <input type="number" data-ps-risk value="2" min="0.1" max="10" step="0.25" style="padding:5px 7px;border-radius:4px;border:1px solid var(--img-color-line-strong);background:var(--img-color-bg);color:var(--img-color-text);font-family:var(--img-font-mono);font-size:12px">
               </label>
               <label style="display:grid;gap:3px;font-family:var(--img-font-mono);font-size:10.5px;color:var(--img-color-muted)">Stop Dist (%)
                 <input type="number" data-ps-stop value="1.2" min="0.1" max="10" step="0.1" style="padding:5px 7px;border-radius:4px;border:1px solid var(--img-color-line-strong);background:var(--img-color-bg);color:var(--img-color-text);font-family:var(--img-font-mono);font-size:12px">
@@ -419,14 +419,14 @@
         <a href="/settings"><small>Next</small><strong>3. Settings Mirror →</strong></a>
       </nav>
       <footer class="manual-footer" aria-label="IMG Suite links">
-        <span>IMG Pro v3.1 &amp; Optimizer v2 Documentation · <a href="/" style="color:inherit;text-decoration:none">docs.imgpro.ai</a></span>
+        <span>IMG Pro v3.1.1 &amp; Optimizer v2 Documentation · <a href="/" style="color:inherit;text-decoration:none">docs.imgpro.ai</a></span>
         <nav class="manual-footer-links" aria-label="External IMG links">
           <a href="https://www.imgpro.ai/" rel="noopener">imgpro.ai</a>
           <a href="https://optimizer.imgpro.ai/" rel="noopener">IMG Optimizer v2</a>
           <a href="https://www.tradingview.com/u/IMGPro/" rel="noopener">TradingView (IMGPro)</a>
           <a href="https://www.youtube.com/@IMG-PRO" rel="noopener">YouTube</a>
           <a href="/tiers">Tier Matrix</a>
-          <a href="/changelog">v3.1 Notes</a>
+          <a href="/changelog">v3.1.1 Notes</a>
         </nav>
       </footer>
     </main>
@@ -454,7 +454,7 @@
       <a class="nav-link" href="/aavwap">7A. Auto Anchored VWAP v2.8</a>
       <a class="nav-link" href="/trend-filter">7B. Trend Filter v2.1</a>
       <a class="nav-link" href="/tiers">8. Tier Matrix</a>
-      <a class="nav-link" href="/changelog">9. v3.1 Release Notes</a>
+      <a class="nav-link" href="/changelog">9. v3.1.1 Release Notes</a>
     </nav>
   </dialog>
 
@@ -462,7 +462,7 @@
     <h2 id="search-title" class="sr-only">Search IMG Manual</h2>
     <div class="search-head">
       <span class="eyebrow">Search</span>
-      <input type="search" placeholder="Search any setting, v3.1 change, Optimizer v2, AAVWAP…" autofocus>
+      <input type="search" placeholder="Search any setting, v3.1.1 change, Optimizer v2, AAVWAP…" autofocus>
       <form method="dialog"><button class="btn-ghost" value="close">Esc</button></form>
     </div>
     <div class="search-results"></div>
