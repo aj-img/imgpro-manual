@@ -307,13 +307,14 @@
           : "IMG Basic v3.0 does not emit trade setup alerts. Upgrade to Lite, Core, or Pro for TradingView alert() automation.";
       }
 
-      const posUsd = tier.level >= 4 ? "19941.18" : "9970.59";
-      const posUnits = tier.level >= 4 ? "0.294118" : "0.147059";
+      const posUsd = tier.level >= 4 ? "23750" : "11875";
+      const posUnits = tier.level >= 4 ? "0.25" : "0.125";
+      const riskPct = tier.level >= 4 ? "2" : "1";
       const sample = tier.level === 1
         ? "// IMG Basic v3.0 plots HTF structure, Order Blocks, and Breakers only.\n// No alert() trade payloads are emitted on tier 1."
         : level === "All"
-        ? `BINANCE:BTCUSDT 12h/15m\nHTF-LTF Bullish Setup (Liquidity)\nID: HTF-L14 (12h-15m)\nSide: Long\nType: Limit\nPosition Size $: ${posUsd}\nPosition Size (units): ${posUnits}\nTrade Risk %: 1.00\nTake Profit 1 (50%): 69160\nEntry Price: 67800\nStop Loss: 67120\nAvailable Capital $: 10000\n\n// Note: 'All' also fires non-actionable SFP markers and filtered setups.`
-        : `BINANCE:BTCUSDT 12h/15m\nHTF-LTF Bullish Setup (Liquidity)\nID: HTF-L14 (12h-15m)\nSide: Long\nType: Limit\nPosition Size $: ${posUsd}\nPosition Size (units): ${posUnits}\nTrade Risk %: 1.00\nTake Profit 1 (50%): 69160\nEntry Price: 67800\nStop Loss: 67120\nSL to Entry At: 71200\nAvailable Capital $: 10000${tier.level >= 4 && liveOn ? "\nNet Capital $: 10000" : ""}`;
+        ? `BINANCE:BTCUSDT.P H12/m15\nHTF-LTF Long\nID: B20261224080000\nTimeframe: H12 / m15\nSide: Long\nType: Limit\nPosition Size $: ${posUsd}\nPosition Size (units): ${posUnits}\nTrade Risk %: ${riskPct}\nTake Profit 1 (50%): 97500\nTake Profit 2: 101500\nEntry Price: 95000\nStop Loss: 93500\nAvailable Capital $: 10000\n\n// Note: 'All' also fires non-executable Invalid Signal and SFP watch alerts.`
+        : `BINANCE:BTCUSDT.P H12/m15\nHTF-LTF Long\nID: B20261224080000\nTimeframe: H12 / m15\nSide: Long\nType: Limit\nPosition Size $: ${posUsd}\nPosition Size (units): ${posUnits}\nTrade Risk %: ${riskPct}\nTake Profit 1 (33.3%): 97500\nTake Profit 2 (33.3%): 99500\nTake Profit 3: 101500\nFees $: 4.75 (0.02%)\nEntry Price: 95000\nStop Loss: 93500\nSL to Entry At: 96500\nAvailable Capital $: 10000${tier.level >= 4 && liveOn ? "\nNet Capital $: 10000" : ""}`;
       outPayload.textContent = sample;
     }
 
@@ -358,6 +359,88 @@
     update();
   }
 
+  /* ---------- Copy Buttons (Invoker Commands + Fallback) ---------- */
+  function initCopyButtons() {
+    const timers = new WeakMap();
+    let lastAnnouncement = "";
+
+    function legacyCopy(text) {
+      const previousFocus = document.activeElement;
+      const field = Object.assign(document.createElement("textarea"), { value: text });
+      field.setAttribute("readonly", "");
+      field.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
+      document.body.append(field);
+      field.select();
+      try {
+        return document.execCommand("copy");
+      } finally {
+        field.remove();
+        previousFocus?.focus?.({ preventScroll: true });
+      }
+    }
+
+    function report(button, ok) {
+      const tip = button.nextElementSibling;
+      clearTimeout(timers.get(button));
+      button.removeAttribute("data-copied");
+      button.removeAttribute("data-failed");
+      let message = ok ? "Copied" : "Copy failed";
+      if (message === lastAnnouncement) message += "\u00A0";
+      lastAnnouncement = message;
+      if (tip) tip.textContent = "";
+      void button.offsetWidth;
+      button.setAttribute(ok ? "data-copied" : "data-failed", "");
+      requestAnimationFrame(() => {
+        if (tip) tip.textContent = message;
+      });
+      timers.set(button, setTimeout(() => {
+        button.removeAttribute("data-copied");
+        button.removeAttribute("data-failed");
+        if (tip) tip.textContent = "";
+      }, 2000));
+    }
+
+    async function copyTarget(button, target) {
+      if (!button || !target) return;
+      const text = target.matches("input, textarea")
+        ? target.value
+        : target.textContent.replace(/^\n+|\n+$/g, "");
+      if (!text) return;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else if (!legacyCopy(text)) {
+          throw new Error("Copy failed");
+        }
+        report(button, true);
+      } catch {
+        try {
+          if (legacyCopy(text)) {
+            report(button, true);
+            return;
+          }
+        } catch (_) {}
+        report(button, false);
+      }
+    }
+
+    if ("CommandEvent" in window) {
+      document.addEventListener("command", (event) => {
+        if (event.command === "--copy") {
+          copyTarget(event.source, event.target);
+        }
+      }, true);
+    } else {
+      document.addEventListener("click", (event) => {
+        if (event.defaultPrevented) return;
+        const button = event.target.closest('button[command="--copy"]');
+        if (!button) return;
+        const target = document.getElementById(button.getAttribute("commandfor") || "");
+        if (target) copyTarget(button, target);
+      });
+    }
+  }
+
   /* ---------- Boot ---------- */
   document.addEventListener("DOMContentLoaded", () => {
     let saved = "dark";
@@ -376,6 +459,7 @@
     initMobileNav();
     initSettingsMirror();
     initWebhookBuilder();
+    initCopyButtons();
     initTierMatrix();
   });
 })();

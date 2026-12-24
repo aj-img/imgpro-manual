@@ -7,13 +7,13 @@
   <meta name="theme-color" content="#121210">
   <script>try{const t=localStorage.getItem("img-manual-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;document.querySelector('meta[name="theme-color"]').content=t==="light"?"#F1EFE9":"#121210";}catch(_){}</script>
   <title>TradingView Alerts, Webhooks & Live Trading Mode — IMG Pro v3.1.1 Manual</title>
-  <meta name="description" content="Set up TradingView alert() webhooks for IMG Lite/Core v3.1 and IMG Pro v3.1.1, isolate live compounding with Live Trading Mode, and inspect confirmed-bar alert payloads.">
+  <meta name="description" content="Set up TradingView alert() webhooks for IMG Lite/Core v3.1 and IMG Pro v3.1.1, isolate live compounding with Live Trading Mode, and copy example webhook payloads for every trade event.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://docs.imgpro.ai/webhooks">
   <meta property="og:site_name" content="IMG Pro Documentation">
   <meta property="og:type" content="article">
   <meta property="og:title" content="TradingView Alerts, Webhooks & Live Trading Mode — IMG Pro v3.1.1 Manual">
-  <meta property="og:description" content="Set up TradingView alert() webhooks for IMG Lite/Core v3.1 and IMG Pro v3.1.1, isolate live compounding with Live Trading Mode, and inspect confirmed-bar alert payloads.">
+  <meta property="og:description" content="Set up TradingView alert() webhooks for IMG Lite/Core v3.1 and IMG Pro v3.1.1, isolate live compounding with Live Trading Mode, and copy example webhook payloads for every trade event.">
   <meta property="og:url" content="https://docs.imgpro.ai/webhooks">
   <meta property="og:image" content="https://docs.imgpro.ai/assets/og-card.png?v=2">
   <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="IMG Indicator Suite — Official TradingView User Manual">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TradingView Alerts, Webhooks & Live Trading Mode — IMG Pro v3.1.1 Manual">
-  <meta name="twitter:description" content="Set up TradingView alert() webhooks for IMG Lite/Core v3.1 and IMG Pro v3.1.1, isolate live compounding with Live Trading Mode, and inspect confirmed-bar alert payloads.">
+  <meta name="twitter:description" content="Set up TradingView alert() webhooks for IMG Lite/Core v3.1 and IMG Pro v3.1.1, isolate live compounding with Live Trading Mode, and copy example webhook payloads for every trade event.">
   <meta name="twitter:image" content="https://docs.imgpro.ai/assets/og-card.png?v=2">
   <link rel="icon" href="/assets/img-favicon-v2.ico" sizes="32x32">
   <link rel="icon" href="/assets/img-favicon-v2.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/assets/manual.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://docs.imgpro.ai/webhooks#article","headline":"TradingView Alerts, Webhooks & Live Trading Mode — IMG Pro v3.1.1 Manual","description":"Set up TradingView alert() webhooks for IMG Lite/Core v3.1 and IMG Pro v3.1.1, isolate live compounding with Live Trading Mode, and inspect confirmed-bar alert payloads.","url":"https://docs.imgpro.ai/webhooks","image":"https://docs.imgpro.ai/assets/og-card.png?v=2","datePublished":"2026-12-07","dateModified":"2026-12-11","inLanguage":"en-GB","author":{"@type":"Organization","@id":"https://www.imgpro.ai/#org","name":"IMG","alternateName":"IMG Pro","url":"https://www.imgpro.ai/","logo":{"@type":"ImageObject","url":"https://docs.imgpro.ai/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.tradingview.com/u/IMGPro/","https://www.youtube.com/@IMG-PRO","https://www.imgpro.ai/","https://docs.imgpro.ai/"]},"publisher":{"@type":"Organization","@id":"https://www.imgpro.ai/#org","name":"IMG","alternateName":"IMG Pro","url":"https://www.imgpro.ai/","logo":{"@type":"ImageObject","url":"https://docs.imgpro.ai/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.tradingview.com/u/IMGPro/","https://www.youtube.com/@IMG-PRO","https://www.imgpro.ai/","https://docs.imgpro.ai/"]},"mainEntityOfPage":{"@type":"WebPage","@id":"https://docs.imgpro.ai/webhooks"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"IMG User Manual","item":"https://docs.imgpro.ai/"},{"@type":"ListItem","position":2,"name":"5. Alerts & Webhooks","item":"https://docs.imgpro.ai/webhooks"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://docs.imgpro.ai/webhooks#article","headline":"TradingView Alerts, Webhooks & Live Trading Mode — IMG Pro v3.1.1 Manual","description":"Set up TradingView alert() webhooks for IMG Lite/Core v3.1 and IMG Pro v3.1.1, isolate live compounding with Live Trading Mode, and inspect confirmed-bar alert payloads.","url":"https://docs.imgpro.ai/webhooks","image":"https://docs.imgpro.ai/assets/og-card.png?v=2","datePublished":"2026-12-07","dateModified":"2026-12-24","inLanguage":"en-GB","author":{"@type":"Organization","@id":"https://www.imgpro.ai/#org","name":"IMG","alternateName":"IMG Pro","url":"https://www.imgpro.ai/","logo":{"@type":"ImageObject","url":"https://docs.imgpro.ai/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.tradingview.com/u/IMGPro/","https://www.youtube.com/@IMG-PRO","https://www.imgpro.ai/","https://docs.imgpro.ai/"]},"publisher":{"@type":"Organization","@id":"https://www.imgpro.ai/#org","name":"IMG","alternateName":"IMG Pro","url":"https://www.imgpro.ai/","logo":{"@type":"ImageObject","url":"https://docs.imgpro.ai/assets/icon-512.png","width":512,"height":512},"sameAs":["https://www.tradingview.com/u/IMGPro/","https://www.youtube.com/@IMG-PRO","https://www.imgpro.ai/","https://docs.imgpro.ai/"]},"mainEntityOfPage":{"@type":"WebPage","@id":"https://docs.imgpro.ai/webhooks"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"IMG User Manual","item":"https://docs.imgpro.ai/"},{"@type":"ListItem","position":2,"name":"5. Alerts & Webhooks","item":"https://docs.imgpro.ai/webhooks"}]}]}</script>
 </head>
 <body>
   <header class="topbar">
@@ -146,8 +146,18 @@
           </div>
 
           <div style="display:grid;gap:14px">
-            <span class="eyebrow">Sample Confirmed-Bar Alert Payload</span>
-            <pre data-wb-payload></pre>
+            <div class="payload-preview-bar">
+              <span class="eyebrow">Sample Confirmed-Bar Alert Payload</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" command="--copy" commandfor="wb-sample-payload" aria-label="Copy sample confirmed-bar payload">
+                  <svg class="icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M3.5 10.5H3A1.5 1.5 0 0 1 1.5 9V3A1.5 1.5 0 0 1 3 1.5h6A1.5 1.5 0 0 1 10.5 3v.5"/></svg>
+                  <svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>
+                  <span>Copy</span>
+                </button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+            <pre id="wb-sample-payload" tabindex="0" data-wb-payload></pre>
             <div class="callout">
               <p class="callout-title">TradingView Alert Dialog Settings</p>
               <p>1. Open <strong>Alerts (Alt+A) → Create Alert</strong>.<br>
@@ -209,9 +219,285 @@
         </div>
       </section>
 
+      <!-- Example Webhook Payloads -->
+      <section class="section-block" id="payload-examples">
+        <h2 class="section-rule">4. Example Webhook Payloads <small>Standard &amp; Discord · v3.1.1</small></h2>
+        <div class="prose">
+          <p>Use these exact <strong>IMG Pro v3.1.1</strong> payloads (<code>Alert Format = Standard</code>, <code>Alerts = Valid Signals</code>) to test your webhook parser across every trade lifecycle event. Every Standard alert starts with <code>&lt;EXCHANGE:SYMBOL&gt; &lt;HTF&gt;/&lt;LTF&gt;</code> on line 1, and every trade <code>ID</code> starts with <code>B</code> (Long) or <code>S</code> (Short) followed by the UTC bar timestamp <code>yyyyMMddHHmmss</code>.</p>
+        </div>
+
+        <div class="payload-grid">
+          <article class="payload-card" id="payload-card-limit">
+            <div class="payload-head">
+              <div class="payload-title">
+                <h3>1. New Limit Setup (Long · Multi-TP)</h3>
+                <span class="pill pill--good">Entry · Limit</span>
+              </div>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" command="--copy" commandfor="payload-limit-setup" aria-label="Copy New Limit Setup payload">
+                  <svg class="icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M3.5 10.5H3A1.5 1.5 0 0 1 1.5 9V3A1.5 1.5 0 0 1 3 1.5h6A1.5 1.5 0 0 1 10.5 3v.5"/></svg>
+                  <svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>
+                  <span>Copy</span>
+                </button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+            <pre id="payload-limit-setup" tabindex="0">BINANCE:BTCUSDT.P H12/m15
+HTF-LTF Long
+ID: B20261224080000
+Timeframe: H12 / m15
+Side: Long
+Type: Limit
+Position Size $: 23750
+Position Size (units): 0.25
+Trade Risk %: 1
+Take Profit 1 (33.3%): 97500
+Take Profit 2 (33.3%): 99500
+Take Profit 3: 101500
+Fees $: 4.75 (0.02%)
+Entry Price: 95000
+Stop Loss: 93500
+SL to Entry At: 96500
+Available Capital $: 10000
+Net Capital $: 10000</pre>
+            <p class="payload-note">Line 2 setup title varies: <code>HTF-LTF Long/Short</code>, <code>HTF-LTF Long/Short (Old Pivot/MS)</code>, <code>HTF-LTF Long/Short at Range Extreme</code>, or <code>LTF-LTF Long/Short</code>. Optional lines: <code>Position Size (lots)</code> when Lot Size &gt; 1, <code>Fees $</code> when fees &gt; 0, <code>SL to Entry At</code> when breakeven is enabled, <code>Portfolio Value $</code> instead of <code>Available Capital $</code> depending on risk basis, and <code>Net Capital $</code> when dynamic capital is on.</p>
+          </article>
+
+          <article class="payload-card" id="payload-card-market">
+            <div class="payload-head">
+              <div class="payload-title">
+                <h3>2. New Market Setup (Short · No Fixed TP)</h3>
+                <span class="pill pill--good">Entry · Market</span>
+              </div>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" command="--copy" commandfor="payload-market-setup" aria-label="Copy New Market Setup payload">
+                  <svg class="icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M3.5 10.5H3A1.5 1.5 0 0 1 1.5 9V3A1.5 1.5 0 0 1 3 1.5h6A1.5 1.5 0 0 1 10.5 3v.5"/></svg>
+                  <svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>
+                  <span>Copy</span>
+                </button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+            <pre id="payload-market-setup" tabindex="0">BINANCE:ETHUSDT.P H12/m15
+HTF-LTF Short at Range Extreme
+ID: S20261224120000
+Timeframe: H12 / m15
+Side: Short
+Type: Market
+Position Size $: 8750
+Position Size (units): 2.5
+Trade Risk %: 1
+Fees $: 4.375 (0.05%)
+Entry Price: 3500
+Stop Loss: 3620
+Portfolio Value $: 10000
+Net Capital $: 10000</pre>
+            <p class="payload-note">When <code>Type: Market</code> fires, IMG Pro immediately sends a <strong>Market Entry</strong> confirmation alert on the same bar with the same <code>ID</code> (example 3). Execute on this New Setup message and ignore the follow-up confirmation so you do not double-enter.</p>
+          </article>
+
+          <article class="payload-card" id="payload-card-market-confirm">
+            <div class="payload-head">
+              <div class="payload-title">
+                <h3>3. Market Entry Confirmation</h3>
+                <span class="pill">Confirmation</span>
+              </div>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" command="--copy" commandfor="payload-market-confirm" aria-label="Copy Market Entry Confirmation payload">
+                  <svg class="icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M3.5 10.5H3A1.5 1.5 0 0 1 1.5 9V3A1.5 1.5 0 0 1 3 1.5h6A1.5 1.5 0 0 1 10.5 3v.5"/></svg>
+                  <svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>
+                  <span>Copy</span>
+                </button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+            <pre id="payload-market-confirm" tabindex="0">BINANCE:ETHUSDT.P H12/m15
+
+Market Entry
+ID: S20261224120000
+Timeframe: H12 / m15</pre>
+            <p class="payload-note">Notice the intentional blank line between the ticker title and <code>Market Entry</code>. Strip empty lines before parsing and treat this as an idempotent confirmation of the same-bar <code>Type: Market</code> setup.</p>
+          </article>
+
+          <article class="payload-card" id="payload-card-limit-hit">
+            <div class="payload-head">
+              <div class="payload-title">
+                <h3>4. Limit Entry Hit</h3>
+                <span class="pill">Fill Notice</span>
+              </div>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" command="--copy" commandfor="payload-limit-hit" aria-label="Copy Limit Entry Hit payload">
+                  <svg class="icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M3.5 10.5H3A1.5 1.5 0 0 1 1.5 9V3A1.5 1.5 0 0 1 3 1.5h6A1.5 1.5 0 0 1 10.5 3v.5"/></svg>
+                  <svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>
+                  <span>Copy</span>
+                </button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+            <pre id="payload-limit-hit" tabindex="0">BINANCE:BTCUSDT.P H12/m15
+Limit Entry Hit
+Timeframe: H12 / m15
+ID: B20261224080000</pre>
+            <p class="payload-note">Fires when price reaches a pending limit order on the chart. Note that <code>Timeframe</code> appears before <code>ID</code> on both <code>Limit Entry Hit</code> and <code>Entry Invalidated</code>.</p>
+          </article>
+
+          <article class="payload-card" id="payload-card-invalidated">
+            <div class="payload-head">
+              <div class="payload-title">
+                <h3>5. Entry Invalidated (Cancel Unfilled Limit)</h3>
+                <span class="pill pill--warn">Cancel · Before Fill</span>
+              </div>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" command="--copy" commandfor="payload-invalidated" aria-label="Copy Entry Invalidated payload">
+                  <svg class="icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M3.5 10.5H3A1.5 1.5 0 0 1 1.5 9V3A1.5 1.5 0 0 1 3 1.5h6A1.5 1.5 0 0 1 10.5 3v.5"/></svg>
+                  <svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>
+                  <span>Copy</span>
+                </button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+            <pre id="payload-invalidated" tabindex="0">BINANCE:BTCUSDT.P H12/m15
+Entry Invalidated
+Timeframe: H12 / m15
+ID: B20261224080000
+Reason: Replaced by Newer Long Setup</pre>
+            <p class="payload-note">Other <code>Reason</code> values: <code>Stop Loss Hit Before Entry</code>, <code>MS Break</code>, <code>Session Closed Before Entry</code>, <code>Bearish Signal Formed</code> / <code>Bullish Signal Formed</code>, <code>Trade Invalidated (Bearish/Bullish HTF SFP at Liq Level)</code>, <code>Insufficient Capital at Limit Fill</code>, and <code>Account Liquidated</code>. On same-bar supersede, this alert always fires <em>before</em> the replacement setup.</p>
+          </article>
+
+          <article class="payload-card" id="payload-card-breakeven">
+            <div class="payload-head">
+              <div class="payload-title">
+                <h3>6. Stop Loss Adjusted to Entry (Breakeven)</h3>
+                <span class="pill">Modify · SL</span>
+              </div>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" command="--copy" commandfor="payload-breakeven" aria-label="Copy Stop Loss Adjusted to Entry payload">
+                  <svg class="icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M3.5 10.5H3A1.5 1.5 0 0 1 1.5 9V3A1.5 1.5 0 0 1 3 1.5h6A1.5 1.5 0 0 1 10.5 3v.5"/></svg>
+                  <svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>
+                  <span>Copy</span>
+                </button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+            <pre id="payload-breakeven" tabindex="0">BINANCE:BTCUSDT.P H12/m15
+Stop Loss Adjusted to Entry
+ID: B20261224080000
+Stop Loss: 95000</pre>
+            <p class="payload-note">Move the open position's protective stop for <code>ID</code> to the new <code>Stop Loss</code> price (entry price). No <code>Timeframe</code> line is sent on this event.</p>
+          </article>
+
+          <article class="payload-card" id="payload-card-partial-tp">
+            <div class="payload-head">
+              <div class="payload-title">
+                <h3>7. Partial Take Profit</h3>
+                <span class="pill pill--good">Exit · Partial</span>
+              </div>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" command="--copy" commandfor="payload-partial-tp" aria-label="Copy Partial Take Profit payload">
+                  <svg class="icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M3.5 10.5H3A1.5 1.5 0 0 1 1.5 9V3A1.5 1.5 0 0 1 3 1.5h6A1.5 1.5 0 0 1 10.5 3v.5"/></svg>
+                  <svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>
+                  <span>Copy</span>
+                </button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+            <pre id="payload-partial-tp" tabindex="0">BINANCE:BTCUSDT.P H12/m15
+Take Profit
+ID: B20261224080000
+Timeframe: H12 / m15
+Price: 97500
+Net Profit %: 0.85
+Units Exited: 0.08325
+Fees $: 1.62
+Trade Status: Pending (0.16675 units left)</pre>
+            <p class="payload-note"><code>Trade Status: Pending (&lt;units&gt; units left)</code> indicates a partial reduction while the remaining position stays open. When the final TP closes the rest of the position, <code>Trade Status</code> becomes <code>Exited</code>.</p>
+          </article>
+
+          <article class="payload-card" id="payload-card-full-sl">
+            <div class="payload-head">
+              <div class="payload-title">
+                <h3>8. Full Stop Loss (or Final Take Profit)</h3>
+                <span class="pill pill--bad">Exit · Full</span>
+              </div>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" command="--copy" commandfor="payload-full-sl" aria-label="Copy Full Stop Loss payload">
+                  <svg class="icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M3.5 10.5H3A1.5 1.5 0 0 1 1.5 9V3A1.5 1.5 0 0 1 3 1.5h6A1.5 1.5 0 0 1 10.5 3v.5"/></svg>
+                  <svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>
+                  <span>Copy</span>
+                </button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+            <pre id="payload-full-sl" tabindex="0">BINANCE:BTCUSDT.P H12/m15
+Stop Loss
+ID: B20261224080000
+Timeframe: H12 / m15
+Price: 93500
+Net Profit %: -1.02
+Units Exited: 0.25
+Fees $: 11.68
+Trade Status: Exited</pre>
+            <p class="payload-note">A full or final Take Profit uses the exact same fields with <code>Take Profit</code> on line 2 and <code>Trade Status: Exited</code>.</p>
+          </article>
+
+          <article class="payload-card" id="payload-card-fluid">
+            <div class="payload-head">
+              <div class="payload-title">
+                <h3>9. Fluid Exit, Session Close &amp; Liquidation</h3>
+                <span class="pill pill--warn">Exit · Active</span>
+              </div>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" command="--copy" commandfor="payload-fluid-exit" aria-label="Copy Fluid Exit payload">
+                  <svg class="icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M3.5 10.5H3A1.5 1.5 0 0 1 1.5 9V3A1.5 1.5 0 0 1 3 1.5h6A1.5 1.5 0 0 1 10.5 3v.5"/></svg>
+                  <svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>
+                  <span>Copy</span>
+                </button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+            <pre id="payload-fluid-exit" tabindex="0">BINANCE:BTCUSDT.P H12/m15
+Fluid Exit (Opposite Confirmed Signal)
+ID: B20261224080000
+Timeframe: H12 / m15
+Price: 96100
+Net Profit %: 0.55
+Units Exited: 0.16675
+Fees $: 8.01
+Trade Status: Exited</pre>
+            <p class="payload-note">Active early exits share the same fields with line 2 set to <code>Fluid Exit (Opposite Confirmed Signal)</code>, <code>Fluid Exit (Opposite Setup)</code>, <code>Session Close</code>, or <code>Account Liquidated</code>.</p>
+          </article>
+
+          <article class="payload-card" id="payload-card-discord">
+            <div class="payload-head">
+              <div class="payload-title">
+                <h3>10. Discord Embed Format</h3>
+                <span class="pill">Format · JSON</span>
+              </div>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" command="--copy" commandfor="payload-discord-json" aria-label="Copy Discord JSON payload">
+                  <svg class="icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M3.5 10.5H3A1.5 1.5 0 0 1 1.5 9V3A1.5 1.5 0 0 1 3 1.5h6A1.5 1.5 0 0 1 10.5 3v.5"/></svg>
+                  <svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>
+                  <span>Copy</span>
+                </button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+            <pre id="payload-discord-json" tabindex="0">{"content":"","embeds":[{"title":"BINANCE:BTCUSDT.P H12/m15","description":"Stop Loss Adjusted to Entry\nID: B20261224080000\nStop Loss: 95000\nwww.imgpro.ai"}]}</pre>
+            <p class="payload-note">Switching <strong>Alert Format</strong> to <code>Discord</code> wraps the exact same title and event body inside a Discord webhook embed JSON (with optional <code>&lt;@&amp;roleId&gt;</code> in <code>content</code> if a Discord Role ID is configured).</p>
+          </article>
+        </div>
+
+        <div class="callout">
+          <p class="callout-title">Parser Implementation Checklist</p>
+          <p><strong>Parse by key name, not line index:</strong> <code>ID</code> precedes <code>Timeframe</code> on setups, confirmations, and exits, while <code>Timeframe</code> precedes <code>ID</code> on <code>Limit Entry Hit</code> and <code>Entry Invalidated</code>.<br>
+          <strong>Strip blank lines first:</strong> <code>Market Entry</code> includes a blank line between the ticker title and <code>Market Entry</code>.<br>
+          <strong>Avoid double-entering on Market orders:</strong> execute on the New Setup (<code>Type: Market</code>) and treat the same-bar <code>Market Entry</code> with matching <code>ID</code> as confirmation.<br>
+          <strong>Use <code>Alerts = Valid Signals</code> for automation:</strong> <code>Alerts = All</code> also emits non-executable <code>Invalid Signal</code> and SFP watch messages.</p>
+        </div>
+      </section>
+
       <!-- Optimizer -> TradingView -> Live Mode Handoff -->
       <section class="section-block" id="optimizer-handoff">
-        <h2 class="section-rule">4. Optimizer v2 → TradingView Live Workflow <small>Pro</small></h2>
+        <h2 class="section-rule">5. Optimizer v2 → TradingView Live Workflow <small>Pro</small></h2>
         <div class="prose">
           <ol>
             <li>Find candidate settings on <strong>optimizer.imgpro.ai</strong> (see <a href="/optimizer#apply-to-tv">Section 6 · IMG Optimizer v2</a>; Optimizer v2 screens against running <strong>Equity Max DD</strong> by default to match v3.1.1's headline DD).</li>

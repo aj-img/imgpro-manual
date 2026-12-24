@@ -661,9 +661,173 @@ dialog.nav-drawer {
 .manual-footer-links a { color: var(--img-color-muted); text-decoration: none; }
 .manual-footer-links a:hover { color: var(--img-color-signal-text); text-decoration: underline; }
 
+/* ---------- Example Webhook Payload Cards & Copy Control ---------- */
+.payload-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.payload-card {
+  background: var(--img-color-surface);
+  border: 1px solid var(--img-color-line);
+  border-radius: var(--img-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--img-effect-sheet);
+  display: grid;
+  min-width: 0;
+}
+.payload-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: nowrap;
+  padding: 10px 14px;
+  background: var(--img-color-raised);
+  border-bottom: 1px solid var(--img-color-line);
+}
+.payload-title {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  flex: 1 1 auto;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.payload-title h3 {
+  margin: 0;
+  font-family: var(--img-font-display);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--img-color-text);
+}
+.payload-card pre {
+  border: 0;
+  border-radius: 0;
+  padding: 14px 16px;
+  max-width: 100%;
+}
+.payload-note {
+  margin: 0;
+  padding: 10px 14px;
+  border-top: 1px solid var(--img-color-line);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--img-color-muted);
+  overflow-wrap: anywhere;
+}
+.payload-note strong { color: var(--img-color-text); }
+
+.payload-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.copy-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.copy-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-inline-size: 36px;
+  min-block-size: 32px;
+  padding: 5px 10px;
+  border: 1px solid var(--img-color-line-strong);
+  border-radius: var(--img-radius-sm);
+  background: var(--img-color-surface);
+  color: var(--img-color-text);
+  font-family: var(--img-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color var(--img-motion-fast) var(--img-motion-ease),
+              background var(--img-motion-fast) var(--img-motion-ease),
+              color var(--img-motion-fast) var(--img-motion-ease);
+}
+.copy-btn:hover {
+  border-color: var(--img-color-signal);
+  background: var(--img-color-bg);
+}
+.copy-btn:active {
+  background: var(--img-color-raised);
+}
+.copy-btn svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+.copy-btn .icon-check { display: none; }
+.copy-btn[data-copied] {
+  border-color: var(--img-result-good-fg);
+  background: var(--img-result-good-bg);
+  color: var(--img-result-good-fg);
+}
+.copy-btn[data-copied] .icon-copy { display: none; }
+.copy-btn[data-copied] .icon-check { display: block; }
+.copy-btn[data-failed] {
+  border-color: var(--img-result-bad-fg);
+  background: var(--img-result-bad-bg);
+  color: var(--img-result-bad-fg);
+}
+.copy-tip {
+  position: absolute;
+  inset-block-start: calc(100% + 6px);
+  inset-inline-end: 0;
+  padding: 4px 8px;
+  border-radius: var(--img-radius-sm);
+  background: var(--img-color-surface);
+  border: 1px solid var(--img-result-good-fg);
+  box-shadow: var(--img-effect-sheet);
+  font-family: var(--img-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--img-result-good-fg);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 3;
+  transition: opacity var(--img-motion-fast) var(--img-motion-ease);
+}
+.copy-btn[data-copied] + .copy-tip {
+  opacity: 1;
+  color: var(--img-result-good-fg);
+  border-color: var(--img-result-good-fg);
+}
+.copy-btn[data-failed] + .copy-tip {
+  opacity: 1;
+  color: var(--img-result-bad-fg);
+  border-color: var(--img-result-bad-fg);
+}
+@media (pointer: coarse), (hover: none) {
+  .copy-btn {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    padding: 8px 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .copy-btn, .copy-tip { transition: none; }
+}
+
 /* ---------- Responsive & Print ---------- */
 @media (max-width: 1060px) {
-  .mirror-grid, .split-2 { grid-template-columns: 1fr; }
+  .mirror-grid, .split-2, .payload-grid { grid-template-columns: 1fr; }
   .inspector { position: static; }
 }
 @media (max-width: 820px) {
